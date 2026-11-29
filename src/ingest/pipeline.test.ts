@@ -251,3 +251,56 @@ describe("duplicates across sources", () => {
     expect(record.opportunity!.id).toBe("real-maple-hacks-2026-11-14");
   });
 });
+
+describe("runIngest with autoPublish", () => {
+  const autoIngest = (docs: Parameters<typeof fakeAdapter>[0], provider: MockProvider) =>
+    runIngest({ adapters: [fakeAdapter(docs)], provider, store, autoPublish: true, sleep: noSleep });
+
+  it("publishes a fully verified new event to auto-listings, not listings or pending", async () => {
+    const report = await autoIngest([makeDoc()], good());
+    expect(report).toMatchObject({ autoPublished: ["Maple Hacks 2026"], pending: 0 });
+    expect((await store.readAutoListings()).map((o) => o.id)).toEqual(["auto-maple-hacks-2026-11-14"]);
+    expect(await store.readListings()).toEqual([]);
+    expect(await store.readPending()).toEqual([]);
+    expect(Object.values(await store.readState())[0]).toMatchObject({ outcome: "auto", listingId: "auto-maple-hacks-2026-11-14" });
+  });
+
+  it("sends an update to a reviewed listing to pending instead", async () => {
+    await ingest([makeDoc()], good());
+    await approveAll();
+    const report = await autoIngest([makeDoc({ itemKey: "page:https://maple.example/other", text: `${PAGE}\nMore info soon.` })], good());
+    expect(report.autoPublished).toEqual([]);
+    expect(report.pending).toBe(1);
+    expect(await store.readAutoListings()).toEqual([]);
+  });
+
+  it("bumps lastVerified on unchanged auto listings without a call", async () => {
+    const provider = good();
+    await autoIngest([makeDoc()], provider);
+    const report = await autoIngest([makeDoc({ fetchedAt: "2026-10-25T16:00:00.000Z" })], provider);
+    expect(provider.calls).toHaveLength(1);
+    expect(report.autoReverified).toBe(1);
+    expect((await store.readAutoListings())[0].lastVerified).toBe("2026-10-25");
+  });
+
+  it("takes an auto listing down when its page changes and no longer passes the checks", async () => {
+    await autoIngest([makeDoc()], good());
+    const report = await autoIngest([makeDoc({ text: `${PAGE}\nUpdated.` })], new MockProvider(() => goodResponse({ start: f(null, null, null) })));
+    expect(report.rejected).toHaveLength(1);
+    expect(await store.readAutoListings()).toEqual([]);
+  });
+
+  it("takes an auto listing down when its page changes and a plain ingest sends it to pending", async () => {
+    await autoIngest([makeDoc()], good());
+    await ingest([makeDoc({ text: `${PAGE}\nUpdated.` })], good());
+    expect(await store.readAutoListings()).toEqual([]);
+    expect(await store.readPending()).toHaveLength(1);
+  });
+
+  it("replaces an auto listing whose event was renamed on its page", async () => {
+    await autoIngest([makeDoc()], good());
+    const renamed = PAGE.replace("Maple Hacks 2026", "Maple Hacks 2026 Fall");
+    await autoIngest([makeDoc({ text: renamed })], new MockProvider(() => goodResponse({ name: f("Maple Hacks 2026 Fall", "Maple Hacks 2026 Fall") })));
+    expect((await store.readAutoListings()).map((o) => o.id)).toEqual(["auto-maple-hacks-fall-2026-11-14"]);
+  });
+});

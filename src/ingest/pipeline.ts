@@ -2,7 +2,8 @@ import type { Opportunity } from "@/lib/types";
 import { InvalidOpportunityError, parseOpportunities } from "@/lib/validate";
 import type { SourceAdapter } from "./adapters";
 import { BudgetExhaustedError, CallBudget, DEFAULT_MAX_CALLS } from "./budget";
-import { dedupeKey, dedupeKeyFromDate } from "./dedupe";
+import { dedupeKey, dedupeKeyFromDate, upsertListing } from "./dedupe";
+import { AUTO_ID_PREFIX } from "./discover";
 import { extractOpportunity } from "./extract/extractOpportunity";
 import { ProviderError, type ExtractionProvider } from "./extract/types";
 import { hashText } from "./hash";
@@ -22,6 +23,12 @@ export interface IngestOptions {
    * even if their text is unchanged. Pending and approved pages are still skipped. Calls stay capped.
    */
   force?: boolean;
+  /**
+   * `discover --auto-publish`: a record that passes every check, needs no reviewer timezone and
+   * isn't an update to a reviewed listing goes to auto-listings.json (shown as not reviewed)
+   * instead of pending.json. Never writes listings.json.
+   */
+  autoPublish?: boolean;
   sleep?: (ms: number) => Promise<void>;
   log?: (message: string) => void;
 }
@@ -34,6 +41,10 @@ export interface IngestReport {
   reverified: number;
   /** New records added to pending.json. */
   pending: number;
+  /** Names published to auto-listings.json this run (autoPublish only). */
+  autoPublished: string[];
+  /** Unchanged auto listings whose lastVerified was bumped. */
+  autoReverified: number;
   /** Of those, records waiting for the reviewer to type a timezone. */
   needsReviewerTimezone: number;
   /** Extracted but rejected (missing required facts or invalid), with every field's outcome for --show-rejected. */
@@ -54,18 +65,27 @@ export interface IngestReport {
  * already-approved pages; new data always waits for `npm run review`.
  */
 export async function runIngest(options: IngestOptions): Promise<IngestReport> {
-  const { adapters, provider, store, dryRun = false, force = false, sleep, log = () => {} } = options;
+  const { adapters, provider, store, dryRun = false, force = false, autoPublish = false, sleep, log = () => {} } = options;
   const budget = new CallBudget(options.maxCalls ?? DEFAULT_MAX_CALLS);
-  const [state, pendingList, listings] = await Promise.all([store.readState(), store.readPending(), store.readListings()]);
+  const [state, pendingList, listings, autoListings] = await Promise.all([
+    store.readState(),
+    store.readPending(),
+    store.readListings(),
+    store.readAutoListings(),
+  ]);
   let pending = pendingList;
   let nextListings: Opportunity[] = listings;
   let listingsChanged = false;
+  let nextAuto: Opportunity[] = autoListings;
+  let autoChanged = false;
 
   const report: IngestReport = {
     documents: 0,
     skippedUnchanged: 0,
     reverified: 0,
     pending: 0,
+    autoPublished: [],
+    autoReverified: 0,
     needsReviewerTimezone: 0,
     rejected: [],
     failed: [],
@@ -104,6 +124,15 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
             return { ...l, lastVerified: verified };
           });
         }
+        if (prev.outcome === "auto" && prev.listingId) {
+          const verified = waterlooDate(doc.fetchedAt);
+          nextAuto = nextAuto.map((l) => {
+            if (l.id !== prev.listingId || l.lastVerified >= verified) return l;
+            autoChanged = true;
+            report.autoReverified++;
+            return { ...l, lastVerified: verified };
+          });
+        }
         state[doc.itemKey] = { ...prev, lastFetched: doc.fetchedAt };
         continue;
       }
@@ -133,6 +162,17 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
           break run;
         }
         continue;
+      }
+
+      if (prev?.outcome === "auto" && prev.listingId) {
+        // Its page changed, so the unreviewed listing no longer matches its source: take it down.
+        // It's published again below if the new text still passes every check.
+        const before = nextAuto.length;
+        nextAuto = nextAuto.filter((l) => l.id !== prev.listingId);
+        if (nextAuto.length !== before) {
+          autoChanged = true;
+          log(`− ${prev.listingId}: taken down (its page changed)`);
+        }
       }
 
       if (result.needsReviewerTimezone && result.draft) {
@@ -175,6 +215,18 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
         continue;
       }
 
+      if (autoPublish && !match) {
+        // Not reviewed by a person: kept apart from listings.json and always labelled as such on the site.
+        const upsert = upsertListing(nextAuto, { ...opportunity, id: opportunity.id.replace(/^real-/, AUTO_ID_PREFIX) });
+        nextAuto = upsert.listings;
+        autoChanged = true;
+        pending = pending.filter((p) => p.itemKey !== doc.itemKey);
+        state[doc.itemKey] = { textHash, lastFetched: doc.fetchedAt, outcome: "auto", listingId: upsert.id };
+        report.autoPublished.push(opportunity.name);
+        log(`★ ${opportunity.name}: published as NOT REVIEWED (${upsert.id})`);
+        continue;
+      }
+
       const record: PendingRecord = {
         opportunity,
         itemKey: doc.itemKey,
@@ -195,6 +247,7 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
     // State last: if a write fails, the next run redoes the work instead of skipping it.
     await store.writePending(pending);
     if (listingsChanged) await store.writeListings(nextListings);
+    if (autoChanged) await store.writeAutoListings(nextAuto);
     await store.writeState(state);
   }
   return report;
