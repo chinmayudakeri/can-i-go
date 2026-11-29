@@ -34,7 +34,8 @@ export type PendingRecord =
   /** Everything verified except the timezone: can't be approved until the reviewer types a zone and a note. */
   | (PendingBase & { opportunity: null; flag: typeof NEEDS_REVIEWER_TIMEZONE; draft: TimezoneDraft });
 
-export type ItemOutcome = "pending" | "approved" | "rejected" | "failed";
+/** "auto": published unreviewed to auto-listings.json by `discover --auto-publish`. */
+export type ItemOutcome = "pending" | "approved" | "rejected" | "failed" | "auto";
 
 /** What we know about each source document, keyed by itemKey. */
 export interface ItemState {

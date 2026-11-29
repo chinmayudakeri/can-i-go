@@ -77,3 +77,24 @@ describe("store", () => {
     expect(hashText("abc")).not.toBe(hashText("abd"));
   });
 });
+
+describe("store: discovery files", () => {
+  it("auto listings must use auto- ids, so they can't pass for reviewed ones", async () => {
+    const auto = { ...realListing(), id: "auto-maple-hacks-2026-11-14" };
+    await store.writeAutoListings([auto]);
+    expect(await store.readAutoListings()).toEqual([auto]);
+    await expect(store.writeAutoListings([realListing()])).rejects.toThrow(/must start with "auto-"/);
+  });
+
+  it("round-trips config and the domain log, and validates on write", async () => {
+    expect(await store.readConfig()).toEqual({ autoMode: "allowlist", allowedDomains: [], blockedDomains: [] });
+    const config = { autoMode: "robots-only" as const, allowedDomains: [{ domain: "maple.example", note: "", date: "2026-11-01" }], blockedDomains: [] };
+    await store.writeConfig(config);
+    expect(await store.readConfig()).toEqual(config);
+    expect(JSON.parse(await readFile(store.files.config, "utf8")).allowedDomains[0]).toEqual({ domain: "maple.example", note: "", addedOn: "2026-11-01" });
+
+    await store.writeDomainsUsed({ "maple.example": { firstUsed: "2026-11-01", terms: "terms not reviewed" } });
+    expect(Object.keys(await store.readDomainsUsed())).toEqual(["maple.example"]);
+    await expect(store.writeDomainsUsed({ x: { firstUsed: "soon", terms: "" } })).rejects.toThrow(/invalid entry/);
+  });
+});

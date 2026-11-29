@@ -4,6 +4,16 @@ import path from "node:path";
 import type { Opportunity } from "@/lib/types";
 import { parseOpportunities } from "@/lib/validate";
 import { parseFeedConfigs, type FeedConfig } from "./adapters";
+import {
+  AUTO_ID_PREFIX,
+  parseConfig,
+  parseDomainsUsed,
+  parseSeeds,
+  serializeConfig,
+  type DiscoverConfig,
+  type DomainsUsed,
+  type SeedConfig,
+} from "./discover";
 import { NEEDS_REVIEWER_TIMEZONE, validateDraft } from "./timezoneDraft";
 import type { IngestState, ItemState, PendingRecord } from "./types";
 
@@ -46,7 +56,7 @@ export async function writeJsonAtomic(file: string, data: unknown): Promise<void
   }
 }
 
-const OUTCOMES = ["pending", "approved", "rejected", "failed"];
+const OUTCOMES = ["pending", "approved", "rejected", "failed", "auto"];
 
 function validateState(raw: unknown, file: string): IngestState {
   if (!raw || typeof raw !== "object" || Array.isArray(raw)) throw new StoreError(`${file}: expected an object`);
@@ -85,12 +95,23 @@ function validatePending(raw: unknown, file: string): PendingRecord[] {
   return raw as PendingRecord[];
 }
 
+function validateAuto(raw: unknown, file: string): Opportunity[] {
+  const list = parseOpportunities(raw, file, { real: true });
+  const bad = list.find((o) => !o.id.startsWith(AUTO_ID_PREFIX));
+  if (bad) throw new StoreError(`${file}: id ${JSON.stringify(bad.id)} must start with "${AUTO_ID_PREFIX}"`);
+  return list;
+}
+
 export function createStore(dir: string = DEFAULT_DATA_DIR) {
   const files = {
     pending: path.join(dir, "pending.json"),
     listings: path.join(dir, "listings.json"),
     state: path.join(dir, "state.json"),
     feeds: path.join(dir, "feeds.json"),
+    seeds: path.join(dir, "seeds.json"),
+    config: path.join(dir, "config.json"),
+    autoListings: path.join(dir, "auto-listings.json"),
+    domainsUsed: path.join(dir, "domains-used.json"),
   };
 
   return {
@@ -115,6 +136,36 @@ export function createStore(dir: string = DEFAULT_DATA_DIR) {
 
     async readFeeds(): Promise<FeedConfig[]> {
       return parseFeedConfigs(await readJson<unknown>(files.feeds, []));
+    },
+
+    /** Published unreviewed by `discover --auto-publish`. Same evidence rules as reviewed listings; ids start with "auto-". */
+    async readAutoListings(): Promise<Opportunity[]> {
+      return validateAuto(await readJson<unknown>(files.autoListings, []), files.autoListings);
+    },
+    async writeAutoListings(listings: Opportunity[]): Promise<void> {
+      validateAuto(listings, "auto-listings.json");
+      await writeJsonAtomic(files.autoListings, listings);
+    },
+
+    async readConfig(): Promise<DiscoverConfig> {
+      return parseConfig(await readJson<unknown>(files.config, undefined));
+    },
+    async writeConfig(config: DiscoverConfig): Promise<void> {
+      const data = serializeConfig(config);
+      parseConfig(data);
+      await writeJsonAtomic(files.config, data);
+    },
+
+    async readSeeds(): Promise<SeedConfig[]> {
+      return parseSeeds(await readJson<unknown>(files.seeds, []));
+    },
+
+    async readDomainsUsed(): Promise<DomainsUsed> {
+      return parseDomainsUsed(await readJson<unknown>(files.domainsUsed, {}));
+    },
+    async writeDomainsUsed(log: DomainsUsed): Promise<void> {
+      parseDomainsUsed(log);
+      await writeJsonAtomic(files.domainsUsed, log);
     },
 
     async readState(): Promise<IngestState> {
