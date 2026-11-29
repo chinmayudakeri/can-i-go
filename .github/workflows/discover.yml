@@ -1,0 +1,49 @@
+# Weekly discovery run. Unattended, so the allowlist always applies (robots-only is ignored)
+# and extraction is capped at 10 calls. Changes to data/real come back as a pull request;
+# nothing reaches main until you merge it.
+#
+# Setup: add GEMINI_API_KEY under Settings → Secrets and variables → Actions, and allow
+# Actions to create pull requests (Settings → Actions → General → Workflow permissions).
+name: Discover events
+
+on:
+  schedule:
+    - cron: "0 13 * * 1" # Mondays, 9 AM Waterloo (EDT) / 8 AM (EST)
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: discover
+  cancel-in-progress: false
+
+jobs:
+  discover:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Discover and auto-publish
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: npm run discover -- --ingest --auto-publish
+      - uses: peter-evans/create-pull-request@v7
+        with:
+          branch: auto/discover
+          add-paths: data/real/*.json
+          commit-message: "discover: weekly auto-added listings"
+          title: "Weekly discovery: auto-added listings"
+          body: |
+            Automated `npm run discover -- --ingest --auto-publish` run (allowlist only, at most 10 calls).
+            Auto-added listings appear on the site labelled "Auto-added · not reviewed" once merged.
+            New pending records still need `npm run review`.
+          delete-branch: true
