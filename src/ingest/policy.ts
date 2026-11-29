@@ -39,7 +39,8 @@ const SITE_POLICIES: SitePolicy[] = [
   },
 ];
 
-function hostMatches(host: string, domain: string): boolean {
+/** True when `host` is `domain` or one of its subdomains. */
+export function hostMatches(host: string, domain: string): boolean {
   return host === domain || host.endsWith(`.${domain}`);
 }
 
