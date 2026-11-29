@@ -147,6 +147,37 @@ Checked on 2026-10-18. These rules are enforced in `src/ingest/policy.ts`, for f
 
 For any other site, `robots.txt` is checked automatically before every request (an unreachable robots.txt means we stay out). Terms of service can't be checked automatically, so you're responsible for the sites you add. Prefer each hackathon's own website.
 
+### Discovery and auto-added listings
+
+`npm run discover` looks for new event pages for you. It reads every feed in `data/real/feeds.json` and every page in `data/real/seeds.json`, collects links that mention "hackathon", "hack" or "hacks" (or a seed's own `keywords`), and decides which ones may be fetched.
+
+```sh
+npm run discover                                # list candidates and what would happen to each; no AI calls
+npm run discover -- --ingest                    # extract feed items and allowed candidates into pending.json
+npm run discover -- --ingest --auto-publish     # publish fully verified records straight to the site, labelled NOT REVIEWED
+npm run discover -- --max-candidates 10 --max-calls 5 --dry-run
+npm run allow -- hack.example --note "terms allow it"    # you've read its terms
+npm run block -- hack.example --note "terms forbid bots"  # never fetch it again
+npm run review -- --auto                        # approve (→ reviewed) or reject (taken down) auto-added listings
+```
+
+Seeds look like this:
+
+```json
+[{ "name": "Club events", "url": "https://club.example/events", "keywords": ["hackathon"] }]
+```
+
+**Which domains it fetches** is set by `autoMode` in `data/real/config.json`:
+
+- `"allowlist"` (default): only your own feeds and seed pages, plus domains you added with `npm run allow`.
+- `"robots-only"`: any domain whose robots.txt allows it. Each new domain is logged in `data/real/domains-used.json` as *terms not reviewed* and printed at the end of the run, so you can read its terms and allow or block it. Only for runs you start yourself: unattended runs (`GITHUB_ACTIONS=true` or `CAN_I_GO_UNATTENDED=1`) always use the allowlist.
+
+Either way, the site policy table (Devpost, MLH, Luma), your blocklist, URL safety and robots.txt are checked on every request and redirect, by `npm run ingest` too. Unattended runs make at most 10 calls by default and never more than 25.
+
+**Auto-publish is the one exception to "everything waits for review".** With `--auto-publish`, a record that passes every evidence check, needs no reviewer timezone and isn't an update to a reviewed listing goes to `data/real/auto-listings.json` (ids start with `auto-`) instead of pending. Nothing else changes: the same evidence rules, the same required facts, and it never writes `listings.json`. On the site these events sit in their own **Auto-added (not reviewed)** section with an "Auto-added · not reviewed" label, a notice on the detail page, and `[NOT REVIEWED]` in calendar exports. An auto listing is taken down when its page changes (it's republished if the new text still passes), when its domain is blocked, when you reject it in `npm run review -- --auto`, or when the same event becomes a reviewed listing.
+
+**Scheduled runs.** `.github/workflows/discover.yml` runs `discover --ingest --auto-publish` every Monday (or on demand from the Actions tab), unattended, so only allowlisted domains are fetched. It opens a pull request with the changed `data/real` files instead of pushing to main. To turn it on, add `GEMINI_API_KEY` as an Actions secret and let Actions create pull requests (Settings → Actions → General).
+
 ### How the pipeline stays honest
 
 - **Evidence rule, in code.** The model proposes each field with a quote and marks it *stated* or *inferred*. A value is kept only if its quote is **one contiguous fragment**, verbatim within a single line of the fetched text, and a deterministic check confirms the value matches the quote (day and month for dates, amount and an explicit currency for money, exact names for programs). A quote stitched across lines or elements is discarded. Dates, deadline, eligibility, cost and support must be *stated*; anything else becomes `null` ("Unknown"). An "open to all" claim needs explicit wording such as "open to all students". A bare `$` is not a currency.
@@ -156,12 +187,12 @@ For any other site, `robots.txt` is checked automatically before every request (
 - **Reviewer-confirmed timezone (the one exception).** If the timezone is the *only* required fact missing, for example a page that says just "Toronto" or an online event, the record isn't rejected. It goes to pending flagged **needs reviewer timezone**, holding its verified local times and no zone. `npm run review` won't approve it until you type a real IANA zone (checked against the runtime's IANA list, so "EST" or "Toronto" are refused) and a short note or URL saying how you verified it, such as the venue's official site. The listing stores the zone with basis *confirmed by reviewer*, your note and the date, and the detail page shows **Timezone confirmed by reviewer**. Nothing fills this in automatically: not the AI, not the page, not an earlier listing. If any other required fact is missing too, the record is rejected as before.
 - **Official URL.** Always the fetched page's URL, set in code.
 - **Required facts.** No name, type, format, timezone, start, end (or location for in-person events) means no listing. `--show-rejected` prints why; `--force` retries after a page or the rules change.
-- **Untrusted text.** HTML is stripped (scripts, comments, invisible characters). The model has no tools, and its output is parsed into a fixed schema. Unknown keys are ignored, and ids, sources and dates are set by code. Page text can't change which URLs are fetched, the call cap, or where records go: always to pending, never straight to the app.
+- **Untrusted text.** HTML is stripped (scripts, comments, invisible characters). The model has no tools, and its output is parsed into a fixed schema. Unknown keys are ignored, and ids, sources and dates are set by code. Page text can't change which URLs are fetched (discovery only follows links your allowlist or mode permits), the call cap, or where records go: always to pending, unless you ran `discover --auto-publish`, and then only to the separately labelled auto-added list.
 - **Safe fetching.** Only public `http(s)` URLs, with no credentials or custom ports. Private, loopback, link-local and metadata addresses are refused, both before the request and at connect time (so DNS rebinding doesn't work), and every redirect is re-checked. Requests are capped at 15 s and 2 MB, with 1 request per second per site.
 - **Cost control.** Each page's text is hashed, so an unchanged page makes no AI call, and an unchanged approved page just gets its `lastVerified` date bumped. Each run makes at most 20 calls by default, retries included. Only network timeouts and HTTP 429, 503 and 504 are retried, with exponential backoff. Anything else (bad request, other network errors, unexpected response shape, unparseable output) fails at once with its underlying cause. Response-shape errors list the HTTP status and the response's keys, never its content. An invalid key or model stops the run on the first error.
 - **Deduplication.** Same normalized name plus same local start date means the same event. Merging keeps every source URL and the latest verification date.
 - **Validation.** Every record is checked against the `Opportunity` type (real dates, end after start, deadline before the end, IANA timezone, ISO currency) before anything is written. Writes are atomic.
-- **Known limit.** A page that plainly *states* a false fact will pass the quote check, because it really is on the page. That's why every record needs your approval.
+- **Known limit.** A page that plainly *states* a false fact will pass the quote check, because it really is on the page. That's why reviewed listings need your approval, and why auto-added ones are always labelled as not reviewed.
 
 ### Adding a data source in code
 
@@ -174,7 +205,7 @@ interface OpportunitySource {
 }
 ```
 
-To add one, implement the interface (pass results through `parseOpportunities` from `src/lib/validate.ts`, and stamp each record with `dataset: "demo"` or `"real"`) and add it to the list in `src/sources/index.ts`. `CombinedSource` merges all sources, and later ones win on duplicate ids. Records not stamped `"real"` are labelled DEMO.
+To add one, implement the interface (pass results through `parseOpportunities` from `src/lib/validate.ts`, and stamp each record with `dataset: "demo"`, `"real"` or `"auto"`) and add it to the list in `src/sources/index.ts`. `CombinedSource` merges all sources, and later ones win on duplicate ids. `"auto"` records are labelled "Auto-added · not reviewed"; anything else not stamped `"real"` is labelled DEMO.
 
 ## Stage 3: calendar and attendance check
 
