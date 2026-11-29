@@ -11,6 +11,7 @@ import { existsSync } from "node:fs";
 import { parseArgs } from "node:util";
 import { SingleUrlAdapter, adaptersForFeeds, type SourceAdapter } from "@/ingest/adapters";
 import { DEFAULT_MAX_CALLS } from "@/ingest/budget";
+import { userBlockedReason } from "@/ingest/discover";
 import { DEFAULT_GEMINI_MODEL, GeminiProvider } from "@/ingest/extract/gemini";
 import { createGuardedFetch } from "@/ingest/fetcher";
 import { runIngest } from "@/ingest/pipeline";
@@ -44,13 +45,17 @@ async function main() {
   if (!Number.isInteger(maxCalls) || maxCalls < 0) fail("--max-calls must be a whole number ≥ 0");
 
   const store = createStore();
-  const fetch = createGuardedFetch();
+  // Your blocklist (data/real/config.json) applies here too, on every request and redirect.
+  const config = await store.readConfig();
+  const fetch = createGuardedFetch({ isBlockedHost: (u) => userBlockedReason(u, config) });
   let adapters: SourceAdapter[];
   if (values.url?.length) {
     adapters = values.url.map((raw) => {
       const url = parseSafeUrl(raw);
       const policy = checkSitePolicy(url, "page");
       if (!policy.allowed) fail(`${url.hostname}: ${policy.reason}`);
+      const blocked = userBlockedReason(url, config);
+      if (blocked) fail(`${url.hostname}: ${blocked}`);
       return new SingleUrlAdapter(url.href, fetch);
     });
     console.log("Note: robots.txt is checked automatically, but checking that site's terms of service is up to you.");

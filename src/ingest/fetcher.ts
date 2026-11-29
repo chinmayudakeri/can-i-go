@@ -11,6 +11,8 @@ export interface GuardedFetchDeps {
   transport?: Transport;
   robots?: RobotsChecker;
   throttle?: HostThrottle;
+  /** Your blocklist (data/real/config.json): returns why a host is refused, or null. Checked on every hop. */
+  isBlockedHost?: (url: URL) => string | null;
 }
 
 /**
@@ -27,6 +29,8 @@ export function createGuardedFetch(deps: GuardedFetchDeps = {}): GuardedFetch {
       beforeRequest: async (u) => {
         const policy = checkSitePolicy(u, purpose);
         if (!policy.allowed) throw new BlockedError(`${u.hostname}: ${policy.reason}`);
+        const blocked = deps.isBlockedHost?.(u);
+        if (blocked) throw new BlockedError(`${u.hostname}: ${blocked}`);
         const robotsDecision = await robots.check(u);
         if (!robotsDecision.allowed) throw new BlockedError(robotsDecision.reason);
         await throttle.wait(u.host);
