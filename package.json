@@ -11,6 +11,9 @@
     "typecheck": "tsc --noEmit",
     "ingest": "tsx scripts/ingest.ts",
     "review": "tsx scripts/review.ts",
+    "discover": "tsx scripts/discover.ts",
+    "allow": "tsx scripts/domains.ts allow",
+    "block": "tsx scripts/domains.ts block",
     "ui-check": "tsx scripts/ui-check.ts"
   },
   "repository": {
