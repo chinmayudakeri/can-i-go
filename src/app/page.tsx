@@ -13,7 +13,7 @@ import { feasibilityForAll } from "@/lib/feasibility/forOpportunity";
 import { ELIGIBILITY_LABELS } from "@/lib/eligibility";
 import { DEFAULT_FILTERS, getFeed, getFilterOptions, type FeedFilters, type FeedItem, type SortKey } from "@/lib/feed";
 import { parseFeedParams, toFeedParams } from "@/lib/feedParams";
-import { TYPE_LABELS } from "@/lib/format";
+import { TYPE_LABELS, trustOf } from "@/lib/format";
 import type { Opportunity, StudentProfile } from "@/lib/types";
 
 export default function DiscoverPage() {
@@ -281,9 +281,9 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
               id="real-listings"
               title="Real listings"
               note="Reviewed events from real sources. Each shows its source and when it was last verified."
-              items={items.filter((i) => i.opportunity.dataset === "real")}
+              items={items.filter((i) => trustOf(i.opportunity).kind === "reviewed")}
               empty={
-                opportunities.some((o) => o.dataset === "real")
+                opportunities.some((o) => trustOf(o).kind === "reviewed")
                   ? "No real listings match these filters."
                   : "No real listings have been reviewed yet."
               }
@@ -291,11 +291,23 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
               student={student}
               shortlist={shortlistProps}
             />
+            {opportunities.some((o) => trustOf(o).kind === "auto") && (
+              <FeedSection
+                id="auto-listings"
+                title="Auto-added (not reviewed)"
+                note="Found and checked automatically against their source pages, but no person has reviewed them yet. Check the official page before relying on one."
+                items={items.filter((i) => trustOf(i.opportunity).kind === "auto")}
+                empty="No auto-added events match these filters."
+                now={now}
+                student={student}
+                shortlist={shortlistProps}
+              />
+            )}
             <FeedSection
               id="demo-listings"
               title="Demo (fictional)"
               note="Made-up events for trying the app. None of these are real."
-              items={items.filter((i) => i.opportunity.dataset !== "real")}
+              items={items.filter((i) => trustOf(i.opportunity).kind === "demo")}
               empty="No demo events match these filters."
               now={now}
               student={student}

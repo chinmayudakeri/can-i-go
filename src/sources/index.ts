@@ -1,4 +1,5 @@
 import type { Opportunity } from "@/lib/types";
+import { AutoSource } from "./autoSource";
 import { DemoSource } from "./demoSource";
 import { RealSource } from "./realSource";
 import type { OpportunitySource } from "./types";
@@ -19,5 +20,5 @@ export class CombinedSource implements OpportunitySource {
   }
 }
 
-/** Register new sources here. */
-export const opportunitySource: OpportunitySource = new CombinedSource([new RealSource(), new DemoSource()]);
+/** Register new sources here. Reviewed listings come after auto-added ones, so a reviewed record wins on a shared id. */
+export const opportunitySource: OpportunitySource = new CombinedSource([new AutoSource(), new RealSource(), new DemoSource()]);

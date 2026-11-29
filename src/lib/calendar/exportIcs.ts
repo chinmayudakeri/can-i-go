@@ -1,4 +1,5 @@
 import { eventHoursUnknown } from "../feasibility/attendance";
+import { trustOf } from "../format";
 import type { Opportunity } from "../types";
 import { localDateOfMs, nextDate } from "../zonedTime";
 
@@ -63,10 +64,12 @@ interface Entry {
 }
 
 function entriesFor(o: Opportunity): Entry[] {
-  const demo = o.dataset !== "real";
-  const prefix = demo ? "[DEMO] " : "";
+  const trust = trustOf(o);
+  const demo = trust.kind === "demo";
+  const prefix = demo ? "[DEMO] " : trust.kind === "auto" ? "[NOT REVIEWED] " : "";
   const description = [
     demo ? "DEMO: this event is fictional." : null,
+    trust.kind === "auto" ? "Not reviewed: added automatically and not yet checked by a person." : null,
     `Official page: ${o.officialUrl}`,
     o.applyUrl ? `Apply: ${o.applyUrl}` : null,
     `Source: ${o.sourceUrl} (last verified ${o.lastVerified})`,

@@ -4,6 +4,7 @@ import { summarizeCosts } from "@/lib/costs";
 import { NOW, makeOpportunity } from "@/lib/testFixtures";
 import { InvalidOpportunityError, parseOpportunities } from "@/lib/validate";
 import type { Opportunity } from "@/lib/types";
+import { AutoSource } from "./autoSource";
 import { DemoSource } from "./demoSource";
 import { RealSource } from "./realSource";
 import { CombinedSource, type OpportunitySource } from "./index";
@@ -67,6 +68,18 @@ describe("RealSource", () => {
     const real = await new RealSource().getOpportunities();
     expect(demo.every((o) => o.dataset === "demo" && o.id.startsWith("demo-"))).toBe(true);
     expect(real.some((o) => demo.some((d) => d.id === o.id))).toBe(false);
+  });
+});
+
+describe("AutoSource", () => {
+  it("stamps every auto-added listing as auto, never real, with auto- ids", async () => {
+    const auto = await new AutoSource().getOpportunities();
+    const real = await new RealSource().getOpportunities();
+    for (const o of auto) {
+      expect(o.dataset).toBe("auto");
+      expect(o.id).toMatch(/^auto-/);
+    }
+    expect(auto.some((o) => real.some((r) => r.id === o.id))).toBe(false);
   });
 });
 

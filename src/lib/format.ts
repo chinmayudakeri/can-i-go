@@ -81,12 +81,30 @@ export function formatEventDates(opp: Opportunity): string {
   return fmt.formatRange(new Date(opp.start), new Date(opp.end));
 }
 
+export interface Trust {
+  kind: "reviewed" | "auto" | "demo";
+  label: string;
+  /** True only for listings a person approved in `npm run review`. */
+  reviewed: boolean;
+}
+
+/**
+ * How much to trust a listing. Only "real" (approved in `npm run review`) is
+ * reviewed; "auto" (published by `discover --auto-publish`) never is; anything
+ * else is a fictional DEMO event.
+ */
+export function trustOf(o: Pick<Opportunity, "dataset">): Trust {
+  if (o.dataset === "real") return { kind: "reviewed", label: "Reviewed", reviewed: true };
+  if (o.dataset === "auto") return { kind: "auto", label: "Auto-added · not reviewed", reviewed: false };
+  return { kind: "demo", label: "DEMO", reviewed: false };
+}
+
 export const COUNTRY_NOT_STATED = "Country not stated";
 export const TIMEZONE_CONFIRMED_LABEL = "Timezone confirmed by reviewer";
 
-/** How a real listing's timezone was decided, for the detail page. Demo events have none. */
+/** How a real or auto-added listing's timezone was decided, for the detail page. Demo events have none. */
 export function describeTimezoneSource(opp: Opportunity): { label: string; detail: string | null } | null {
-  if (opp.dataset !== "real") return null;
+  if (trustOf(opp).kind === "demo") return null;
   const c = opp.timezoneConfirmation;
   if (c) return { label: TIMEZONE_CONFIRMED_LABEL, detail: `on ${formatDate(`${c.confirmedOn}T12:00:00Z`, "UTC")}: ${c.note}` };
   return { label: "Derived from the stated location", detail: null };

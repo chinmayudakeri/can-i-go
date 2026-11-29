@@ -424,6 +424,20 @@ main {
   letter-spacing: 0.04em;
 }
 
+/* Auto-published, not reviewed by a person: dashed border so it never reads like the reviewed source chip. */
+.chip-auto {
+  border: 1px dashed var(--warn);
+  background: var(--warn-soft);
+  color: var(--warn);
+  font-weight: 700;
+}
+
+.notice-auto {
+  background: var(--warn-soft);
+  color: var(--text);
+  border-left: 4px solid var(--warn);
+}
+
 .chip-source {
   border-color: var(--ok);
   color: var(--ok);

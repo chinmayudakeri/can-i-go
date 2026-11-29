@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import autoListings from "@data/real/auto-listings.json";
 import realListings from "@data/real/listings.json";
 import { CalendarToggle } from "@/components/CalendarToggle";
 import { NavLinks } from "@/components/NavLinks";
@@ -26,9 +27,10 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           <CalendarToggle />
         </header>
         <div className="demo-banner" role="note">
-          {realListings.length > 0
+          {realListings.length > 0 || autoListings.length > 0
             ? "Events marked DEMO are fictional. Real listings show their source and when they were last verified."
             : "Demo mode: every event shown is fictional."}{" "}
+          {autoListings.length > 0 && "Events marked “Auto-added · not reviewed” were found automatically and no person has checked them yet. "}
           Your calendar stays in this browser.
         </div>
         <main id="main">{children}</main>

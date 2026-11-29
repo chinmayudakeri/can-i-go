@@ -192,10 +192,11 @@ export interface Opportunity {
   sourceUrl: string;
   /**
    * Which dataset this came from. Stamped by the source when it loads data
-   * (DemoSource → "demo", RealSource → "real"), never read from stored JSON,
-   * so a file can't make demo data look real. Anything not "real" is shown as DEMO.
+   * (DemoSource → "demo", RealSource → "real", AutoSource → "auto"), never read
+   * from stored JSON, so a file can't make demo or auto data look reviewed.
+   * "auto" is shown as "Auto-added · not reviewed"; anything else not "real" as DEMO.
    */
-  dataset?: "demo" | "real";
+  dataset?: "demo" | "real" | "auto";
   /** Real listings only: every page this event was found on, after deduplication (includes `sourceUrl`). */
   sourceUrls?: string[];
   /** ISO 8601 date the details were last checked against the source. */

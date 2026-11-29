@@ -26,6 +26,8 @@ import {
   TYPE_LABELS,
   formatDate,
   formatDateTime,
+  sourceHost,
+  trustOf,
 } from "@/lib/format";
 import type { Opportunity, StudentProfile, SupportLevel } from "@/lib/types";
 
@@ -93,6 +95,14 @@ function EventDetail({
       <p>
         <Link href="/">← Back to Discover</Link>
       </p>
+
+      {trustOf(o).kind === "auto" && (
+        <p className="notice notice-auto" role="note">
+          <strong>Not reviewed.</strong> Added automatically from {sourceHost(o.sourceUrl)} and last checked on{" "}
+          {formatDate(`${o.lastVerified}T12:00:00Z`, "UTC")}. Every detail shown was matched to a quote on that page, but a
+          person hasn&apos;t reviewed it yet; check the <a href={o.officialUrl}>official page</a> before relying on it.
+        </p>
+      )}
 
       <header className="detail-header">
         <div className="chips">
@@ -240,7 +250,8 @@ function EventDetail({
       </section>
 
       <footer className="source-footer">
-        {o.dataset !== "real" && <p className="demo-note">DEMO: this event is fictional.</p>}
+        {trustOf(o).kind === "demo" && <p className="demo-note">DEMO: this event is fictional.</p>}
+        {trustOf(o).kind === "auto" && <p className="demo-note">Auto-added: not reviewed by a person.</p>}
         {sources.length > 1 ? (
           <>
             <p>Sources:</p>
@@ -262,7 +273,9 @@ function EventDetail({
             </a>
           </p>
         )}
-        <p>Last verified: {formatDate(`${o.lastVerified}T12:00:00Z`, "UTC")}</p>
+        <p>
+          {trustOf(o).kind === "auto" ? "Last checked" : "Last verified"}: {formatDate(`${o.lastVerified}T12:00:00Z`, "UTC")}
+        </p>
       </footer>
     </article>
   );
