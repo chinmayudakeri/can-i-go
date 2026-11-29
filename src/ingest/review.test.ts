@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildOpportunity } from "./extract/extractOpportunity";
 import { hashText } from "./hash";
-import { approvePending, formatFieldTable, formatRejected, rejectPending, terminalSafe } from "./review";
+import { approveAuto, approvePending, formatFieldTable, formatRejected, rejectAuto, rejectPending, terminalSafe } from "./review";
 import { PAGE, PAGE_URL, goodResponse } from "./testFixtures";
 import type { PendingRecord } from "./types";
 
@@ -131,5 +131,24 @@ describe("review display of derived and time-split fields", () => {
   it("explains why a required field is missing", () => {
     const table = formatFieldTable([{ field: "timezone", status: "missing", value: null, quote: null, basis: null, reason: "online event: no stated location to derive it from" }]);
     expect(table).toContain("Not stated (null): timezone (online event: no stated location to derive it from)");
+  });
+});
+
+describe("approveAuto / rejectAuto (npm run review -- --auto)", () => {
+  const auto = { ...extracted.opportunity!, id: "auto-maple-hacks-2026-11-14" };
+  const state = { [`page:${PAGE_URL}`]: { textHash: hashText(PAGE), lastFetched: "2026-10-18T16:00:00.000Z", outcome: "auto" as const, listingId: auto.id } };
+
+  it("approve moves the listing into reviewed listings with a real- id", () => {
+    const result = approveAuto({ auto: [{ ...auto, dataset: "auto" }], listings: [], state }, 0);
+    expect(result).toMatchObject({ action: "added", id: "real-maple-hacks-2026-11-14", auto: [] });
+    expect(result.listings[0]).not.toHaveProperty("dataset");
+    expect(result.state[`page:${PAGE_URL}`]).toMatchObject({ outcome: "approved", listingId: "real-maple-hacks-2026-11-14" });
+  });
+
+  it("reject takes the listing down and remembers the page hash", () => {
+    const result = rejectAuto({ auto: [auto], listings: [], state }, 0);
+    expect(result.auto).toEqual([]);
+    expect(result.listings).toEqual([]);
+    expect(result.state[`page:${PAGE_URL}`]).toEqual({ textHash: hashText(PAGE), lastFetched: "2026-10-18T16:00:00.000Z", outcome: "rejected" });
   });
 });

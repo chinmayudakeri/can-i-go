@@ -7,7 +7,10 @@
 import { createInterface } from "node:readline/promises";
 import { mergeOpportunities } from "@/ingest/dedupe";
 import {
+  approveAuto,
   approvePending,
+  rejectAuto,
+  type AutoReviewData,
   describeListingTimezone,
   describeTimezoneStatus,
   formatFieldTable,
@@ -25,6 +28,7 @@ async function main() {
     process.exit(1);
   }
   const store = createStore();
+  if (process.argv.includes("--auto")) return reviewAuto(store);
   let data: ReviewData = { pending: await store.readPending(), listings: await store.readListings(), state: await store.readState() };
   if (!data.pending.length) {
     console.log("Nothing pending. Run `npm run ingest` first.");
@@ -98,6 +102,51 @@ async function main() {
   }
   rl.close();
   console.log(`\n${data.pending.length} record(s) still pending.`);
+}
+
+/**
+ * npm run review -- --auto: listings `discover --auto-publish` put on the site unreviewed.
+ * a = approve (→ listings.json, shown as reviewed), r = reject (taken down), s = skip, q = quit.
+ */
+async function reviewAuto(store: ReturnType<typeof createStore>) {
+  let data: AutoReviewData = { auto: await store.readAutoListings(), listings: await store.readListings(), state: await store.readState() };
+  if (!data.auto.length) {
+    console.log("No auto-published listings to review.");
+    return;
+  }
+  const save = async () => {
+    await store.writeListings(data.listings);
+    await store.writeAutoListings(data.auto);
+    await store.writeState(data.state);
+  };
+  const rl = createInterface({ input: process.stdin, output: process.stdout });
+  const width = Math.min(process.stdout.columns || 100, 140);
+  let index = 0;
+  while (index < data.auto.length) {
+    const o = data.auto[index];
+    console.log(`\n${"═".repeat(width)}`);
+    console.log(terminalSafe(`${o.name}  (${o.id}, NOT REVIEWED)`));
+    console.log(terminalSafe(`Source: ${o.sourceUrl}   Last checked: ${o.lastVerified}`));
+    console.log(terminalSafe(`Dates: ${o.start} → ${o.end}   Deadline: ${o.applicationDeadline ?? "Unknown"}`));
+    console.log(describeListingTimezone(o));
+    for (const [field, ev] of Object.entries(o.evidence)) console.log(terminalSafe(`  ${field}: "${ev?.quote ?? ""}"`));
+    const answer = (await rl.question("\n[a]pprove as reviewed  [r]eject (take down)  [s]kip  [q]uit > ")).trim().toLowerCase();
+    if (answer === "q") break;
+    if (answer === "a") {
+      const result = approveAuto(data, index);
+      data = result;
+      await save();
+      console.log(`✓ Reviewed: ${result.action === "added" ? "added" : "merged into"} ${result.id}`);
+    } else if (answer === "r") {
+      data = rejectAuto(data, index);
+      await save();
+      console.log("✓ Taken down");
+    } else {
+      index++;
+    }
+  }
+  rl.close();
+  console.log(`\n${data.auto.length} auto listing(s) still unreviewed.`);
 }
 
 main().catch((err: Error) => {

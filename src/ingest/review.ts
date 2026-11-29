@@ -78,6 +78,43 @@ export function describeListingTimezone(o: Opportunity): string {
   return terminalSafe(`Timezone: ${o.timezone} (${DERIVED_FROM_LOCATION})`);
 }
 
+/** Auto-published listings waiting for a person (`npm run review -- --auto`). */
+export interface AutoReviewData {
+  auto: Opportunity[];
+  listings: Opportunity[];
+  state: IngestState;
+}
+
+/**
+ * Moves an auto-published listing into the reviewed listings (merging with an
+ * existing record of the same event). This is the only way an auto listing
+ * becomes reviewed.
+ */
+export function approveAuto(data: AutoReviewData, index: number): AutoReviewData & { action: "added" | "updated"; id: string } {
+  const listing = data.auto[index];
+  if (!listing) throw new RangeError(`no auto listing at ${index}`);
+  const { dataset: _ignored, ...stored } = listing;
+  const reviewed = { ...stored, id: listing.id.replace(/^auto-/, "real-") };
+  parseOpportunities([reviewed], `auto[${index}]`, { real: true });
+  const { listings, action, id } = upsertListing(data.listings, reviewed);
+  const state = { ...data.state };
+  for (const [key, entry] of Object.entries(state)) {
+    if (entry.outcome === "auto" && entry.listingId === listing.id) state[key] = { ...entry, outcome: "approved", listingId: id };
+  }
+  return { auto: data.auto.filter((_, i) => i !== index), listings, state, action, id };
+}
+
+/** Takes an auto listing down and remembers the rejection, so the same page text isn't published again. */
+export function rejectAuto(data: AutoReviewData, index: number): AutoReviewData {
+  const listing = data.auto[index];
+  if (!listing) throw new RangeError(`no auto listing at ${index}`);
+  const state = { ...data.state };
+  for (const [key, entry] of Object.entries(state)) {
+    if (entry.outcome === "auto" && entry.listingId === listing.id) state[key] = { textHash: entry.textHash, lastFetched: entry.lastFetched, outcome: "rejected" };
+  }
+  return { auto: data.auto.filter((_, i) => i !== index), listings: data.listings, state };
+}
+
 /** Drops the record and remembers the rejection, so the same page text isn't proposed again. */
 export function rejectPending(data: ReviewData, index: number): ReviewData {
   const record = data.pending[index];
