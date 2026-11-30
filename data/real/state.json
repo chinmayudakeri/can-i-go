@@ -57,5 +57,11 @@
     "lastFetched": "2026-11-30T19:05:38.226Z",
     "outcome": "approved",
     "listingId": "real-hack-canada-2027-01-08"
+  },
+  "page:https://www.deltahacks.com/": {
+    "textHash": "dc098ae974ad88170d44ac50b588770e1348176b992be9550d63864a85349ae3",
+    "lastFetched": "2026-11-30T19:05:51.188Z",
+    "outcome": "approved",
+    "listingId": "real-deltahacks-13-2027-01-09"
   }
 }
