@@ -107,25 +107,26 @@ export const TIMEZONE_ESTIMATED_LABEL = "Timezone estimated by AI";
 export function describeTimezoneSource(opp: Opportunity): { label: string; detail: string | null } | null {
   if (trustOf(opp).kind === "demo") return null;
   const c = opp.timezoneConfirmation;
-  if (c?.basis === "estimated by AI") return { label: TIMEZONE_ESTIMATED_LABEL, detail: "the source doesn't state it; check the official page" };
+  if (c?.basis === "estimated by AI") return { label: TIMEZONE_ESTIMATED_LABEL, detail: null };
   if (c) return { label: TIMEZONE_CONFIRMED_LABEL, detail: `on ${formatDate(`${c.confirmedOn}T12:00:00Z`, "UTC")}: ${c.note}` };
   return { label: "Derived from the stated location", detail: null };
 }
 
 export const LOCATION_NOT_STATED = "Location not stated";
+export const LOCATION_ESTIMATED_LABEL = "Estimated by AI";
 
 /** True when an in-person or hybrid event's source doesn't say where it is. */
 export function locationUnknown(opp: Opportunity): boolean {
   return opp.format !== "online" && !opp.location;
 }
 
+/** Short place for cards and lists. Never adds a country; the event page says "Country not stated" when it's missing. */
 export function formatPlace(opp: Opportunity): string {
   if (opp.format === "online") return "Online";
   if (!opp.location) return opp.format === "hybrid" ? `${LOCATION_NOT_STATED} (or online)` : LOCATION_NOT_STATED;
-  const { venue, city, region, country } = opp.location;
+  const { venue, city, region } = opp.location;
   const place = [city ?? venue, region].filter(Boolean).join(", ");
-  const withCountry = country ? place : `${place} (${COUNTRY_NOT_STATED.toLowerCase()})`;
-  return opp.format === "hybrid" ? `${withCountry} or online` : withCountry;
+  return opp.format === "hybrid" ? `${place} or online` : place;
 }
 
 export function describeDeadline(d: DeadlineStatus, opp: Opportunity, now: Date): { text: string; tone: "ok" | "warn" | "bad" | "muted" } {

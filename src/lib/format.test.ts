@@ -3,6 +3,7 @@ import { describeTimezoneSource, formatPlace, locationUnknown, trustOf } from ".
 import { explainRelevance } from "./relevance";
 import { summarizeCosts } from "./costs";
 import { makeOpportunity, makeProfile } from "./testFixtures";
+import { parseOpportunities } from "./validate";
 
 describe("formatPlace (cards)", () => {
   it('says "Location not stated" for an in-person or hybrid event without one, never "Online"', () => {
@@ -23,20 +24,29 @@ describe("formatPlace (cards)", () => {
     expect(formatPlace(makeOpportunity())).toBe("Waterloo, ON");
   });
 
-  it('says "country not stated" instead of guessing one', () => {
+  it("never adds a country the source doesn't state (cards stay short; the event page says it's not stated)", () => {
     const o = makeOpportunity({ location: { venue: null, city: "Waterloo", region: "ON", country: null } });
-    expect(formatPlace(o)).toBe("Waterloo, ON (country not stated)");
+    expect(formatPlace(o)).toBe("Waterloo, ON");
   });
 
   it("falls back to the venue when there's no city", () => {
     const o = makeOpportunity({ format: "hybrid", location: { venue: "Fictional Hall", city: null, region: null, country: null } });
-    expect(formatPlace(o)).toBe("Fictional Hall (country not stated) or online");
+    expect(formatPlace(o)).toBe("Fictional Hall or online");
   });
 
   it("travel reasons don't assume a city that isn't stated", () => {
     const o = makeOpportunity({ location: { venue: "Fictional Hall", city: null, region: null, country: null } });
     const reasons = explainRelevance(o, makeProfile(), summarizeCosts(o)).reasons.map((r) => r.text);
     expect(reasons).toContain("City not stated, so travel can't be compared");
+  });
+});
+
+describe("location estimates", () => {
+  it("validation needs a location and a note for an estimate", () => {
+    const base = makeOpportunity({ format: "in-person" });
+    expect(() => parseOpportunities([{ ...base, locationEstimate: { basis: "estimated by AI", note: "x" } }], "t")).not.toThrow();
+    expect(() => parseOpportunities([{ ...base, location: null, locationEstimate: { basis: "estimated by AI", note: "x" } }], "t")).toThrow(/needs a location/);
+    expect(() => parseOpportunities([{ ...base, locationEstimate: { basis: "guessed", note: "x" } as never }], "t")).toThrow(/locationEstimate/);
   });
 });
 
@@ -50,7 +60,7 @@ describe("trustOf", () => {
 
   it("labels an AI-estimated timezone as such", () => {
     const o = makeOpportunity({ dataset: "real", timezoneConfirmation: { basis: "estimated by AI", note: "x", confirmedOn: "2026-11-30" } });
-    expect(describeTimezoneSource(o)).toEqual({ label: "Timezone estimated by AI", detail: "the source doesn't state it; check the official page" });
+    expect(describeTimezoneSource(o)).toEqual({ label: "Timezone estimated by AI", detail: null });
   });
 
   it("auto-added listings show how their timezone was decided; demo events don't", () => {
