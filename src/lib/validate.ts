@@ -130,6 +130,12 @@ export function parseOpportunities(raw: unknown, sourceName: string, options: Pa
       }
     }
 
+    if (o.locationEstimate !== undefined) {
+      const e = o.locationEstimate as Record<string, unknown> | null;
+      if (!e || e.basis !== "estimated by AI" || typeof e.note !== "string" || !e.note.trim()) fail('"locationEstimate" needs basis "estimated by AI" and a note');
+      if (!o.location) fail('"locationEstimate" needs a location');
+    }
+
     for (const key of ["officialUrl", "sourceUrl"]) if (!isHttpUrl(o[key])) fail(`"${key}" must be an http(s) URL`);
     if (o.applyUrl !== null && !isHttpUrl(o.applyUrl)) fail('"applyUrl" must be an http(s) URL or null');
     if (o.sourceUrls !== undefined && (!Array.isArray(o.sourceUrls) || !o.sourceUrls.every(isHttpUrl))) {

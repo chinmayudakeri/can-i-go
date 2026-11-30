@@ -76,6 +76,13 @@ export interface EventLocation {
   country: string | null;
 }
 
+/** Set when the source doesn't state where the event is and the extraction model estimated it. */
+export interface LocationEstimate {
+  basis: "estimated by AI";
+  /** The model's one-line reason, e.g. "Hosted by McMaster University in Hamilton, Ontario." */
+  note: string;
+}
+
 /** Where a fact came from, so the UI can show it next to the claim. */
 export interface Evidence {
   /** Short excerpt or paraphrase from the source. Real listings: verbatim from the fetched page. */
@@ -148,8 +155,10 @@ export interface Opportunity {
   applyUrl: string | null;
 
   format: EventFormat;
-  /** `null` for online-only events. */
+  /** `null` for online-only events, or when the source doesn't say where it is. */
   location: EventLocation | null;
+  /** Real listings only: the location above is the model's estimate, not stated by the source. */
+  locationEstimate?: LocationEstimate;
   /** IANA timezone, e.g. "America/Toronto". */
   timezone: string;
   /**
