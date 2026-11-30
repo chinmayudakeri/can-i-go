@@ -74,6 +74,7 @@ export function describeTimezoneStatus(record: PendingRecord): string {
 
 export function describeListingTimezone(o: Opportunity): string {
   const c = o.timezoneConfirmation;
+  if (c?.basis === "estimated by AI") return terminalSafe(`Timezone: ${o.timezone} (ESTIMATED BY AI, not stated by the source; check it). Reason: ${c.note}`);
   if (c) return terminalSafe(`${TIMEZONE_CONFIRMED_LABEL}: ${o.timezone}, on ${c.confirmedOn}. Note: ${c.note}`);
   return terminalSafe(`Timezone: ${o.timezone} (${DERIVED_FROM_LOCATION})`);
 }

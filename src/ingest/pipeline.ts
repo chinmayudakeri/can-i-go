@@ -215,7 +215,9 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
         continue;
       }
 
-      if (autoPublish && !match) {
+      const estimatedZone = opportunity.timezoneConfirmation?.basis === "estimated by AI";
+      // An AI-estimated timezone always waits for a person, even with --auto-publish.
+      if (autoPublish && !match && !estimatedZone) {
         // Not reviewed by a person: kept apart from listings.json and always labelled as such on the site.
         const upsert = upsertListing(nextAuto, { ...opportunity, id: opportunity.id.replace(/^real-/, AUTO_ID_PREFIX) });
         nextAuto = upsert.listings;
@@ -238,7 +240,7 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
       pending = [...pending.filter((p) => p.itemKey !== doc.itemKey), record];
       state[doc.itemKey] = { textHash, lastFetched: doc.fetchedAt, outcome: "pending", ...(prev?.listingId ? { listingId: prev.listingId } : {}) };
       report.pending++;
-      log(`+ ${opportunity.name}: pending review${match ? ` (update to ${match.id})` : ""}`);
+      log(`+ ${opportunity.name}: pending review${estimatedZone ? ` (timezone estimated by AI: ${opportunity.timezone})` : ""}${match ? ` (update to ${match.id})` : ""}`);
     }
   }
 

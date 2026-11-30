@@ -274,6 +274,17 @@ describe("runIngest with autoPublish", () => {
     expect(await store.readAutoListings()).toEqual([]);
   });
 
+  it("never auto-publishes a record whose timezone the AI estimated", async () => {
+    const provider = new MockProvider(
+      () => goodResponse({ location: f(null, null, null) }),
+      () => ({ timezone: "America/Toronto", reason: "Waterloo, Ontario." }),
+    );
+    const report = await autoIngest([makeDoc()], provider);
+    expect(report).toMatchObject({ autoPublished: [], pending: 1, callsUsed: 2 });
+    expect((await store.readPending())[0].opportunity?.timezoneConfirmation?.basis).toBe("estimated by AI");
+    expect(await store.readAutoListings()).toEqual([]);
+  });
+
   it("bumps lastVerified on unchanged auto listings without a call", async () => {
     const provider = good();
     await autoIngest([makeDoc()], provider);
