@@ -269,5 +269,97 @@
       "note": "Hack Western is hosted by Western University, which is located in London, Ontario.",
       "confirmedOn": "2026-11-30"
     }
+  },
+  {
+    "name": "Hack Canada 2027",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "No description stated by the source.",
+    "officialUrl": "https://hackcanada.org/",
+    "applyUrl": "https://app.hackcanada.org/apply",
+    "format": "in-person",
+    "location": null,
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": "any",
+      "programs": null,
+      "years": null,
+      "experienceLevels": "any",
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": "partial",
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://hackcanada.org/",
+    "sourceUrls": [
+      "https://hackcanada.org/"
+    ],
+    "lastVerified": "2026-11-30",
+    "evidence": {
+      "beginnerFriendly": {
+        "quote": "First-time hackers are very welcome — no experience needed.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Any student in high school or university.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "eligibility.universities": {
+        "quote": "Any student in high school or university.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "First-time hackers are very welcome — no experience needed.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Hack Canada is free, including meals, swag and workshops for every attendee.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "Yes — every meal, plus snacks and drinks all weekend.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "We offer partial travel reimbursement for hackers coming from outside the region.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "January 8-10, 2027",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "January 8-10, 2027",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hack-canada-2027-01-08",
+    "timezone": "America/Toronto",
+    "start": "2027-01-08T00:00:00-05:00",
+    "end": "2027-01-10T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The event explicitly states it is held at the University of Toronto in Toronto, Ontario.",
+      "confirmedOn": "2026-11-30"
+    }
   }
 ]

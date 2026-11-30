@@ -51,5 +51,11 @@
     "textHash": "4726e87f135a2295c8a9fd52068afcfed7fbcb2aa78d657c00371b96dacbc607",
     "lastFetched": "2026-11-30T19:06:19.368Z",
     "outcome": "failed"
+  },
+  "page:https://hackcanada.org/": {
+    "textHash": "33374a7b216fe73fe8bcba328296fc274a01046e10cfa0d18055a6b400681e14",
+    "lastFetched": "2026-11-30T19:05:38.226Z",
+    "outcome": "approved",
+    "listingId": "real-hack-canada-2027-01-08"
   }
 }
