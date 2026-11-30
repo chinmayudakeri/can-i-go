@@ -611,5 +611,94 @@
       "note": "HackBU is hosted at Binghamton University, located in Vestal, NY, which is in the Eastern Time zone.",
       "confirmedOn": "2026-11-30"
     }
+  },
+  {
+    "name": "SpartaHack 12",
+    "organizer": "Michigan State University",
+    "type": "hackathon",
+    "description": "SpartaHack brings students together at Michigan State University to learn, experiment, and build ambitious projects in 24 hours.",
+    "officialUrl": "https://www.spartahack.com/",
+    "applyUrl": "https://www.spartahack.com/sign-in?next=%2Fevents%2Fspartahack-12%2Fapply",
+    "format": "in-person",
+    "location": null,
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "Review the participant policy and complete the consent requirements in your application before attending."
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": "partial",
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://www.spartahack.com/",
+    "sourceUrls": [
+      "https://www.spartahack.com/"
+    ],
+    "lastVerified": "2026-11-30",
+    "evidence": {
+      "beginnerFriendly": {
+        "quote": "SpartaHack welcomes first-time hackers",
+        "sourceUrl": "https://www.spartahack.com/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "SpartaHack brings students together",
+        "sourceUrl": "https://www.spartahack.com/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Review the participant policy and complete the consent requirements in your application before attending.",
+        "sourceUrl": "https://www.spartahack.com/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "SpartaHack is free for accepted participants.",
+        "sourceUrl": "https://www.spartahack.com/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "Transportation support may be available under the travel support terms.",
+        "sourceUrl": "https://www.spartahack.com/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Feb 6–7, 2027",
+        "sourceUrl": "https://www.spartahack.com/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Feb 6–7, 2027",
+        "sourceUrl": "https://www.spartahack.com/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "Submit your application by November 29, 2026, at 11:59 p.m. Eastern Time",
+        "sourceUrl": "https://www.spartahack.com/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-spartahack-12-2027-02-06",
+    "timezone": "America/Detroit",
+    "start": "2027-02-06T00:00:00-05:00",
+    "end": "2027-02-07T23:59:59-05:00",
+    "applicationDeadline": "2026-11-29T23:59:00-05:00",
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "SpartaHack is hosted at Michigan State University in East Lansing, Michigan.",
+      "confirmedOn": "2026-11-30"
+    }
   }
 ]

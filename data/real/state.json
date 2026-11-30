@@ -32,31 +32,16 @@
     "outcome": "approved",
     "listingId": "real-hack-western-13-2026-11-20"
   },
-  "page:https://www.shehacks.ca/": {
-    "textHash": "2cb7a7dbe8a9230ab415e2bac81e2f454d2f10c85e7d55362c6b04543099082f",
-    "lastFetched": "2026-11-30T19:05:42.893Z",
-    "outcome": "failed"
-  },
-  "page:https://2027.uottahack.ca/": {
-    "textHash": "6148b9a8df4ecd337e14a40801d56a41c8482a8e4ed9570f37f14b12d1059a6e",
-    "lastFetched": "2026-11-30T19:05:56.784Z",
-    "outcome": "failed"
-  },
-  "page:https://ellehacks.com/": {
-    "textHash": "557a1bf40436bcc199c3bb02eb7ca7f27aeefbbcaaeb2814dcd8708e370c0e79",
-    "lastFetched": "2026-11-30T19:06:03.421Z",
-    "outcome": "failed"
-  },
-  "page:http://makeuoft.ca/": {
-    "textHash": "4726e87f135a2295c8a9fd52068afcfed7fbcb2aa78d657c00371b96dacbc607",
-    "lastFetched": "2026-11-30T19:06:19.368Z",
-    "outcome": "failed"
-  },
   "page:https://hackcanada.org/": {
     "textHash": "33374a7b216fe73fe8bcba328296fc274a01046e10cfa0d18055a6b400681e14",
     "lastFetched": "2026-11-30T19:05:38.226Z",
     "outcome": "approved",
     "listingId": "real-hack-canada-2027-01-08"
+  },
+  "page:https://www.shehacks.ca/": {
+    "textHash": "2cb7a7dbe8a9230ab415e2bac81e2f454d2f10c85e7d55362c6b04543099082f",
+    "lastFetched": "2026-11-30T19:05:42.893Z",
+    "outcome": "failed"
   },
   "page:https://www.deltahacks.com/": {
     "textHash": "dc098ae974ad88170d44ac50b588770e1348176b992be9550d63864a85349ae3",
@@ -64,16 +49,37 @@
     "outcome": "approved",
     "listingId": "real-deltahacks-13-2027-01-09"
   },
+  "page:https://2027.uottahack.ca/": {
+    "textHash": "6148b9a8df4ecd337e14a40801d56a41c8482a8e4ed9570f37f14b12d1059a6e",
+    "lastFetched": "2026-11-30T19:05:56.784Z",
+    "outcome": "failed"
+  },
   "page:https://hackville.io/": {
     "textHash": "edc8bb95b40c7682c81716ad5ca4d359cf12c75a73f0de6f21ba370f51457386",
     "lastFetched": "2026-11-30T19:05:59.429Z",
     "outcome": "approved",
     "listingId": "real-hack-ville-2027-01-23"
   },
+  "page:https://ellehacks.com/": {
+    "textHash": "557a1bf40436bcc199c3bb02eb7ca7f27aeefbbcaaeb2814dcd8708e370c0e79",
+    "lastFetched": "2026-11-30T19:06:03.421Z",
+    "outcome": "failed"
+  },
   "page:https://hackbu.org/": {
     "textHash": "8d129da11cf19241205592db74902d4b463ff5eeb262c75e335a8a0eb42c54c6",
     "lastFetched": "2026-11-30T19:06:05.637Z",
     "outcome": "approved",
     "listingId": "real-hackbu-2027-01-30"
+  },
+  "page:https://www.spartahack.com/": {
+    "textHash": "4d0d7795e5ea867f8f5e716a3785a0fe05a6f51e17ffb2e293d91d7eab935433",
+    "lastFetched": "2026-11-30T19:06:10.028Z",
+    "outcome": "approved",
+    "listingId": "real-spartahack-12-2027-02-06"
+  },
+  "page:http://makeuoft.ca/": {
+    "textHash": "4726e87f135a2295c8a9fd52068afcfed7fbcb2aa78d657c00371b96dacbc607",
+    "lastFetched": "2026-11-30T19:06:19.368Z",
+    "outcome": "failed"
   }
 }
