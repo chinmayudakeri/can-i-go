@@ -26,6 +26,11 @@ describe("exportShortlistIcs", () => {
     expect(exportShortlistIcs([makeOpportunity({ dataset: "real", format: "online", location: null })], NOW)).toContain("LOCATION:Online");
   });
 
+  it("marks an estimated location as estimated", () => {
+    const o = makeOpportunity({ dataset: "real", locationEstimate: { basis: "estimated by AI", note: "x" } });
+    expect(exportShortlistIcs([o], NOW)).toMatch(/LOCATION:.*\(estimated\\, check the official page\)/);
+  });
+
   it("a deadline with an unknown cutoff is an all-day entry on its date", () => {
     const text = exportShortlistIcs([makeOpportunity({ applicationDeadline: "2026-11-01T23:59:59-05:00", exactCutoffUnknown: true })], NOW);
     expect(text).toContain("DTSTART;VALUE=DATE:20261101\r\nDTEND;VALUE=DATE:20261102");

@@ -49,6 +49,7 @@ function basicDate(date: string): string {
 function placeText(o: Opportunity): string | null {
   if (o.format === "online") return "Online";
   if (!o.location) return null;
+  if (o.locationEstimate) return `${[o.location.venue, o.location.city, o.location.region, o.location.country].filter(Boolean).join(", ")} (estimated, check the official page)`;
   const parts = [o.location.venue, o.location.city, o.location.region, o.location.country].filter(Boolean).join(", ");
   return o.format === "hybrid" ? `${parts} (or online)` : parts;
 }
