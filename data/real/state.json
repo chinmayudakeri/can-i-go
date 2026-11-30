@@ -19,5 +19,11 @@
     "textHash": "719399a4ba208d097d05b1aad6d5306ee31c686662a2398814a5e4399e038360",
     "lastFetched": "2026-11-30T05:16:23.612Z",
     "outcome": "failed"
+  },
+  "page:https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026": {
+    "textHash": "c379226f1f6744392a17186c1af0349dbb7053e2385cf70e07c3c0fe16034ede",
+    "lastFetched": "2026-11-30T05:17:44.899Z",
+    "outcome": "approved",
+    "listingId": "real-technovation-waterloo-mini-hackathon-2026-11-07"
   }
 }

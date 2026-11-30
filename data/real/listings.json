@@ -85,5 +85,81 @@
       "note": "https://www.torontomu.ca/",
       "confirmedOn": "2026-11-06"
     }
+  },
+  {
+    "name": "Technovation Waterloo Mini-Hackathon 2026",
+    "organizer": "Technovation Waterloo Chapter",
+    "type": "hackathon",
+    "description": "Guests of participants are invited to attend the Pitch Presentations & Awards Ceremony at our annual Technovation Mini-Hackathon!",
+    "officialUrl": "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026",
+    "applyUrl": "https://uwaterloo.ca/women-in-computer-science/events/technovation-mini-hackathon-2025",
+    "format": "in-person",
+    "location": {
+      "venue": "Davis Centre (DC)",
+      "city": "Waterloo",
+      "region": "ON",
+      "country": "Canada"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "EVERYONE attending (including parents, siblings, and friends) is required to register for this event"
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "partial",
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026",
+    "sourceUrls": [
+      "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026"
+    ],
+    "lastVerified": "2026-11-30",
+    "evidence": {
+      "location": {
+        "quote": "Davis Centre (DC) - 200 University Ave W Waterloo ON N2L 0A4 Canada",
+        "sourceUrl": "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "EVERYONE attending (including parents, siblings, and friends) is required to register for this event",
+        "sourceUrl": "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "Food: Dinner (TBA) will be provided.",
+        "sourceUrl": "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Saturday, Nov 7, 2026 at 5:00 PM - 7:30 PM EST",
+        "sourceUrl": "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Saturday, Nov 7, 2026 at 5:00 PM - 7:30 PM EST",
+        "sourceUrl": "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "register for this event by Monday, November 2nd, 2026.",
+        "sourceUrl": "https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026",
+        "basis": "stated"
+      }
+    },
+    "id": "real-technovation-waterloo-mini-hackathon-2026-11-07",
+    "timezone": "America/Toronto",
+    "start": "2026-11-07T17:00:00-05:00",
+    "end": "2026-11-07T19:30:00-05:00",
+    "applicationDeadline": "2026-11-02T23:59:59-05:00",
+    "exactCutoffUnknown": true
   }
 ]
