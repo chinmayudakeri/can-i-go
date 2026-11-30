@@ -12,6 +12,14 @@ export interface ExtractionInput {
 export interface ExtractionProvider {
   readonly name: string;
   extract(input: ExtractionInput): Promise<unknown>;
+  /** Optional: proposes { timezone, reason } when the verified facts don't determine one. Untrusted like extract(). */
+  estimateTimezone?(input: TimezoneEstimateInput): Promise<unknown>;
+}
+
+export interface TimezoneEstimateInput extends ExtractionInput {
+  /** Verified facts only: the event's name and its stated location, if any. */
+  name: string;
+  location: string | null;
 }
 
 /** A provider failure that retrying won't fix (bad key, bad model, malformed response). */

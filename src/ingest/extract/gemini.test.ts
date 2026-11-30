@@ -60,6 +60,18 @@ const attempts = async (fetchImpl: ReturnType<typeof vi.fn<typeof fetch>>) => {
   return fetchImpl.mock.calls.length;
 };
 
+describe("GeminiProvider: estimateTimezone", () => {
+  it("sends the timezone prompt and schema, with the verified name and location, and parses the answer", async () => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => json(v3Response({ timezone: "America/Toronto", reason: "Western University, London, Ontario." })));
+    const out = await provider(fetchImpl).estimateTimezone({ ...input, name: "Hack Western 13", location: null });
+    expect(out).toEqual({ timezone: "America/Toronto", reason: "Western University, London, Ontario." });
+    const body = JSON.parse(fetchImpl.mock.calls[0][1]!.body as string);
+    expect(body.generationConfig.responseSchema.required).toEqual(["timezone", "reason"]);
+    expect(body.contents[0].parts[0].text).toMatch(/^Event name: Hack Western 13\nStated location: not stated\n/);
+    expect(body.systemInstruction.parts[0].text).toMatch(/IANA timezone/);
+  });
+});
+
 describe("GeminiProvider: response shapes", () => {
   it("parses the Gemini 2.x shape", async () => {
     const out = await provider(async () => json(v2Response(goodResponse())), "gemini-2.5-flash").extract(input);

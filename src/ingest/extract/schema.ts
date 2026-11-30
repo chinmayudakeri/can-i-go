@@ -100,3 +100,13 @@ export const EXTRACTION_SCHEMA: Schema = {
     "lodgingSupport", "foodSupport", "travelSupport", "tags", "beginnerFriendly",
   ],
 };
+
+/** For estimateTimezone: an IANA name (or null) and the clue it came from. */
+export const TIMEZONE_SCHEMA: Schema = {
+  type: "object",
+  properties: {
+    timezone: { type: "string", nullable: true },
+    reason: { type: "string" },
+  },
+  required: ["timezone", "reason"],
+};

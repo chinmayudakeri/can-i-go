@@ -1,7 +1,7 @@
 import { RetryableError, parseRetryAfter } from "../backoff";
-import { SYSTEM_INSTRUCTION, buildUserPrompt } from "./prompt";
-import { EXTRACTION_SCHEMA } from "./schema";
-import { ProviderError, type ExtractionInput, type ExtractionProvider } from "./types";
+import { SYSTEM_INSTRUCTION, TIMEZONE_INSTRUCTION, buildTimezonePrompt, buildUserPrompt } from "./prompt";
+import { EXTRACTION_SCHEMA, TIMEZONE_SCHEMA } from "./schema";
+import { ProviderError, type ExtractionInput, type ExtractionProvider, type TimezoneEstimateInput } from "./types";
 
 /**
  * Gemini free tier via the REST API (no SDK). The key is read from .env by
@@ -118,17 +118,25 @@ export class GeminiProvider implements ExtractionProvider {
   }
 
   async extract({ text, sourceUrl }: ExtractionInput): Promise<unknown> {
+    return this.generate(SYSTEM_INSTRUCTION, buildUserPrompt(text, sourceUrl), EXTRACTION_SCHEMA);
+  }
+
+  async estimateTimezone({ text, sourceUrl, name, location }: TimezoneEstimateInput): Promise<unknown> {
+    return this.generate(TIMEZONE_INSTRUCTION, buildTimezonePrompt(text, sourceUrl, name, location), TIMEZONE_SCHEMA);
+  }
+
+  private async generate(systemInstruction: string, userText: string, responseSchema: unknown): Promise<unknown> {
     let res: Response;
     try {
       res = await this.fetchImpl(`${ENDPOINT}/${this.model}:generateContent`, {
         method: "POST",
         headers: { "content-type": "application/json", "x-goog-api-key": this.apiKey },
         body: JSON.stringify({
-          systemInstruction: { parts: [{ text: SYSTEM_INSTRUCTION }] },
-          contents: [{ role: "user", parts: [{ text: buildUserPrompt(text, sourceUrl) }] }],
+          systemInstruction: { parts: [{ text: systemInstruction }] },
+          contents: [{ role: "user", parts: [{ text: userText }] }],
           // No temperature: Gemini 3 models can loop or stall below the default of 1.0, and
-          // determinism isn't needed because every value is verified against the page in code.
-          generationConfig: { responseMimeType: "application/json", responseSchema: EXTRACTION_SCHEMA },
+          // determinism isn't needed because every value is verified in code.
+          generationConfig: { responseMimeType: "application/json", responseSchema },
         }),
         signal: AbortSignal.timeout(this.timeoutMs),
       });
