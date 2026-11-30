@@ -535,5 +535,81 @@
       "note": "Hackville is held at Sheridan College's Trafalgar Campus in Oakville, Ontario, which is in the Eastern Time zone.",
       "confirmedOn": "2026-11-30"
     }
+  },
+  {
+    "name": "HackBU 2027",
+    "organizer": "HackBU",
+    "type": "hackathon",
+    "description": "Over about 24 hours, teams take an idea and turn it into a web app, a mobile app or a hardware project — whatever they can make in the time.",
+    "officialUrl": "https://hackbu.org/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": null,
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": "any",
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": "none",
+    "tags": [
+      "Web"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://hackbu.org/",
+    "sourceUrls": [
+      "https://hackbu.org/"
+    ],
+    "lastVerified": "2026-11-30",
+    "evidence": {
+      "beginnerFriendly": {
+        "quote": "You don’t need any experience to come.",
+        "sourceUrl": "https://hackbu.org/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "College students",
+        "sourceUrl": "https://hackbu.org/",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "No experience required.",
+        "sourceUrl": "https://hackbu.org/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "HackBU is not providing charter buses this year. If you are traveling from another school, please arrange your own transportation to Binghamton.",
+        "sourceUrl": "https://hackbu.org/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "January 30–31, 2027",
+        "sourceUrl": "https://hackbu.org/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "January 30–31, 2027",
+        "sourceUrl": "https://hackbu.org/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hackbu-2027-01-30",
+    "timezone": "America/New_York",
+    "start": "2027-01-30T00:00:00-05:00",
+    "end": "2027-01-31T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "HackBU is hosted at Binghamton University, located in Vestal, NY, which is in the Eastern Time zone.",
+      "confirmedOn": "2026-11-30"
+    }
   }
 ]
