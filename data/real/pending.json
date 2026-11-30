@@ -1,8 +1,6 @@
 [
   {
-    "opportunity": null,
-    "flag": "needs reviewer timezone",
-    "draft": {
+    "opportunity": {
       "name": "Hack Western 13",
       "organizer": "The Hack Western 13 Team",
       "type": "hackathon",
@@ -11,9 +9,6 @@
       "applyUrl": "https://www.hackwestern.com/apply",
       "format": "in-person",
       "location": null,
-      "startLocal": "2026-11-20T21:00",
-      "endLocal": "2026-11-22T08:50",
-      "deadlineLocal": "2026-10-18T23:59",
       "eligibility": {
         "studentStatusRequired": true,
         "universities": null,
@@ -28,10 +23,7 @@
         "min": 1,
         "max": 4
       },
-      "registrationFee": {
-        "amount": 0,
-        "currency": "CAD"
-      },
+      "registrationFee": null,
       "travelCostEstimate": null,
       "lodgingSupport": "full",
       "foodSupport": "full",
@@ -71,11 +63,6 @@
           "sourceUrl": "https://www.hackwestern.com/",
           "basis": "stated"
         },
-        "registrationFee": {
-          "quote": "Hack Western is completely free to attend",
-          "sourceUrl": "https://www.hackwestern.com/",
-          "basis": "stated"
-        },
         "lodgingSupport": {
           "quote": "We cover food, travel, and lodging so you can focus on bringing your ideas to life!",
           "sourceUrl": "https://www.hackwestern.com/",
@@ -108,11 +95,22 @@
           "sourceUrl": "https://www.hackwestern.com/",
           "basis": "stated"
         }
+      },
+      "id": "real-hack-western-13-2026-11-20",
+      "timezone": "America/Toronto",
+      "start": "2026-11-20T21:00:00-05:00",
+      "end": "2026-11-22T08:50:00-05:00",
+      "applicationDeadline": "2026-10-18T23:59:00-04:00",
+      "exactCutoffUnknown": false,
+      "timezoneConfirmation": {
+        "basis": "estimated by AI",
+        "note": "Hack Western is hosted by Western University, which is located in London, Ontario.",
+        "confirmedOn": "2026-11-30"
       }
     },
     "itemKey": "page:https://www.hackwestern.com/",
-    "textHash": "80357bfdda35aad2893457a7fba84ef2b2819130061381031cb3307291bb4b53",
-    "fetchedAt": "2026-11-30T18:48:23.943Z",
+    "textHash": "8d02dc9b689dc1a56c3345ff0ca0bcf9e1e3e5e7e4f3bf415c6e82b9c8995d33",
+    "fetchedAt": "2026-11-30T18:59:46.352Z",
     "fields": [
       {
         "field": "name",
@@ -162,7 +160,7 @@
         "value": [
           "Web"
         ],
-        "quote": "build web, mobile, and hardware projects",
+        "quote": "At Hack Western, participants will collaborate in teams of up to four to build web, mobile, and hardware projects.",
         "basis": "inferred"
       },
       {
@@ -197,11 +195,11 @@
       },
       {
         "field": "timezone",
-        "status": "missing",
-        "value": null,
+        "status": "kept",
+        "value": "America/Toronto",
         "quote": null,
-        "basis": null,
-        "reason": "the location was not verified"
+        "basis": "estimated by AI",
+        "reason": "Hack Western is hosted by Western University, which is located in London, Ontario."
       },
       {
         "field": "start",
@@ -278,13 +276,14 @@
       },
       {
         "field": "registrationFee",
-        "status": "kept",
+        "status": "discarded",
         "value": {
           "amount": 0,
           "currency": "CAD"
         },
         "quote": "Hack Western is completely free to attend",
-        "basis": "stated"
+        "basis": "inferred",
+        "reason": "inferred, but this field must be stated by the source"
       },
       {
         "field": "travelCostEstimate",
