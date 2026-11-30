@@ -28,9 +28,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         </header>
         <div className="demo-banner" role="note">
           {realListings.length > 0 || autoListings.length > 0
-            ? "Events marked DEMO are fictional. Real listings show their source and when they were last verified."
+            ? "DEMO events are fictional."
             : "Demo mode: every event shown is fictional."}{" "}
-          {autoListings.length > 0 && "Events marked “Auto-added · not reviewed” were found automatically and no person has checked them yet. "}
+          {autoListings.length > 0 && "“Auto-added” events haven't been reviewed yet. "}
           Your calendar stays in this browser.
         </div>
         <main id="main">{children}</main>

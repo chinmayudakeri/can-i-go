@@ -2,12 +2,12 @@
 
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
-import { CostList } from "@/components/CostList";
 import { DatasetLabel } from "@/components/DatasetLabel";
 import { DeadlineText } from "@/components/DeadlineText";
 import { downloadFile } from "@/components/download";
 import { EligibilityBadge } from "@/components/EligibilityBadge";
 import { FeasibilitySummary } from "@/components/FeasibilitySummary";
+import { FeeLine } from "@/components/FeeLine";
 import { PlaceText } from "@/components/PlaceText";
 import { StateMessage } from "@/components/StateMessage";
 import { useNow } from "@/hooks/useNow";
@@ -156,7 +156,7 @@ function Shortlist({ opportunities, profile }: { opportunities: Opportunity[]; p
                   </dd>
                   <dt>Cost</dt>
                   <dd>
-                    <CostList costs={item.costs} />
+                    <FeeLine costs={item.costs} />
                   </dd>
                   <dt>Your status</dt>
                   <dd>{STATUS_LABELS[s.status]}</dd>
@@ -218,7 +218,7 @@ function Shortlist({ opportunities, profile }: { opportunities: Opportunity[]; p
               <Row label="Cost">
                 {columns.map(({ item }) => (
                   <td key={item.opportunity.id}>
-                    <CostList costs={item.costs} />
+                    <FeeLine costs={item.costs} />
                   </td>
                 ))}
               </Row>

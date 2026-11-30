@@ -1,11 +1,11 @@
 import Link from "next/link";
 import type { FeedItem } from "@/lib/feed";
 import { FORMAT_LABELS, TYPE_LABELS, formatEventDates } from "@/lib/format";
-import { CostList } from "./CostList";
 import { DatasetLabel } from "./DatasetLabel";
 import { DeadlineText } from "./DeadlineText";
 import { EligibilityBadge } from "./EligibilityBadge";
 import { FeasibilitySummary } from "./FeasibilitySummary";
+import { FeeLine } from "./FeeLine";
 import { PlaceText } from "./PlaceText";
 import { RelevanceReasons } from "./RelevanceReasons";
 import { ShortlistButton } from "./ShortlistButton";
@@ -27,7 +27,8 @@ export function OpportunityCard({
 }) {
   const { opportunity: o, eligibility, deadline, costs, relevance } = item;
   const href = `/events/${encodeURIComponent(o.id)}`;
-  const flagged = eligibility.checks.filter((c) => c.status === eligibility.status && c.status !== "matches");
+  // On cards, only name the rules that rule you out; what needs confirmation is listed on the event page.
+  const flagged = eligibility.status === "does-not-match" ? eligibility.checks.filter((c) => c.status === "does-not-match") : [];
 
   return (
     <article className={`card${deadline.kind === "passed" ? " card-passed" : ""}`}>
@@ -41,7 +42,7 @@ export function OpportunityCard({
         <h2>
           <Link href={href}>{o.name}</Link>
         </h2>
-        <p className="muted">{o.organizer}</p>
+        {o.organizer !== "Unknown" && <p className="muted">{o.organizer}</p>}
         <p className="when-where">
           {formatEventDates(o)} · <PlaceText opportunity={o} />
         </p>
@@ -52,16 +53,15 @@ export function OpportunityCard({
         {flagged.length > 0 && <span className="muted small">{flagged.map((c) => c.label).join(", ")}</span>}
       </section>
 
-      <DeadlineText deadline={deadline} opportunity={o} now={now} />
+      <div className="card-facts">
+        <DeadlineText deadline={deadline} opportunity={o} now={now} />
+        <FeeLine costs={costs} />
+      </div>
 
       {/* Attendance comes before relevance so a conflict is never buried under reasons to go. */}
       {feasibility !== "off" && <FeasibilitySummary feasibility={feasibility} detailHref={href} />}
 
-      <section aria-label="Costs">
-        <CostList costs={costs} />
-      </section>
-
-      <RelevanceReasons relevance={relevance} />
+      <RelevanceReasons relevance={relevance} compact />
 
       <footer className="card-footer">
         <ShortlistButton name={o.name} saved={saved} onToggle={onToggleSave} />

@@ -1,4 +1,4 @@
-import { formatDate, sourceHost, trustOf } from "@/lib/format";
+import { sourceHost, trustOf } from "@/lib/format";
 import type { Opportunity } from "@/lib/types";
 
 /**
@@ -8,7 +8,7 @@ import type { Opportunity } from "@/lib/types";
  */
 export function DatasetLabel({ opportunity: o }: { opportunity: Opportunity }) {
   const trust = trustOf(o);
-  const checked = formatDate(`${o.lastVerified}T12:00:00Z`, "UTC");
+  const checked = new Date(`${o.lastVerified}T12:00:00Z`).toLocaleDateString("en-CA", { month: "short", day: "numeric", timeZone: "UTC" });
   if (trust.kind === "demo") {
     return (
       <span className="chip chip-demo" title="Fictional demo event">
@@ -23,14 +23,14 @@ export function DatasetLabel({ opportunity: o }: { opportunity: Opportunity }) {
           {trust.label}
         </span>
         <span className="chip chip-source">
-          Source: {sourceHost(o.sourceUrl)} · Last checked {checked}
+          {sourceHost(o.sourceUrl)} · checked {checked}
         </span>
       </>
     );
   }
   return (
     <span className="chip chip-source">
-      Source: {sourceHost(o.sourceUrl)} · Verified {checked}
+      {sourceHost(o.sourceUrl)} · verified {checked}
     </span>
   );
 }

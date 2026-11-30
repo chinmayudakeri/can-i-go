@@ -280,7 +280,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
             <FeedSection
               id="real-listings"
               title="Real listings"
-              note="Reviewed events from real sources. Each shows its source and when it was last verified."
+              note="Checked against each event's own website."
               items={items.filter((i) => trustOf(i.opportunity).kind === "reviewed")}
               empty={
                 opportunities.some((o) => trustOf(o).kind === "reviewed")
@@ -295,7 +295,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
               <FeedSection
                 id="auto-listings"
                 title="Auto-added (not reviewed)"
-                note="Found and checked automatically against their source pages, but no person has reviewed them yet. Check the official page before relying on one."
+                note="Found automatically, not reviewed yet. Check the official page."
                 items={items.filter((i) => trustOf(i.opportunity).kind === "auto")}
                 empty="No auto-added events match these filters."
                 now={now}
@@ -306,7 +306,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
             <FeedSection
               id="demo-listings"
               title="Demo (fictional)"
-              note="Made-up events for trying the app. None of these are real."
+              note="Made-up events for trying the app."
               items={items.filter((i) => trustOf(i.opportunity).kind === "demo")}
               empty="No demo events match these filters."
               now={now}
