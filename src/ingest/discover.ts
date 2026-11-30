@@ -220,10 +220,20 @@ export function harvestCandidates(docs: { sourceUrl: string; text: string }[], k
     if (linksAt === -1) continue;
     for (const line of lines.slice(linksAt + 1)) {
       const m = /^- (?:(.*): )?(https?:\/\/\S+)$/.exec(line);
-      if (m && mentions(`${m[1] ?? ""} ${m[2]}`)) add(m[2], doc.sourceUrl, m[1] ?? "");
+      if (m && mentions(`${m[1] ?? ""} ${pathOf(m[2])}`)) add(m[2], doc.sourceUrl, m[1] ?? "");
     }
   }
   return out.slice(0, max);
+}
+
+/** Path and query only, so a keyword in the site's own domain (hackathonradar.com) doesn't match every link. */
+function pathOf(raw: string): string {
+  try {
+    const url = new URL(raw);
+    return decodeURIComponent(`${url.pathname}${url.search}`);
+  } catch {
+    return "";
+  }
 }
 
 export type CandidateDecision =

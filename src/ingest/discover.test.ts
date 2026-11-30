@@ -125,6 +125,18 @@ describe("harvestCandidates", () => {
     expect(harvestCandidates(docs).map((c) => [c.url, c.label])).toEqual([["https://maple.example/2026", "Maple Hacks"]]);
   });
 
+  it("ignores a keyword in the domain, so a hackathon site's own nav links aren't candidates", () => {
+    const text = [
+      "Links:",
+      "- Pricing: https://www.hackathonradar.example/pricing?from=discover_locked",
+      "- Europe: https://www.hackathonradar.example/discover/europe",
+      "- Hack the Valley: https://www.hackathonradar.example/database/hackathon/hack-the-valley-11-2026",
+    ].join("\n");
+    expect(harvestCandidates([{ sourceUrl: "https://www.hackathonradar.example/discover/toronto", text }]).map((c) => c.url)).toEqual([
+      "https://www.hackathonradar.example/database/hackathon/hack-the-valley-11-2026",
+    ]);
+  });
+
   it("stops at the candidate limit", () => {
     const text = `Links:\n${Array.from({ length: 5 }, (_, i) => `- Hack ${i}: https://h${i}.example/`).join("\n")}`;
     expect(harvestCandidates([{ sourceUrl: "https://club.example", text }], undefined, 2)).toHaveLength(2);
