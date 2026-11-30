@@ -137,12 +137,13 @@ Edit `data/real/feeds.json`:
 
 ### Which sources are allowed
 
-Checked on 2026-10-18. These rules are enforced in `src/ingest/policy.ts`, for feeds and `--url` alike.
+Checked on 2026-10-18 unless noted. These rules are enforced in `src/ingest/policy.ts`, for feeds and `--url` alike.
 
 | Source | robots.txt | Terms of service | What we do |
 | --- | --- | --- | --- |
 | Devpost | Allows general crawlers | §4 forbids automated access, scraping, crawling or spidering | **Blocked** |
 | MLH | Allows most paths | Personal, non-commercial use only; no republishing without written consent | **Blocked** |
+| Hackathon Radar | Allows `/discover/` and `/database/` | §4 forbids bots or scrapers and redistributing its data without permission (checked 2026-11-30) | **Blocked** |
 | Luma | No rules for general crawlers | "must not access the Service by any means other than our publicly supported interfaces"; the official API needs paid Luma Plus | **iCal subscription feeds only**, no event pages |
 
 For any other site, `robots.txt` is checked automatically before every request (an unreachable robots.txt means we stay out). Terms of service can't be checked automatically, so you're responsible for the sites you add. Prefer each hackathon's own website.

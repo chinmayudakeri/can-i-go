@@ -17,6 +17,11 @@ describe("checkSitePolicy", () => {
     expect(check(url, "ics-feed").allowed).toBe(false);
   });
 
+  it.each(["https://www.hackathonradar.com/discover/toronto", "https://hackathonradar.com/database/hackathon/x"])("refuses Hackathon Radar (%s)", (url) => {
+    const decision = check(url);
+    expect(!decision.allowed && decision.reason).toMatch(/Hackathon Radar's terms/);
+  });
+
   it("refuses Luma event pages but allows its iCal subscription feeds", () => {
     expect(check("https://lu.ma/some-event").allowed).toBe(false);
     expect(check("https://luma.com/toronto").allowed).toBe(false);

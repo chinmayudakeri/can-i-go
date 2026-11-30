@@ -27,6 +27,11 @@ const SITE_POLICIES: SitePolicy[] = [
       "MLH's terms allow personal, non-commercial use only and forbid republishing or displaying site content without written consent. Add the hackathon from its own website instead.",
   },
   {
+    domains: ["hackathonradar.com"],
+    check: () =>
+      "Hackathon Radar's terms (§4) forbid using bots or scrapers to access the site, or redistributing its data, without permission. Add the hackathon from its own website instead.",
+  },
+  {
     domains: ["lu.ma", "luma.com"],
     // Luma's terms: "you must not access the Service by any means other than our publicly supported interfaces".
     // iCal subscriptions ("Add iCal Subscription" on a calendar or city page) are a documented feature;
