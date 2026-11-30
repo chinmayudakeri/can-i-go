@@ -101,11 +101,13 @@ export function trustOf(o: Pick<Opportunity, "dataset">): Trust {
 
 export const COUNTRY_NOT_STATED = "Country not stated";
 export const TIMEZONE_CONFIRMED_LABEL = "Timezone confirmed by reviewer";
+export const TIMEZONE_ESTIMATED_LABEL = "Timezone estimated by AI";
 
 /** How a real or auto-added listing's timezone was decided, for the detail page. Demo events have none. */
 export function describeTimezoneSource(opp: Opportunity): { label: string; detail: string | null } | null {
   if (trustOf(opp).kind === "demo") return null;
   const c = opp.timezoneConfirmation;
+  if (c?.basis === "estimated by AI") return { label: TIMEZONE_ESTIMATED_LABEL, detail: "the source doesn't state it; check the official page" };
   if (c) return { label: TIMEZONE_CONFIRMED_LABEL, detail: `on ${formatDate(`${c.confirmedOn}T12:00:00Z`, "UTC")}: ${c.note}` };
   return { label: "Derived from the stated location", detail: null };
 }

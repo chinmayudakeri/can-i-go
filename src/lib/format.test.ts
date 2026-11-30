@@ -48,6 +48,11 @@ describe("trustOf", () => {
     expect(trustOf({}).kind).toBe("demo");
   });
 
+  it("labels an AI-estimated timezone as such", () => {
+    const o = makeOpportunity({ dataset: "real", timezoneConfirmation: { basis: "estimated by AI", note: "x", confirmedOn: "2026-11-30" } });
+    expect(describeTimezoneSource(o)).toEqual({ label: "Timezone estimated by AI", detail: "the source doesn't state it; check the official page" });
+  });
+
   it("auto-added listings show how their timezone was decided; demo events don't", () => {
     expect(describeTimezoneSource(makeOpportunity({ dataset: "auto" }))?.label).toBe("Derived from the stated location");
     expect(describeTimezoneSource(makeOpportunity({ dataset: "demo" }))).toBeNull();

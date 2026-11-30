@@ -91,8 +91,9 @@ export interface Evidence {
 export type Requirement<T> = T[] | "any" | null;
 
 export interface TimezoneConfirmation {
-  basis: "confirmed by reviewer";
-  /** How the reviewer verified it: a short note or a URL (e.g. the venue's official site). */
+  /** "confirmed by reviewer": typed in `npm run review`. "estimated by AI": proposed by the extraction model when the page didn't state enough. */
+  basis: "confirmed by reviewer" | "estimated by AI";
+  /** How it was decided: the reviewer's note or URL, or the model's one-line reason. */
   note: string;
   /** YYYY-MM-DD. */
   confirmedOn: string;
@@ -153,8 +154,8 @@ export interface Opportunity {
   timezone: string;
   /**
    * Real listings only: set when the timezone couldn't be derived from the
-   * stated location and a reviewer typed it in `npm run review`. Never set by
-   * the AI or the page.
+   * stated location, so the extraction model estimated it or a reviewer typed
+   * it in `npm run review`. Never read from the page.
    */
   timezoneConfirmation?: TimezoneConfirmation;
   /** ISO 8601 with offset. */

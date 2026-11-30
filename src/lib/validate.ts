@@ -149,8 +149,9 @@ export function parseOpportunities(raw: unknown, sourceName: string, options: Pa
     if (typeof o.exactCutoffUnknown !== "boolean") fail('"exactCutoffUnknown" must be true or false');
     if (o.timezoneConfirmation !== undefined) {
       const c = o.timezoneConfirmation as Record<string, unknown> | null;
-      const ok = !!c && c.basis === "confirmed by reviewer" && typeof c.note === "string" && c.note.trim().length > 0 && isValidIsoDate(c.confirmedOn);
-      if (!ok) fail('"timezoneConfirmation" needs basis "confirmed by reviewer", a note and a YYYY-MM-DD date');
+      const basisOk = c?.basis === "confirmed by reviewer" || c?.basis === "estimated by AI";
+      const ok = !!c && basisOk && typeof c.note === "string" && c.note.trim().length > 0 && isValidIsoDate(c.confirmedOn);
+      if (!ok) fail('"timezoneConfirmation" needs basis "confirmed by reviewer" or "estimated by AI", a note and a YYYY-MM-DD date');
     }
 
     if (o.attendanceSessions !== undefined) {
