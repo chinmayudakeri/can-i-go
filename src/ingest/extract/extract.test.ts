@@ -86,7 +86,18 @@ describe("buildOpportunity", () => {
     const r = build(goodResponse({ start: f(null, null, null) }));
     expect(r.opportunity).toBeNull();
     expect(r.rejectReason).toMatch(/required fields missing or unverified: start/);
-    expect(build(goodResponse({ location: f(null, null, null) })).rejectReason).toMatch(/location/);
+  });
+
+  it("keeps an in-person event whose location isn't stated, waiting for a reviewer timezone", () => {
+    const r = build(goodResponse({ location: f(null, null, null) }));
+    expect(r.rejectReason).toBeNull();
+    expect(r.needsReviewerTimezone).toBe(true);
+    expect(r.draft).toMatchObject({ format: "in-person", location: null });
+    expect(report(r, "timezone")).toMatchObject({ status: "missing", reason: "the location was not verified" });
+  });
+
+  it("still rejects an unstated location when another required fact is missing too", () => {
+    expect(build(goodResponse({ location: f(null, null, null), start: f(null, null, null) })).rejectReason).toMatch(/missing or unverified: timezone, start/);
   });
 
   it("rejects pages that aren't one event", () => {

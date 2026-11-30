@@ -102,11 +102,15 @@ describe("CombinedSource", () => {
 });
 
 describe("parseOpportunities", () => {
+  it("accepts an in-person event whose source doesn't state a location", () => {
+    expect(parseOpportunities([{ ...makeOpportunity(), format: "in-person", location: null }], "Test")[0].location).toBeNull();
+  });
+
   it("rejects non-arrays and malformed events with a useful message", () => {
     expect(() => parseOpportunities({}, "Test")).toThrow(InvalidOpportunityError);
     expect(() => parseOpportunities([{ ...makeOpportunity(), start: "nope" }], "Test")).toThrow(/test-event.*start/);
     expect(() => parseOpportunities([makeOpportunity(), makeOpportunity()], "Test")).toThrow(/duplicate id/);
-    expect(() => parseOpportunities([{ ...makeOpportunity(), location: null }], "Test")).toThrow(/location/);
+    expect(() => parseOpportunities([{ ...makeOpportunity(), location: { venue: null, city: null, region: "ON", country: null } }], "Test")).toThrow(/venue or a city/);
     const badProgram = makeOpportunity({ eligibility: { ...makeOpportunity().eligibility, programs: ["Engineering" as never] } });
     expect(() => parseOpportunities([badProgram], "Test")).toThrow(/unknown program.*"Engineering"/);
   });

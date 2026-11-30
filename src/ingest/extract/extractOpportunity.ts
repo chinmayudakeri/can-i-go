@@ -206,7 +206,8 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   const travelSupport = verify<SupportLevel>("travelSupport", readField(out.travelSupport), checkOneOf(SUPPORT_LEVELS));
   for (const key of ["registrationFee", "travelCostEstimate", "lodgingSupport", "foodSupport", "travelSupport"] as const) keepEvidence(key);
 
-  // Required facts: without these there is no listing.
+  // Required facts: without these there is no listing. Location isn't one: an unstated venue stays null
+  // ("Location not stated"), but then the timezone can't be derived, so a reviewer must type it.
   const missing = [
     !name && "name",
     !type && "type",
@@ -214,7 +215,6 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
     !timezone && "timezone",
     !startLocal && "start",
     !endLocal && "end",
-    format && format !== "online" && !locationValue && "location",
   ].filter((m): m is string => Boolean(m));
   // The one exception: if the timezone is the ONLY missing fact, the record waits for a reviewer to
   // type the zone (see timezoneDraft.ts). Every other gap still rejects.

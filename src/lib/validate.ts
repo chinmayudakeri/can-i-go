@@ -119,7 +119,7 @@ export function parseOpportunities(raw: unknown, sourceName: string, options: Pa
 
     if (!TYPES.includes(o.type as string)) fail(`unknown type "${String(o.type)}"`);
     if (!FORMATS.includes(o.format as string)) fail(`unknown format "${String(o.format)}"`);
-    if (o.format !== "online" && !o.location) fail("in-person/hybrid events need a location");
+    // A null location on an in-person or hybrid event means the source doesn't state one ("Location not stated").
     if (o.location !== null && o.location !== undefined) {
       const loc = o.location as Record<string, unknown>;
       const text = (v: unknown) => typeof v === "string" && v.trim() !== "";
