@@ -9,7 +9,7 @@ export function ShortlistButton({ name, saved, onToggle }: { name: string; saved
     <span className="shortlist-toggle">
       <button
         type="button"
-        className={saved ? "secondary" : undefined}
+        className={saved ? "secondary is-saved" : "secondary"}
         aria-pressed={saved}
         aria-label={saved ? `Remove ${name} from shortlist` : `Save ${name} to shortlist`}
         onClick={() => setError(onToggle())}

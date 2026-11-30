@@ -1,45 +1,28 @@
 :root {
-  /* Deep green, warm off-white, subtle lime. Text pairs meet WCAG AA (checked in the README). */
-  --bg: #f7f5ee;
-  --surface: #fffdf7;
-  --text: #17231b;
-  --muted: #4f5a51;
-  --border: #d9d4c4;
-  --accent: #1d5537;
-  --accent-soft: #e6efe1;
-  --lime: #c3e35a;
-  --lime-soft: #eff7d6;
-  --on-lime: #17231b;
-  --ok: #1b6a3d;
-  --ok-soft: #e1f1e4;
-  --bad: #a2241b;
-  --bad-soft: #fae6e3;
-  --warn: #7a4f00;
-  --warn-soft: #fbefd3;
+  /* Calm dark theme: graphite surfaces, warm off-white text, one muted blue accent.
+     Status colours are softened, never neon. Every text pair meets WCAG AA (most AAA). */
+  --bg: #111214;
+  --surface: #18191c;
+  --text: #e7e5e0;
+  --muted: #9d9b96;
+  --border: #2a2b2f;
+  --accent: #9db6dc;
+  --accent-soft: #1d222b;
+  /* Highlights (beginner friendly, focus ring) reuse the accent so there's a single accent colour. */
+  --lime: #9db6dc;
+  --lime-soft: #1d222b;
+  --on-lime: #111214;
+  /* Primary buttons: off-white on graphite. */
+  --button: #e7e5e0;
+  --on-button: #111214;
+  --ok: #8cc4a4;
+  --ok-soft: #17221c;
+  --bad: #eb968c;
+  --bad-soft: #2b1a18;
+  --warn: #dcb985;
+  --warn-soft: #26211a;
   --radius: 10px;
-  color-scheme: light;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0f1511;
-    --surface: #172019;
-    --text: #e8ede4;
-    --muted: #a9b3a8;
-    --border: #2e3a31;
-    --accent: #93d4a2;
-    --accent-soft: #1b2e21;
-    --lime: #c9ec6f;
-    --lime-soft: #26321a;
-    --on-lime: #142016;
-    --ok: #82d8a2;
-    --ok-soft: #153222;
-    --bad: #ff9b91;
-    --bad-soft: #3b1b18;
-    --warn: #f1c65e;
-    --warn-soft: #362b10;
-    color-scheme: dark;
-  }
+  color-scheme: dark;
 }
 
 * {
@@ -83,16 +66,18 @@ button,
   font: inherit;
   padding: 0.45rem 0.9rem;
   border-radius: 8px;
-  border: 1px solid var(--accent);
-  background: var(--accent);
-  color: var(--surface);
+  border: 1px solid var(--button);
+  background: var(--button);
+  color: var(--on-button);
+  font-weight: 500;
   cursor: pointer;
   text-decoration: none;
 }
 
 button.secondary {
   background: transparent;
-  color: var(--accent);
+  border-color: var(--border);
+  color: var(--text);
 }
 
 button.danger {
@@ -123,9 +108,8 @@ input[type="checkbox"] {
 }
 
 :focus-visible {
-  outline: 3px solid var(--accent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px var(--lime-soft);
 }
 
 .skip-link {
@@ -157,7 +141,7 @@ input[type="checkbox"] {
 .site-header {
   flex-wrap: wrap;
   gap: 0.5rem 1rem;
-  border-bottom: 3px solid var(--lime);
+  border-bottom: 1px solid var(--border);
 }
 
 .site-header nav {
@@ -182,13 +166,14 @@ input[type="checkbox"] {
 
 .site-header nav a[aria-current="page"] {
   background: var(--accent-soft);
-  box-shadow: inset 0 -3px 0 var(--lime);
+  box-shadow: inset 0 -2px 0 var(--accent);
   color: var(--text);
 }
 
 .demo-banner {
-  background: var(--warn-soft);
-  color: var(--warn);
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
   padding: 0.4rem 1.25rem;
   font-size: 0.85rem;
 }
@@ -381,6 +366,12 @@ main {
   font-size: 0.9rem;
 }
 
+/* An AI-estimated location: same warning tone as other unverified facts. */
+.place-estimated {
+  color: var(--warn);
+  font-weight: 600;
+}
+
 /* Shown when the source doesn't state where an event is. */
 .check-website {
   font-weight: 600;
@@ -445,8 +436,8 @@ main {
 }
 
 .chip-source {
-  border-color: var(--ok);
-  color: var(--ok);
+  border-color: var(--border);
+  color: var(--muted);
 }
 
 .chip-accent {
@@ -910,6 +901,13 @@ li.feas-strong strong {
   font-size: 0.9rem;
 }
 
+/* Outlined so a grid of cards isn't a wall of bright buttons; saved ones pick up the accent. */
+.shortlist-toggle .is-saved {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
 .shortlist-toggle {
   display: inline-flex;
   flex-wrap: wrap;
@@ -1143,4 +1141,24 @@ li.feas-strong strong {
   .switch-thumb {
     transition: none;
   }
+}
+
+/* Card: deadline and fee on one line. */
+.card-facts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.25rem 1rem;
+}
+
+.card-facts .deadline,
+.fee-line {
+  margin: 0;
+}
+
+.relevance-compact {
+  margin: 0;
+  padding: 0;
+  list-style: none;
 }
