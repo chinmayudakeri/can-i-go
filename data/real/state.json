@@ -63,5 +63,11 @@
     "lastFetched": "2026-11-30T19:05:51.188Z",
     "outcome": "approved",
     "listingId": "real-deltahacks-13-2027-01-09"
+  },
+  "page:https://hackville.io/": {
+    "textHash": "edc8bb95b40c7682c81716ad5ca4d359cf12c75a73f0de6f21ba370f51457386",
+    "lastFetched": "2026-11-30T19:05:59.429Z",
+    "outcome": "approved",
+    "listingId": "real-hack-ville-2027-01-23"
   }
 }

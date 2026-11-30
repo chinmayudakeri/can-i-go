@@ -450,5 +450,90 @@
       "note": "DeltaHacks is hosted by McMaster University, which is located in Hamilton, Ontario.",
       "confirmedOn": "2026-11-30"
     }
+  },
+  {
+    "name": "hack{ville} 2027",
+    "organizer": "Hackville",
+    "type": "hackathon",
+    "description": "We gather students active in Technology, Design & Business across the GTA to solve real-world problems through building innovative solutions.",
+    "officialUrl": "https://www.hackville.io/",
+    "applyUrl": "https://apply.hackville.io/",
+    "format": "in-person",
+    "location": {
+      "venue": "Sheridan Trafalgar Campus",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": [
+        "Other"
+      ],
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "active in Technology, Design & Business across the GTA"
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "Design"
+    ],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://www.hackville.io/",
+    "sourceUrls": [
+      "https://www.hackville.io/"
+    ],
+    "lastVerified": "2026-11-30",
+    "evidence": {
+      "location": {
+        "quote": "Sheridan Trafalgar Campus",
+        "sourceUrl": "https://www.hackville.io/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "We gather students active in Technology, Design & Business",
+        "sourceUrl": "https://www.hackville.io/",
+        "basis": "stated"
+      },
+      "eligibility.programs": {
+        "quote": "We gather students active in Technology, Design & Business",
+        "sourceUrl": "https://www.hackville.io/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "We gather students active in Technology, Design & Business across the GTA",
+        "sourceUrl": "https://www.hackville.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "From January 23 to 24, 2027.",
+        "sourceUrl": "https://www.hackville.io/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "From January 23 to 24, 2027.",
+        "sourceUrl": "https://www.hackville.io/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hack-ville-2027-01-23",
+    "timezone": "America/Toronto",
+    "start": "2027-01-23T00:00:00-05:00",
+    "end": "2027-01-24T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "Hackville is held at Sheridan College's Trafalgar Campus in Oakville, Ontario, which is in the Eastern Time zone.",
+      "confirmedOn": "2026-11-30"
+    }
   }
 ]
