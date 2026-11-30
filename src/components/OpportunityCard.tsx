@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { FeedItem } from "@/lib/feed";
-import { FORMAT_LABELS, TYPE_LABELS, formatEventDates, formatPlace } from "@/lib/format";
+import { FORMAT_LABELS, TYPE_LABELS, formatEventDates } from "@/lib/format";
 import { CostList } from "./CostList";
 import { DatasetLabel } from "./DatasetLabel";
 import { DeadlineText } from "./DeadlineText";
 import { EligibilityBadge } from "./EligibilityBadge";
 import { FeasibilitySummary } from "./FeasibilitySummary";
+import { PlaceText } from "./PlaceText";
 import { RelevanceReasons } from "./RelevanceReasons";
 import { ShortlistButton } from "./ShortlistButton";
 import type { OpportunityFeasibility } from "@/lib/feasibility/forOpportunity";
@@ -42,7 +43,7 @@ export function OpportunityCard({
         </h2>
         <p className="muted">{o.organizer}</p>
         <p className="when-where">
-          {formatEventDates(o)} · {formatPlace(o)}
+          {formatEventDates(o)} · <PlaceText opportunity={o} />
         </p>
       </header>
 

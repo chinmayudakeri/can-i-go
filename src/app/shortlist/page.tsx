@@ -8,6 +8,7 @@ import { DeadlineText } from "@/components/DeadlineText";
 import { downloadFile } from "@/components/download";
 import { EligibilityBadge } from "@/components/EligibilityBadge";
 import { FeasibilitySummary } from "@/components/FeasibilitySummary";
+import { PlaceText } from "@/components/PlaceText";
 import { StateMessage } from "@/components/StateMessage";
 import { useNow } from "@/hooks/useNow";
 import { useOpportunities } from "@/hooks/useOpportunities";
@@ -18,7 +19,7 @@ import { assumptionsFromProfile } from "@/lib/feasibility/assumptions";
 import { feasibilityFor } from "@/lib/feasibility/forOpportunity";
 import { findShortlistConflicts } from "@/lib/feasibility";
 import { buildFeedItem } from "@/lib/feed";
-import { formatEventDates, formatPlace } from "@/lib/format";
+import { formatEventDates } from "@/lib/format";
 import { APPLICATION_STATUSES, MAX_NOTES_LENGTH, STATUS_LABELS, type ApplicationStatus, type SavedOpportunity } from "@/lib/shortlist";
 import type { Opportunity, StudentProfile } from "@/lib/types";
 
@@ -135,7 +136,7 @@ function Shortlist({ opportunities, profile }: { opportunities: Opportunity[]; p
                 <dl className="facts">
                   <dt>When and where</dt>
                   <dd>
-                    {formatEventDates(o)} · {formatPlace(o)}
+                    {formatEventDates(o)} · <PlaceText opportunity={o} />
                   </dd>
                   {calendarOn && (
                     <>
@@ -187,7 +188,7 @@ function Shortlist({ opportunities, profile }: { opportunities: Opportunity[]; p
                   <td key={o.id}>
                     {formatEventDates(o)}
                     <br />
-                    {formatPlace(o)}
+                    <PlaceText opportunity={o} />
                   </td>
                 ))}
               </Row>

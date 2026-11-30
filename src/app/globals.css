@@ -381,6 +381,12 @@ main {
   font-size: 0.9rem;
 }
 
+/* Shown when the source doesn't state where an event is. */
+.check-website {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
 .card-row {
   display: flex;
   align-items: center;

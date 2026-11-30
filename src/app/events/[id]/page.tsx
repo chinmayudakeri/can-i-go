@@ -9,6 +9,7 @@ import { DeadlineText } from "@/components/DeadlineText";
 import { EligibilityBadge } from "@/components/EligibilityBadge";
 import { EvidenceNote } from "@/components/EvidenceNote";
 import { FeasibilityPanel } from "@/components/FeasibilityPanel";
+import { PlaceText } from "@/components/PlaceText";
 import { ShortlistButton } from "@/components/ShortlistButton";
 import { RelevanceReasons } from "@/components/RelevanceReasons";
 import { StateMessage } from "@/components/StateMessage";
@@ -152,7 +153,7 @@ function EventDetail({
                 {o.format === "hybrid" && " (or join online)"}
               </>
             ) : (
-              "Online"
+              <PlaceText opportunity={o} />
             )}
             {o.evidence.location && <EvidenceNote evidence={o.evidence.location} />}
           </dd>
