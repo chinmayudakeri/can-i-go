@@ -161,5 +161,113 @@
     "end": "2026-11-07T19:30:00-05:00",
     "applicationDeadline": "2026-11-02T23:59:59-05:00",
     "exactCutoffUnknown": true
+  },
+  {
+    "name": "Hack Western 13",
+    "organizer": "The Hack Western 13 Team",
+    "type": "hackathon",
+    "description": "A hackathon is an event designed for students to experiment with tech and bring a project idea to life. At Hack Western, participants will collaborate in teams of up to four to build web, mobile, and hardware projects.",
+    "officialUrl": "https://www.hackwestern.com/",
+    "applyUrl": "https://www.hackwestern.com/apply",
+    "format": "in-person",
+    "location": null,
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": "any",
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "Unfortunately, we will not be accepting high school students at this time."
+      ]
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": "full",
+    "foodSupport": "full",
+    "travelSupport": "partial",
+    "tags": [
+      "Web"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://www.hackwestern.com/",
+    "sourceUrls": [
+      "https://www.hackwestern.com/"
+    ],
+    "lastVerified": "2026-11-30",
+    "evidence": {
+      "teamSize": {
+        "quote": "Hackers can be in teams of up to 4 people, which means you could also solo hack if you wish.",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "Whether you’re an experienced hacker or have never touched a line of code, you belong at Hack Western.",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Hack Western applications are open to post-secondary students from across the world.",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      },
+      "eligibility.programs": {
+        "quote": "Hack Western is a hackathon where individuals from all disciplines, majors, and backgrounds are encouraged to participate.",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Unfortunately, we will not be accepting high school students at this time.",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      },
+      "lodgingSupport": {
+        "quote": "We cover food, travel, and lodging so you can focus on bringing your ideas to life!",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "We cover food, travel, and lodging so you can focus on bringing your ideas to life!",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "Yes, we provide partial reimbursements for travel costs after the event.",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "November 20 - 22, 2026",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated",
+        "timeQuote": "Hacking begins at 9pm on Friday, November 20th, 2026"
+      },
+      "end": {
+        "quote": "November 20 - 22, 2026",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated",
+        "timeQuote": "ends at 8:50am on Sunday, November 22nd, 2026"
+      },
+      "applicationDeadline": {
+        "quote": "Hacker applications open October 2 at 11:59 PM and close October 18 at 11:59 PM.",
+        "sourceUrl": "https://www.hackwestern.com/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hack-western-13-2026-11-20",
+    "timezone": "America/Toronto",
+    "start": "2026-11-20T21:00:00-05:00",
+    "end": "2026-11-22T08:50:00-05:00",
+    "applicationDeadline": "2026-10-18T23:59:00-04:00",
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "Hack Western is hosted by Western University, which is located in London, Ontario.",
+      "confirmedOn": "2026-11-30"
+    }
   }
 ]
