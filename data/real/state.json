@@ -14,5 +14,10 @@
     "lastFetched": "2026-11-02T19:14:27.133Z",
     "outcome": "approved",
     "listingId": "real-terminal-x26-2026-11-28"
+  },
+  "page:https://uofthacks.com/": {
+    "textHash": "719399a4ba208d097d05b1aad6d5306ee31c686662a2398814a5e4399e038360",
+    "lastFetched": "2026-11-30T05:16:23.612Z",
+    "outcome": "failed"
   }
 }
