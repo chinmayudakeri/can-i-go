@@ -31,5 +31,25 @@
     "lastFetched": "2026-11-30T18:59:46.352Z",
     "outcome": "approved",
     "listingId": "real-hack-western-13-2026-11-20"
+  },
+  "page:https://www.shehacks.ca/": {
+    "textHash": "2cb7a7dbe8a9230ab415e2bac81e2f454d2f10c85e7d55362c6b04543099082f",
+    "lastFetched": "2026-11-30T19:05:42.893Z",
+    "outcome": "failed"
+  },
+  "page:https://2027.uottahack.ca/": {
+    "textHash": "6148b9a8df4ecd337e14a40801d56a41c8482a8e4ed9570f37f14b12d1059a6e",
+    "lastFetched": "2026-11-30T19:05:56.784Z",
+    "outcome": "failed"
+  },
+  "page:https://ellehacks.com/": {
+    "textHash": "557a1bf40436bcc199c3bb02eb7ca7f27aeefbbcaaeb2814dcd8708e370c0e79",
+    "lastFetched": "2026-11-30T19:06:03.421Z",
+    "outcome": "failed"
+  },
+  "page:http://makeuoft.ca/": {
+    "textHash": "4726e87f135a2295c8a9fd52068afcfed7fbcb2aa78d657c00371b96dacbc607",
+    "lastFetched": "2026-11-30T19:06:19.368Z",
+    "outcome": "failed"
   }
 }
