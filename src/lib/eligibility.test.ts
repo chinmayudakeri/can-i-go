@@ -28,7 +28,7 @@ describe("checkEligibility", () => {
     expect(result.status).toBe("needs-confirmation");
     for (const c of result.checks) {
       expect(c.status).toBe("needs-confirmation");
-      expect(c.requirement).toBe("Not stated by the source");
+      expect(c.requirement).toBe("Not stated");
     }
   });
 

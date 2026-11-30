@@ -77,8 +77,8 @@ function checkListRequirement<T>(input: CheckInput<T>, evidence: Evidence | null
     return {
       ...base,
       status: "needs-confirmation",
-      requirement: "Not stated by the source",
-      explanation: `The source doesn't say whether ${label.toLowerCase()} is restricted. Check with the organizer.`,
+      requirement: "Not stated",
+      explanation: "Check with the organizer.",
     };
   }
   if (requirement === "any") {
@@ -133,8 +133,8 @@ export function checkEligibility(opp: Opportunity, profile: StudentProfile | nul
       checks.push({
         ...base,
         status: "needs-confirmation",
-        requirement: "Not stated by the source",
-        explanation: "The source doesn't say whether you must be a current student.",
+        requirement: "Not stated",
+        explanation: "Check with the organizer.",
       });
     } else if (!req.studentStatusRequired) {
       checks.push({ ...base, status: "matches", requirement: "Students and non-students", explanation: "No student requirement." });
@@ -221,7 +221,7 @@ export function checkEligibility(opp: Opportunity, profile: StudentProfile | nul
       label: "Other requirement",
       status: "needs-confirmation",
       requirement: other,
-      explanation: "We can't check this automatically. Confirm it yourself.",
+      explanation: "Check this yourself.",
       evidence: ev("otherRequirements"),
     });
   }

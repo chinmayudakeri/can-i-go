@@ -18,6 +18,7 @@ import { useNow } from "@/hooks/useNow";
 import { useOpportunities } from "@/hooks/useOpportunities";
 import { useProfile } from "@/hooks/useProfile";
 import { useStudentContext } from "@/hooks/useStudentContext";
+import { eventHoursUnknown } from "@/lib/feasibility/attendance";
 import { feasibilityFor } from "@/lib/feasibility/forOpportunity";
 import { buildFeedItem } from "@/lib/feed";
 import {
@@ -90,6 +91,15 @@ function EventDetail({
   const showFeasibility = student.status === "ready";
   const { eligibility, deadline, costs, relevance } = item;
   const sources = [...new Set([o.sourceUrl, ...(o.sourceUrls ?? [])])];
+  const hoursUnknown = eventHoursUnknown(o);
+  // Only support the source mentions; unstated ones would just repeat "Not stated".
+  const stated = (
+    [
+      ["Food", o.foodSupport, o.evidence.foodSupport],
+      ["Travel", o.travelSupport, o.evidence.travelSupport],
+      ["Lodging", o.lodgingSupport, o.evidence.lodgingSupport],
+    ] as const
+  ).filter(([, level]) => level !== null);
 
   return (
     <article className="detail">
@@ -138,16 +148,16 @@ function EventDetail({
         <h2>When and where</h2>
         <dl className="facts">
           <dt>Starts</dt>
-          <dd>{formatDateTime(o.start, o.timezone)}</dd>
+          <dd>{hoursUnknown ? `${formatDate(o.start, o.timezone)} (time not stated)` : formatDateTime(o.start, o.timezone)}</dd>
           <dt>Ends</dt>
-          <dd>{formatDateTime(o.end, o.timezone)}</dd>
+          <dd>{hoursUnknown ? `${formatDate(o.end, o.timezone)} (time not stated)` : formatDateTime(o.end, o.timezone)}</dd>
           <dt>Timezone</dt>
           <dd>
             <TimezoneSource opportunity={o} />
           </dd>
           <dt>Location</dt>
           <dd>
-            {o.location && o.format !== "online" ? (
+            {o.location && o.format !== "online" && !o.locationEstimate ? (
               <>
                 {[o.location.venue, o.location.city, o.location.region, o.location.country ?? COUNTRY_NOT_STATED].filter(Boolean).join(", ")}
                 {o.format === "hybrid" && " (or join online)"}
@@ -209,11 +219,7 @@ function EventDetail({
                 <th scope="row">{c.label}</th>
                 <td>
                   {c.requirement}
-                  {c.evidence ? (
-                    <EvidenceNote evidence={c.evidence} />
-                  ) : (
-                    <span className="evidence">No direct quote recorded</span>
-                  )}
+                  {c.evidence && <EvidenceNote evidence={c.evidence} />}
                 </td>
                 <td>
                   <EligibilityBadge status={c.status} small />
@@ -226,14 +232,17 @@ function EventDetail({
       </section>
 
       <section className="panel">
-        <h2>Costs</h2>
-        <CostList costs={costs} opportunity={o} showEvidence />
-        <h3>Support from the organizer</h3>
-        <dl className="facts">
-          <Support label="Lodging" level={o.lodgingSupport} evidence={o.evidence.lodgingSupport} />
-          <Support label="Food" level={o.foodSupport} evidence={o.evidence.foodSupport} />
-          <Support label="Travel" level={o.travelSupport} evidence={o.evidence.travelSupport} />
-        </dl>
+        <h2>Cost and support</h2>
+        <CostList costs={{ ...costs, lines: costs.lines.filter((l) => l.key === "registration") }} opportunity={o} showEvidence hideTotal />
+        {stated.length > 0 ? (
+          <dl className="facts">
+            {stated.map(([label, level, evidence]) => (
+              <Support key={label} label={label} level={level} evidence={evidence} />
+            ))}
+          </dl>
+        ) : (
+          <p className="muted">The source doesn't mention food, travel or lodging support.</p>
+        )}
       </section>
 
       <section className="panel">

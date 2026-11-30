@@ -8,7 +8,7 @@ const EVIDENCE_FIELD = { registration: "registrationFee", travel: "travelCostEst
  * Lists each known cost separately. A total is shown only when every cost is
  * known; otherwise we show a clearly-labelled partial sum and name what's missing.
  */
-export function CostList({ costs, opportunity, showEvidence }: { costs: CostSummary; opportunity?: Opportunity; showEvidence?: boolean }) {
+export function CostList({ costs, opportunity, showEvidence, hideTotal }: { costs: CostSummary; opportunity?: Opportunity; showEvidence?: boolean; hideTotal?: boolean }) {
   return (
     <div className="costs">
       <ul className="cost-lines">
@@ -30,20 +30,22 @@ export function CostList({ costs, opportunity, showEvidence }: { costs: CostSumm
           );
         })}
       </ul>
-      <p className="cost-total">
-        {costs.complete && costs.knownTotal ? (
-          <>
-            Total: <strong>{formatMoney(costs.knownTotal)}</strong>
-          </>
-        ) : costs.knownTotal ? (
-          <>
-            Known so far: <strong>{formatMoney(costs.knownTotal)}</strong>. Not included: {costs.missing.join(", ")}{" "}
-            (unknown)
-          </>
-        ) : (
-          <>No total: {costs.missing.length ? `${costs.missing.join(", ")} unknown` : "costs use different currencies"}</>
-        )}
-      </p>
+      {!hideTotal && (
+        <p className="cost-total">
+          {costs.complete && costs.knownTotal ? (
+            <>
+              Total: <strong>{formatMoney(costs.knownTotal)}</strong>
+            </>
+          ) : costs.knownTotal ? (
+            <>
+              Known so far: <strong>{formatMoney(costs.knownTotal)}</strong>. Not included: {costs.missing.join(", ")}{" "}
+              (unknown)
+            </>
+          ) : (
+            <>No total: {costs.missing.length ? `${costs.missing.join(", ")} unknown` : "costs use different currencies"}</>
+          )}
+        </p>
+      )}
     </div>
   );
 }
