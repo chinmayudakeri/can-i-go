@@ -1,10 +1,24 @@
 import { describe, expect, it } from "vitest";
-import { describeTimezoneSource, formatPlace, trustOf } from "./format";
+import { describeTimezoneSource, formatPlace, locationUnknown, trustOf } from "./format";
 import { explainRelevance } from "./relevance";
 import { summarizeCosts } from "./costs";
 import { makeOpportunity, makeProfile } from "./testFixtures";
 
 describe("formatPlace (cards)", () => {
+  it('says "Location not stated" for an in-person or hybrid event without one, never "Online"', () => {
+    expect(formatPlace(makeOpportunity({ format: "in-person", location: null }))).toBe("Location not stated");
+    expect(formatPlace(makeOpportunity({ format: "hybrid", location: null }))).toBe("Location not stated (or online)");
+    expect(formatPlace(makeOpportunity({ format: "online", location: null }))).toBe("Online");
+    expect(locationUnknown(makeOpportunity({ format: "in-person", location: null }))).toBe(true);
+    expect(locationUnknown(makeOpportunity({ format: "online", location: null }))).toBe(false);
+  });
+
+  it("travel reasons say the location isn't stated instead of skipping travel", () => {
+    const o = makeOpportunity({ format: "in-person", location: null });
+    const { reasons } = explainRelevance(o, makeProfile({ startingLocation: "Waterloo" }), summarizeCosts(o));
+    expect(reasons.map((r) => r.text)).toContain("Location not stated, so travel can't be compared");
+  });
+
   it("shows city and region when the country is stated", () => {
     expect(formatPlace(makeOpportunity())).toBe("Waterloo, ON");
   });

@@ -46,8 +46,9 @@ function basicDate(date: string): string {
   return date.replace(/-/g, "");
 }
 
-function placeText(o: Opportunity): string {
-  if (o.format === "online" || !o.location) return "Online";
+function placeText(o: Opportunity): string | null {
+  if (o.format === "online") return "Online";
+  if (!o.location) return null;
   const parts = [o.location.venue, o.location.city, o.location.region, o.location.country].filter(Boolean).join(", ");
   return o.format === "hybrid" ? `${parts} (or online)` : parts;
 }

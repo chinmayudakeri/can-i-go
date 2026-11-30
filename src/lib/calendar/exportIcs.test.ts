@@ -20,6 +20,12 @@ describe("exportShortlistIcs", () => {
     ]);
   });
 
+  it("an in-person event with no stated location gets no LOCATION, never \"Online\"", () => {
+    const text = exportShortlistIcs([makeOpportunity({ dataset: "real", format: "in-person", location: null })], NOW);
+    expect(text).not.toContain("LOCATION:");
+    expect(exportShortlistIcs([makeOpportunity({ dataset: "real", format: "online", location: null })], NOW)).toContain("LOCATION:Online");
+  });
+
   it("a deadline with an unknown cutoff is an all-day entry on its date", () => {
     const text = exportShortlistIcs([makeOpportunity({ applicationDeadline: "2026-11-01T23:59:59-05:00", exactCutoffUnknown: true })], NOW);
     expect(text).toContain("DTSTART;VALUE=DATE:20261101\r\nDTEND;VALUE=DATE:20261102");

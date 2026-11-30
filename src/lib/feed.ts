@@ -56,7 +56,7 @@ function matchesQuery(opp: Opportunity, query: string): boolean {
     opp.organizer,
     opp.description,
     opp.type,
-    opp.location ? [opp.location.venue, opp.location.city, opp.location.country].filter(Boolean).join(" ") : "online",
+    opp.location ? [opp.location.venue, opp.location.city, opp.location.country].filter(Boolean).join(" ") : opp.format === "online" ? "online" : "",
     ...opp.tags,
   ]
     .join(" ")

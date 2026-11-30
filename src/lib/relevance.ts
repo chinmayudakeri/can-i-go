@@ -60,7 +60,9 @@ export function explainRelevance(
     if (profile.formatPreference !== "in-person") {
       reasons.push({ kind: "travel", tone: "positive", text: "Online, so no travel needed" });
     }
-  } else if (opp.location) {
+  } else if (!opp.location) {
+    reasons.push({ kind: "travel", tone: "neutral", text: "Location not stated, so travel can't be compared" });
+  } else {
     const start = normalize(profile.startingLocation);
     const city = opp.location.city;
     if (!start) {

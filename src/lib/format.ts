@@ -110,8 +110,16 @@ export function describeTimezoneSource(opp: Opportunity): { label: string; detai
   return { label: "Derived from the stated location", detail: null };
 }
 
+export const LOCATION_NOT_STATED = "Location not stated";
+
+/** True when an in-person or hybrid event's source doesn't say where it is. */
+export function locationUnknown(opp: Opportunity): boolean {
+  return opp.format !== "online" && !opp.location;
+}
+
 export function formatPlace(opp: Opportunity): string {
-  if (opp.format === "online" || !opp.location) return "Online";
+  if (opp.format === "online") return "Online";
+  if (!opp.location) return opp.format === "hybrid" ? `${LOCATION_NOT_STATED} (or online)` : LOCATION_NOT_STATED;
   const { venue, city, region, country } = opp.location;
   const place = [city ?? venue, region].filter(Boolean).join(", ");
   const withCountry = country ? place : `${place} (${COUNTRY_NOT_STATED.toLowerCase()})`;
