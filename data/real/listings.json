@@ -170,7 +170,12 @@
     "officialUrl": "https://www.hackwestern.com/",
     "applyUrl": "https://www.hackwestern.com/apply",
     "format": "in-person",
-    "location": null,
+    "location": {
+      "venue": "Western University",
+      "city": "London",
+      "region": "Ontario",
+      "country": "Canada"
+    },
     "eligibility": {
       "studentStatusRequired": true,
       "universities": null,
@@ -268,6 +273,10 @@
       "basis": "estimated by AI",
       "note": "Hack Western is hosted by Western University, which is located in London, Ontario.",
       "confirmedOn": "2026-11-30"
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "Hack Western is hosted annually by Western University in London, Ontario."
     }
   },
   {
@@ -278,7 +287,12 @@
     "officialUrl": "https://hackcanada.org/",
     "applyUrl": "https://app.hackcanada.org/apply",
     "format": "in-person",
-    "location": null,
+    "location": {
+      "venue": "Myhal Centre, University of Toronto",
+      "city": "Toronto",
+      "region": "Ontario",
+      "country": "Canada"
+    },
     "eligibility": {
       "studentStatusRequired": true,
       "universities": "any",
@@ -360,6 +374,10 @@
       "basis": "estimated by AI",
       "note": "The event explicitly states it is held at the University of Toronto in Toronto, Ontario.",
       "confirmedOn": "2026-11-30"
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The page explicitly states the event is at the Myhal Centre at the University of Toronto in Toronto, Ontario."
     }
   },
   {
@@ -370,7 +388,12 @@
     "officialUrl": "https://www.deltahacks.com/",
     "applyUrl": "https://portal.deltahacks.com/",
     "format": "in-person",
-    "location": null,
+    "location": {
+      "venue": "McMaster University",
+      "city": "Hamilton",
+      "region": "ON",
+      "country": "Canada"
+    },
     "eligibility": {
       "studentStatusRequired": true,
       "universities": null,
@@ -449,6 +472,10 @@
       "basis": "estimated by AI",
       "note": "DeltaHacks is hosted by McMaster University, which is located in Hamilton, Ontario.",
       "confirmedOn": "2026-11-30"
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "DeltaHacks is the annual hackathon hosted by McMaster University, which is located in Hamilton, Ontario."
     }
   },
   {
@@ -544,7 +571,12 @@
     "officialUrl": "https://hackbu.org/",
     "applyUrl": null,
     "format": "in-person",
-    "location": null,
+    "location": {
+      "venue": "University Union, Binghamton University",
+      "city": "Vestal",
+      "region": "NY",
+      "country": "USA"
+    },
     "eligibility": {
       "studentStatusRequired": true,
       "universities": null,
@@ -610,6 +642,10 @@
       "basis": "estimated by AI",
       "note": "HackBU is hosted at Binghamton University, located in Vestal, NY, which is in the Eastern Time zone.",
       "confirmedOn": "2026-11-30"
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The event explicitly lists the University Union at Binghamton University in Vestal, NY as the venue."
     }
   },
   {
@@ -620,7 +656,12 @@
     "officialUrl": "https://www.spartahack.com/",
     "applyUrl": "https://www.spartahack.com/sign-in?next=%2Fevents%2Fspartahack-12%2Fapply",
     "format": "in-person",
-    "location": null,
+    "location": {
+      "venue": "MSU STEM Building",
+      "city": "East Lansing",
+      "region": "Michigan",
+      "country": "United States"
+    },
     "eligibility": {
       "studentStatusRequired": true,
       "universities": null,
@@ -699,6 +740,10 @@
       "basis": "estimated by AI",
       "note": "SpartaHack is hosted at Michigan State University in East Lansing, Michigan.",
       "confirmedOn": "2026-11-30"
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The event is hosted at the MSU STEM Building in East Lansing, Michigan, which is in the America/Detroit IANA timezone."
     }
   }
 ]
