@@ -25,5 +25,10 @@
     "lastFetched": "2026-11-30T05:17:44.899Z",
     "outcome": "approved",
     "listingId": "real-technovation-waterloo-mini-hackathon-2026-11-07"
+  },
+  "page:https://www.hackwestern.com/": {
+    "textHash": "80357bfdda35aad2893457a7fba84ef2b2819130061381031cb3307291bb4b53",
+    "lastFetched": "2026-11-30T18:48:23.943Z",
+    "outcome": "pending"
   }
 }
