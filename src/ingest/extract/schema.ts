@@ -101,12 +101,23 @@ export const EXTRACTION_SCHEMA: Schema = {
   ],
 };
 
-/** For estimateTimezone: an IANA name (or null) and the clue it came from. */
-export const TIMEZONE_SCHEMA: Schema = {
+/** For estimatePlace: a location (or null), an IANA name (or null) and the clue they came from. */
+export const PLACE_SCHEMA: Schema = {
   type: "object",
   properties: {
+    location: {
+      type: "object",
+      nullable: true,
+      properties: {
+        venue: { type: "string", nullable: true },
+        city: { type: "string", nullable: true },
+        region: { type: "string", nullable: true },
+        country: { type: "string", nullable: true },
+      },
+      required: ["venue", "city", "region", "country"],
+    },
     timezone: { type: "string", nullable: true },
     reason: { type: "string" },
   },
-  required: ["timezone", "reason"],
+  required: ["location", "timezone", "reason"],
 };

@@ -12,13 +12,14 @@ export interface ExtractionInput {
 export interface ExtractionProvider {
   readonly name: string;
   extract(input: ExtractionInput): Promise<unknown>;
-  /** Optional: proposes { timezone, reason } when the verified facts don't determine one. Untrusted like extract(). */
-  estimateTimezone?(input: TimezoneEstimateInput): Promise<unknown>;
+  /** Optional: proposes { location, timezone, reason } when the verified facts don't determine the timezone. Untrusted like extract(). */
+  estimatePlace?(input: PlaceEstimateInput): Promise<unknown>;
 }
 
-export interface TimezoneEstimateInput extends ExtractionInput {
-  /** Verified facts only: the event's name and its stated location, if any. */
+export interface PlaceEstimateInput extends ExtractionInput {
+  /** Verified facts only: the event's name, organizer and stated location, if any. */
   name: string;
+  organizer: string | null;
   location: string | null;
 }
 

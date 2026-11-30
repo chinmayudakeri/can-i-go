@@ -60,14 +60,14 @@ const attempts = async (fetchImpl: ReturnType<typeof vi.fn<typeof fetch>>) => {
   return fetchImpl.mock.calls.length;
 };
 
-describe("GeminiProvider: estimateTimezone", () => {
-  it("sends the timezone prompt and schema, with the verified name and location, and parses the answer", async () => {
+describe("GeminiProvider: estimatePlace", () => {
+  it("sends the place prompt and schema, with the verified name, organizer and location, and parses the answer", async () => {
     const fetchImpl = vi.fn<typeof fetch>(async () => json(v3Response({ timezone: "America/Toronto", reason: "Western University, London, Ontario." })));
-    const out = await provider(fetchImpl).estimateTimezone({ ...input, name: "Hack Western 13", location: null });
+    const out = await provider(fetchImpl).estimatePlace({ ...input, name: "Hack Western 13", organizer: "Hack Western", location: null });
     expect(out).toEqual({ timezone: "America/Toronto", reason: "Western University, London, Ontario." });
     const body = JSON.parse(fetchImpl.mock.calls[0][1]!.body as string);
-    expect(body.generationConfig.responseSchema.required).toEqual(["timezone", "reason"]);
-    expect(body.contents[0].parts[0].text).toMatch(/^Event name: Hack Western 13\nStated location: not stated\n/);
+    expect(body.generationConfig.responseSchema.required).toEqual(["location", "timezone", "reason"]);
+    expect(body.contents[0].parts[0].text).toMatch(/^Event name: Hack Western 13\nOrganizer: Hack Western\nStated location: not stated\n/);
     expect(body.systemInstruction.parts[0].text).toMatch(/IANA timezone/);
   });
 });

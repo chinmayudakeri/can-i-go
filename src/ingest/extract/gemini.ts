@@ -1,7 +1,7 @@
 import { RetryableError, parseRetryAfter } from "../backoff";
-import { SYSTEM_INSTRUCTION, TIMEZONE_INSTRUCTION, buildTimezonePrompt, buildUserPrompt } from "./prompt";
-import { EXTRACTION_SCHEMA, TIMEZONE_SCHEMA } from "./schema";
-import { ProviderError, type ExtractionInput, type ExtractionProvider, type TimezoneEstimateInput } from "./types";
+import { SYSTEM_INSTRUCTION, PLACE_INSTRUCTION, buildPlacePrompt, buildUserPrompt } from "./prompt";
+import { EXTRACTION_SCHEMA, PLACE_SCHEMA } from "./schema";
+import { ProviderError, type ExtractionInput, type ExtractionProvider, type PlaceEstimateInput } from "./types";
 
 /**
  * Gemini free tier via the REST API (no SDK). The key is read from .env by
@@ -121,8 +121,8 @@ export class GeminiProvider implements ExtractionProvider {
     return this.generate(SYSTEM_INSTRUCTION, buildUserPrompt(text, sourceUrl), EXTRACTION_SCHEMA);
   }
 
-  async estimateTimezone({ text, sourceUrl, name, location }: TimezoneEstimateInput): Promise<unknown> {
-    return this.generate(TIMEZONE_INSTRUCTION, buildTimezonePrompt(text, sourceUrl, name, location), TIMEZONE_SCHEMA);
+  async estimatePlace({ text, sourceUrl, name, organizer, location }: PlaceEstimateInput): Promise<unknown> {
+    return this.generate(PLACE_INSTRUCTION, buildPlacePrompt(text, sourceUrl, name, organizer, location), PLACE_SCHEMA);
   }
 
   private async generate(systemInstruction: string, userText: string, responseSchema: unknown): Promise<unknown> {

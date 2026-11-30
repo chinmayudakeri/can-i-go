@@ -143,8 +143,8 @@ describe("extractOpportunity", () => {
 describe("extractOpportunity: AI-estimated timezone", () => {
   // In-person with no stated location: everything verifies except the timezone.
   const noLocation = () => goodResponse({ location: f(null, null, null) });
-  const run = (respondTimezone?: () => unknown, cap = 5) => {
-    const provider = new MockProvider(noLocation, respondTimezone);
+  const run = (respondPlace?: () => unknown, cap = 5) => {
+    const provider = new MockProvider(noLocation, respondPlace);
     const budget = new CallBudget(cap);
     return { provider, budget, result: extractOpportunity(PAGE, PAGE_URL, { provider, budget, fetchedAt: FETCHED, sleep: async () => {} }) };
   };
@@ -160,7 +160,7 @@ describe("extractOpportunity: AI-estimated timezone", () => {
       timezoneConfirmation: { basis: "estimated by AI", note: "Hosted in Waterloo, Ontario.", confirmedOn: "2026-10-18" },
     });
     expect(report(r, "timezone")).toMatchObject({ status: "kept", value: "America/Toronto", basis: "estimated by AI" });
-    expect(provider.timezoneCalls).toEqual([{ text: PAGE, sourceUrl: PAGE_URL, name: "Maple Hacks 2026", location: null }]);
+    expect(provider.placeCalls).toEqual([{ text: PAGE, sourceUrl: PAGE_URL, name: "Maple Hacks 2026", organizer: "Maple Student Tech Club", location: null }]);
     expect(budget.used).toBe(2);
   });
 
@@ -175,17 +175,49 @@ describe("extractOpportunity: AI-estimated timezone", () => {
     expect(r.needsReviewerTimezone).toBe(true);
   });
 
+  it("fills an unstated location with the model's estimate, labelled", async () => {
+    const r = await run(() => ({
+      location: { venue: "McMaster University", city: "Hamilton", region: "ON", country: "Canada" },
+      timezone: "America/Toronto",
+      reason: "Organized by McMaster students in Hamilton, Ontario.",
+    })).result;
+    expect(r.opportunity).toMatchObject({
+      location: { venue: "McMaster University", city: "Hamilton", region: "ON", country: "Canada" },
+      locationEstimate: { basis: "estimated by AI", note: "Organized by McMaster students in Hamilton, Ontario." },
+    });
+    expect(report(r, "location")).toMatchObject({ status: "kept", basis: "estimated by AI" });
+  });
+
+  it("keeps the location empty when the estimate names neither a venue nor a city", async () => {
+    const r = await run(() => ({ location: { venue: null, city: null, region: "ON", country: null }, timezone: "America/Toronto", reason: "ET times." })).result;
+    expect(r.opportunity?.location).toBeNull();
+    expect(r.opportunity).not.toHaveProperty("locationEstimate");
+  });
+
+  it("never replaces a stated location with an estimate", async () => {
+    // Stated city the table doesn't cover, so the timezone is still estimated.
+    const text = `${PAGE}\nHosted at Fictional Hall, Kenora, ON`;
+    const provider = new MockProvider(
+      () => goodResponse({ location: f({ venue: "Fictional Hall", city: "Kenora", region: "ON", country: null }, "Hosted at Fictional Hall, Kenora, ON") }),
+      () => ({ location: { venue: "Elsewhere", city: "Toronto", region: "ON", country: null }, timezone: "America/Winnipeg", reason: "Kenora uses Central time." }),
+    );
+    const r = await extractOpportunity(text, PAGE_URL, { provider, budget: new CallBudget(5), fetchedAt: FETCHED });
+    expect(r.opportunity).toMatchObject({ location: { city: "Kenora" }, timezone: "America/Winnipeg" });
+    expect(r.opportunity).not.toHaveProperty("locationEstimate");
+    expect(provider.placeCalls[0].location).toBe("Fictional Hall, Kenora, ON");
+  });
+
   it("doesn't ask when the call budget is used up", async () => {
     const { provider, result } = run(() => ({ timezone: "America/Toronto", reason: "x" }), 1);
     expect((await result).needsReviewerTimezone).toBe(true);
-    expect(provider.timezoneCalls).toEqual([]);
+    expect(provider.placeCalls).toEqual([]);
   });
 
   it("isn't asked when the location already determines the zone", async () => {
     const provider = new MockProvider(() => goodResponse(), () => ({ timezone: "America/Vancouver", reason: "x" }));
     const r = await extractOpportunity(PAGE, PAGE_URL, { provider, budget: new CallBudget(5), fetchedAt: FETCHED });
     expect(r.opportunity?.timezone).toBe("America/Toronto");
-    expect(provider.timezoneCalls).toEqual([]);
+    expect(provider.placeCalls).toEqual([]);
   });
 });
 

@@ -1,4 +1,4 @@
-import type { ExtractionInput, ExtractionProvider, TimezoneEstimateInput } from "./types";
+import type { ExtractionInput, ExtractionProvider, PlaceEstimateInput } from "./types";
 
 /**
  * Scripted provider for tests: returns whatever `respond` returns (or
@@ -8,12 +8,12 @@ export class MockProvider implements ExtractionProvider {
   readonly name = "mock";
   readonly calls: ExtractionInput[] = [];
 
-  readonly timezoneCalls: TimezoneEstimateInput[] = [];
+  readonly placeCalls: PlaceEstimateInput[] = [];
 
   constructor(
     private readonly respond: (input: ExtractionInput, callIndex: number) => unknown | Promise<unknown>,
-    /** Answers estimateTimezone; without it the mock has no estimate (null). */
-    private readonly respondTimezone?: (input: TimezoneEstimateInput) => unknown | Promise<unknown>,
+    /** Answers estimatePlace; without it the mock has no estimate (null). */
+    private readonly respondPlace?: (input: PlaceEstimateInput) => unknown | Promise<unknown>,
   ) {}
 
   async extract(input: ExtractionInput): Promise<unknown> {
@@ -21,8 +21,8 @@ export class MockProvider implements ExtractionProvider {
     return this.respond(input, this.calls.length - 1);
   }
 
-  async estimateTimezone(input: TimezoneEstimateInput): Promise<unknown> {
-    this.timezoneCalls.push(input);
-    return this.respondTimezone ? this.respondTimezone(input) : { timezone: null, reason: "no estimate" };
+  async estimatePlace(input: PlaceEstimateInput): Promise<unknown> {
+    this.placeCalls.push(input);
+    return this.respondPlace ? this.respondPlace(input) : { timezone: null, reason: "no estimate" };
   }
 }

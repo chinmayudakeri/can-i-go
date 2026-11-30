@@ -1,4 +1,4 @@
-import type { Opportunity, TimezoneConfirmation } from "@/lib/types";
+import type { EventLocation, Opportunity, TimezoneConfirmation } from "@/lib/types";
 import { isHttpUrl, parseOpportunities } from "@/lib/validate";
 import { listingIdFromDate } from "./dedupe";
 import { localToIso, waterlooDate } from "./time";
@@ -97,18 +97,34 @@ export function confirmTimezone(draft: TimezoneDraft, input: { timezone: unknown
   return opportunity;
 }
 
+export interface PlaceEstimate {
+  timezone: string;
+  /** null unless the model named at least a venue or a city. */
+  location: EventLocation | null;
+  note: string;
+}
+
+const cleanText = (v: unknown, max: number): string | null => {
+  if (typeof v !== "string") return null;
+  const s = v.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").replace(/\s+/g, " ").trim().slice(0, max);
+  return s || null;
+};
+
 /**
- * The model's { timezone, reason } → a zone and a clean one-line note, or null
- * when it gave no zone or one that isn't in the runtime's IANA list.
+ * The model's { location, timezone, reason } → a zone, an optional location and a
+ * clean one-line note, or null when it gave no zone or one that isn't in the
+ * runtime's IANA list.
  */
-export function parseTimezoneEstimate(raw: unknown): { timezone: string; note: string } | null {
-  const r = raw as { timezone?: unknown; reason?: unknown } | null;
+export function parsePlaceEstimate(raw: unknown): PlaceEstimate | null {
+  const r = raw as { timezone?: unknown; reason?: unknown; location?: unknown } | null;
   let timezone: string;
   try {
     timezone = validateReviewerTimezone(r?.timezone);
   } catch {
     return null;
   }
-  const reason = typeof r?.reason === "string" ? r.reason.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").replace(/\s+/g, " ").trim().slice(0, 300) : "";
-  return { timezone, note: reason || "No reason given." };
+  const l = (r?.location ?? null) as Record<string, unknown> | null;
+  const loc = l && typeof l === "object" ? { venue: cleanText(l.venue, 120), city: cleanText(l.city, 80), region: cleanText(l.region, 80), country: cleanText(l.country, 80) } : null;
+  const location = loc && (loc.venue || loc.city) ? loc : null;
+  return { timezone, location, note: cleanText(r?.reason, 300) ?? "No reason given." };
 }
