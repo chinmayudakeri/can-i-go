@@ -7,12 +7,14 @@ import { localToIso, waterlooDate } from "./time";
  * The reviewer-confirmed timezone path. When every required fact verifies
  * except the timezone (the location doesn't say enough to derive it), the
  * record waits in pending as a draft with its verified LOCAL times. It
- * becomes a listing only when a reviewer types an IANA zone and says how
- * they checked it. Nothing here guesses or fills in a zone.
+ * becomes a listing once the extraction model estimates a real IANA zone
+ * (basis "estimated by AI", labelled as such everywhere), or, if it can't, when
+ * a reviewer types one and says how they checked it.
  */
 
 export const NEEDS_REVIEWER_TIMEZONE = "needs reviewer timezone";
 export const CONFIRMED_BY_REVIEWER = "confirmed by reviewer";
+export const ESTIMATED_BY_AI = "estimated by AI";
 export { TIMEZONE_CONFIRMED_LABEL } from "@/lib/format";
 
 /** Everything verified, except that times are local wall-clock strings ("YYYY-MM-DD" or "YYYY-MM-DDTHH:mm"). */
@@ -93,4 +95,20 @@ export function confirmTimezone(draft: TimezoneDraft, input: { timezone: unknown
   const opportunity = finalizeDraft(draft, timezone, { basis: CONFIRMED_BY_REVIEWER, note, confirmedOn });
   parseOpportunities([opportunity], "confirmed listing", { real: true });
   return opportunity;
+}
+
+/**
+ * The model's { timezone, reason } → a zone and a clean one-line note, or null
+ * when it gave no zone or one that isn't in the runtime's IANA list.
+ */
+export function parseTimezoneEstimate(raw: unknown): { timezone: string; note: string } | null {
+  const r = raw as { timezone?: unknown; reason?: unknown } | null;
+  let timezone: string;
+  try {
+    timezone = validateReviewerTimezone(r?.timezone);
+  } catch {
+    return null;
+  }
+  const reason = typeof r?.reason === "string" ? r.reason.replace(/[\u0000-\u001F\u007F-\u009F]/g, " ").replace(/\s+/g, " ").trim().slice(0, 300) : "";
+  return { timezone, note: reason || "No reason given." };
 }

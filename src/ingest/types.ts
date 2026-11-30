@@ -12,8 +12,8 @@ export interface FieldReport {
   quote: string | null;
   /** Dates: the separate fragment the time of day was verified against, if any. */
   timeQuote?: string | null;
-  /** "derived from stated location" for the timezone, which code derives rather than the model. */
-  basis: Basis | typeof DERIVED_FROM_LOCATION | null;
+  /** Timezone only: "derived from stated location" (code), or "estimated by AI" when the location didn't determine it. */
+  basis: Basis | typeof DERIVED_FROM_LOCATION | "estimated by AI" | null;
   /** Why a value was discarded, or a note about a kept one (e.g. "kept the date only"). */
   reason?: string;
 }

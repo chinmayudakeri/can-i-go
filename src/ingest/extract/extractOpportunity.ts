@@ -24,7 +24,7 @@ import {
   type LocationValue,
 } from "../evidence";
 import { waterlooDate } from "../time";
-import { finalizeDraft, localFull, validateDraft, type TimezoneDraft } from "../timezoneDraft";
+import { ESTIMATED_BY_AI, finalizeDraft, localFull, parseTimezoneEstimate, validateDraft, type TimezoneDraft } from "../timezoneDraft";
 import { deriveTimeZone, type TimeZoneDerivation } from "../timezones";
 import { DERIVED_FROM_LOCATION, type FieldReport } from "../types";
 import { prepareText } from "./prompt";
@@ -61,7 +61,46 @@ export async function extractOpportunity(text: string, sourceUrl: string, option
     budget: options.budget,
     sleep: options.sleep,
   });
-  return buildOpportunity(raw, prepared, sourceUrl, options.fetchedAt);
+  const result = buildOpportunity(raw, prepared, sourceUrl, options.fetchedAt);
+  if (!result.needsReviewerTimezone || !result.draft) return result;
+  return (await withEstimatedTimezone(result, result.draft, prepared, sourceUrl, options)) ?? result;
+}
+
+/**
+ * Every fact verified except the timezone: ask the model to estimate one (one extra
+ * call). Only a real IANA zone is kept, labelled "estimated by AI". Any failure
+ * (no budget left, provider error, no or invalid zone) leaves the draft for a reviewer.
+ */
+async function withEstimatedTimezone(
+  result: ExtractionResult,
+  draft: TimezoneDraft,
+  prepared: string,
+  sourceUrl: string,
+  options: ExtractOptions,
+): Promise<ExtractionResult | null> {
+  const estimate = options.provider.estimateTimezone?.bind(options.provider);
+  if (!estimate || options.budget.remaining === 0) return null;
+  const loc = draft.location;
+  const location = loc ? [loc.venue, loc.city, loc.region, loc.country].filter(Boolean).join(", ") : null;
+  let parsed;
+  try {
+    const raw = await withBackoff(() => estimate({ text: prepared, sourceUrl, name: draft.name, location }), { budget: options.budget, sleep: options.sleep });
+    parsed = parseTimezoneEstimate(raw);
+  } catch {
+    return null;
+  }
+  if (!parsed) return null;
+  try {
+    const opportunity = finalizeDraft(draft, parsed.timezone, { basis: ESTIMATED_BY_AI, note: parsed.note, confirmedOn: waterlooDate(options.fetchedAt) });
+    parseOpportunities([opportunity], "extraction", { real: true });
+    const fields = result.fields.map((f) =>
+      f.field === "timezone" ? { field: "timezone", status: "kept" as const, value: parsed.timezone, quote: null, basis: "estimated by AI" as const, reason: parsed.note } : f,
+    );
+    return { opportunity, fields, rejectReason: null };
+  } catch (err) {
+    if (err instanceof InvalidOpportunityError) return null;
+    throw err;
+  }
 }
 
 const isObject = (v: unknown): v is Record<string, unknown> => typeof v === "object" && v !== null && !Array.isArray(v);
