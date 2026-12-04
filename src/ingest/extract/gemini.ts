@@ -160,6 +160,11 @@ export class GeminiProvider implements ExtractionProvider {
     if (RETRYABLE_STATUSES.has(res.status)) {
       const hint = parseRetryAfter(res.headers.get("retry-after")) ?? retryDelayFromBody(body);
       const status = (body as { error?: { status?: unknown } })?.error?.status;
+      // A 429 with no retry hint is an exhausted quota (daily, or a feature the plan doesn't include,
+      // such as Google Search on the free tier), not a busy server: retrying only burns calls.
+      if (res.status === 429 && hint === undefined) {
+        throw this.fail("Gemini HTTP 429: quota exceeded for this plan, not retried. Check https://ai.dev/rate-limit (Google Search needs billing enabled).");
+      }
       throw new RetryableError(`Gemini HTTP ${res.status}${typeof status === "string" ? ` ${status}` : ""} (rate limited or busy)`, hint);
     }
     if (!res.ok) {

@@ -199,6 +199,14 @@ describe("GeminiProvider: errors and retries", () => {
     expect(err.message).toContain(`HTTP ${status} ${statusName}`);
   });
 
+  it("doesn't retry a 429 with no retry hint (an exhausted quota) and says why", async () => {
+    const fetchImpl = vi.fn<typeof fetch>(async () => json({ error: { code: 429, status: "RESOURCE_EXHAUSTED", message: "You exceeded your current quota" } }, 429));
+    expect(await attempts(fetchImpl)).toBe(1);
+    const err = await failure(provider(fetchImpl).extract(input));
+    expect(err).not.toBeInstanceOf(RetryableError);
+    expect(err.message).toMatch(/quota exceeded for this plan, not retried/);
+  });
+
   it("doesn't retry HTTP 500", async () => {
     const fetchImpl = vi.fn<typeof fetch>(async () => json({ error: { code: 500, message: "Internal error" } }, 500));
     expect(await attempts(fetchImpl)).toBe(1);
