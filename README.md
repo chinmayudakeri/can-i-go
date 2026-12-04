@@ -157,6 +157,8 @@ npm run discover                                # list candidates and what would
 npm run discover -- --ingest                    # extract feed items and allowed candidates into pending.json
 npm run discover -- --ingest --auto-publish     # publish fully verified records straight to the site, labelled NOT REVIEWED
 npm run discover -- --max-candidates 10 --max-calls 5 --dry-run
+npm run discover -- --search                    # also run Google searches for event pages (see below)
+npm run discover -- --search --query "hackathon Montreal 2027" --ingest
 npm run allow -- hack.example --note "terms allow it"    # you've read its terms
 npm run block -- hack.example --note "terms forbid bots"  # never fetch it again
 npm run review -- --auto                        # approve (→ reviewed) or reject (taken down) auto-added listings
@@ -175,9 +177,11 @@ Seeds look like this:
 
 Either way, the site policy table (Devpost, MLH, Luma), your blocklist, URL safety and robots.txt are checked on every request and redirect, by `npm run ingest` too. Unattended runs make at most 10 calls by default and never more than 25.
 
+**Google search.** With `--search`, the model runs Google searches through the API's built-in Google Search tool (never by scraping Google) for the phrases in `"searchQueries"` in `data/real/config.json` (three Ontario/Canada student hackathon searches by default; each is one call from the same cap). Only the URLs in its answer are used. Each one goes through the same checks as any other page: the policy table (Devpost, MLH, Hackathon Radar and Luma pages stay blocked), your blocklist, URL safety and robots.txt. Search results may be fetched on domains that aren't on your allowlist, even in unattended runs, and those domains are logged as *terms not reviewed*. Anything they produce always goes to pending, never straight to the site. Google only offers the search tool with billing enabled on your Gemini API key; on the free tier every search fails with "quota exceeded", which the run reports without retrying.
+
 **Auto-publish is the one exception to "everything waits for review".** With `--auto-publish`, a record that passes every evidence check, needs no reviewer timezone and isn't an update to a reviewed listing goes to `data/real/auto-listings.json` (ids start with `auto-`) instead of pending. Nothing else changes: the same evidence rules, the same required facts, and it never writes `listings.json`. On the site these events sit in their own **Auto-added (not reviewed)** section with an "Auto-added · not reviewed" label, a notice on the detail page, and `[NOT REVIEWED]` in calendar exports. An auto listing is taken down when its page changes (it's republished if the new text still passes), when its domain is blocked, when you reject it in `npm run review -- --auto`, or when the same event becomes a reviewed listing.
 
-**Scheduled runs.** `.github/workflows/discover.yml` runs `discover --ingest --auto-publish` every Monday (or on demand from the Actions tab), unattended, so only allowlisted domains are fetched. It opens a pull request with the changed `data/real` files instead of pushing to main. To turn it on, add `GEMINI_API_KEY` as an Actions secret and let Actions create pull requests (Settings → Actions → General).
+**Scheduled runs.** `.github/workflows/discover.yml` runs `discover --ingest --auto-publish` every Monday (or on demand from the Actions tab), unattended, so only allowlisted domains are fetched. It doesn't search, since Google search needs billing; add `--search` there once it's enabled. It opens a pull request with the changed `data/real` files instead of pushing to main. To turn it on, add `GEMINI_API_KEY` as an Actions secret and let Actions create pull requests (Settings → Actions → General).
 
 ### How the pipeline stays honest
 
