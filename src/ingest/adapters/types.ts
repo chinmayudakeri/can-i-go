@@ -13,6 +13,8 @@ export interface RawDocument {
 export interface SourceAdapter {
   readonly name: string;
   fetchDocuments(): Promise<RawDocument[]>;
+  /** A site whose terms nobody has reviewed (found by search, or robots-only mode): its records always wait for review. */
+  readonly noAutoPublish?: boolean;
 }
 
 export interface FeedConfig {

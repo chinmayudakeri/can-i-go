@@ -17,6 +17,7 @@ import {
   isUnattended,
   normalizeDomain,
   parseConfig,
+  parseSearchResults,
   parseSeeds,
   recordDomains,
   removeBlocked,
@@ -143,6 +144,29 @@ describe("harvestCandidates", () => {
   });
 });
 
+describe("parseSearchResults", () => {
+  it("keeps only http(s) URLs from the answer, with their names, deduplicated", () => {
+    const answer = [
+      "Here are some events:",
+      "https://maple.example/2026 | Maple Hacks 2026",
+      "- https://maple.example/2026#faq | Maple again",
+      "ftp://files.example/x | not a page",
+      "https://other.example/hack. | Other Hack",
+      "javascript:alert(1) | nope",
+    ].join("\n");
+    expect(parseSearchResults(answer, "q")).toEqual([
+      { url: "https://maple.example/2026", foundOn: "search: q", label: "Maple Hacks 2026", fromSearch: true },
+      { url: "https://other.example/hack", foundOn: "search: q", label: "Other Hack", fromSearch: true },
+    ]);
+  });
+
+  it("returns nothing for an empty answer and stops at the limit", () => {
+    expect(parseSearchResults("", "q")).toEqual([]);
+    const many = Array.from({ length: 5 }, (_, i) => `https://h${i}.example/`).join("\n");
+    expect(parseSearchResults(many, "q", 2)).toHaveLength(2);
+  });
+});
+
 describe("decideCandidate", () => {
   const opts = (c: Partial<DiscoverConfig> = {}, mode: "allowlist" | "robots-only" = "allowlist") => ({ mode, config: config(c), ownHosts: ["club.example"] });
 
@@ -165,6 +189,12 @@ describe("decideCandidate", () => {
 
   it("in allowlist mode skips other domains and says how to allow them", () => {
     expect(decideCandidate("https://maple.example/2026", opts())).toMatchObject({ fetch: false, reason: "not on the allowlist (npm run allow -- maple.example)" });
+  });
+
+  it("fetches search results on any unblocked domain, even in allowlist mode, logging them as terms not reviewed", () => {
+    expect(decideCandidate("https://maple.example/2026", { ...opts(), fromSearch: true })).toMatchObject({ fetch: true, logDomain: true, domain: "maple.example" });
+    expect(decideCandidate("https://devpost.com/x", { ...opts(), fromSearch: true })).toMatchObject({ fetch: false });
+    expect(decideCandidate("https://maple.example/2026", { ...opts({ blockedDomains: [rule("maple.example", "x")] }), fromSearch: true })).toMatchObject({ fetch: false });
   });
 
   it("in robots-only mode fetches other domains and logs them as terms not reviewed", () => {
@@ -311,6 +341,26 @@ describe("runDiscover", () => {
     const report = await run();
     expect(report.sourceFailures).toEqual([{ source: "Gone", reason: "404 https://gone.example/" }]);
     expect(report.candidates).toHaveLength(1);
+  });
+
+  it("searches for candidates, fetches them even unattended, and never auto-publishes what they produce", async () => {
+    await writeData("seeds.json", []);
+    const provider = new MockProvider(() => goodResponse(), undefined, () => `${EVENT} | Maple Hacks 2026`);
+    const report = await run({ ingest: true, autoPublish: true, unattended: true, search: true, queries: ["hackathon Ontario"], provider });
+    expect(provider.searches).toEqual(["hackathon Ontario"]);
+    expect(report.searchCalls).toBe(1);
+    expect(report.candidates).toEqual([expect.objectContaining({ url: EVENT, fromSearch: true, decision: expect.objectContaining({ fetch: true }) })]);
+    expect(report.ingest).toMatchObject({ pending: 1, autoPublished: [], callCap: 4 });
+    expect(await store.readAutoListings()).toEqual([]);
+    expect(report.newDomains).toEqual(["maple.example"]);
+  });
+
+  it("uses config searchQueries, and reports a failed search without stopping", async () => {
+    await writeData("config.json", { searchQueries: ["a", "b"] });
+    const provider = new MockProvider(() => goodResponse(), undefined, (q) => (q === "a" ? Promise.reject(new Error("down")) : ""));
+    const report = await run({ search: true, provider });
+    expect(provider.searches).toEqual(["a", "b"]);
+    expect(report.sourceFailures).toEqual([{ source: 'search "a"', reason: "down" }]);
   });
 
   it("dry runs write nothing", async () => {

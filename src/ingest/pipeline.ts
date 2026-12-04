@@ -216,8 +216,8 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
       }
 
       const estimatedZone = opportunity.timezoneConfirmation?.basis === "estimated by AI";
-      // An AI-estimated timezone always waits for a person, even with --auto-publish.
-      if (autoPublish && !match && !estimatedZone) {
+      // An AI-estimated timezone, or a site whose terms nobody has reviewed, always waits for a person.
+      if (autoPublish && !adapter.noAutoPublish && !match && !estimatedZone) {
         // Not reviewed by a person: kept apart from listings.json and always labelled as such on the site.
         const upsert = upsertListing(nextAuto, { ...opportunity, id: opportunity.id.replace(/^real-/, AUTO_ID_PREFIX) });
         nextAuto = upsert.listings;

@@ -18,6 +18,13 @@ export const UNATTENDED_DEFAULT_CALLS = 10;
 export const DEFAULT_MAX_CANDIDATES = 30;
 export const DEFAULT_DISCOVER_KEYWORDS = ["hackathon", "hack", "hacks"];
 export const TERMS_NOT_REVIEWED = "terms not reviewed";
+/** Used when config.json has no "searchQueries". One search call each. */
+export const DEFAULT_SEARCH_QUERIES = [
+  "upcoming student hackathon Ontario 2027",
+  "university hackathon Canada 2027 apply",
+  "student hackathon Toronto Waterloo 2027",
+];
+export const MAX_SEARCH_RESULTS = 15;
 /** Ids in auto-listings.json; reviewed listings use "real-". */
 export const AUTO_ID_PREFIX = "auto-";
 
@@ -32,6 +39,8 @@ export interface DiscoverConfig {
   autoMode: AutoMode;
   allowedDomains: DomainRule[];
   blockedDomains: DomainRule[];
+  /** Google searches `discover --search` runs. Defaults to DEFAULT_SEARCH_QUERIES. */
+  searchQueries?: string[];
 }
 
 export const DEFAULT_CONFIG: DiscoverConfig = { autoMode: "allowlist", allowedDomains: [], blockedDomains: [] };
@@ -96,10 +105,14 @@ export function parseConfig(raw: unknown): DiscoverConfig {
   if (!AUTO_MODES.includes(autoMode as AutoMode)) {
     throw new InvalidConfigError(`config.json: "autoMode" must be "allowlist" or "robots-only", not ${JSON.stringify(autoMode)}`);
   }
+  if (r.searchQueries !== undefined && (!Array.isArray(r.searchQueries) || !r.searchQueries.every((q) => typeof q === "string" && q.trim()))) {
+    throw new InvalidConfigError('config.json: "searchQueries" must be a list of search phrases');
+  }
   return {
     autoMode: autoMode as AutoMode,
     allowedDomains: parseRules(r.allowedDomains, "allowedDomains", "addedOn"),
     blockedDomains: parseRules(r.blockedDomains, "blockedDomains", "blockedOn"),
+    ...(r.searchQueries ? { searchQueries: (r.searchQueries as string[]).map((q) => q.trim()) } : {}),
   };
 }
 
@@ -109,6 +122,7 @@ export function serializeConfig(c: DiscoverConfig): unknown {
     autoMode: c.autoMode,
     allowedDomains: c.allowedDomains.map((r) => ({ domain: r.domain, note: r.note, addedOn: r.date })),
     blockedDomains: c.blockedDomains.map((r) => ({ domain: r.domain, note: r.note, blockedOn: r.date })),
+    ...(c.searchQueries ? { searchQueries: c.searchQueries } : {}),
   };
 }
 
@@ -180,9 +194,37 @@ export function userBlockedReason(url: URL, config: Pick<DiscoverConfig, "blocke
 
 export interface Candidate {
   url: string;
-  /** Where it was found: a seed page or feed item. */
+  /** Where it was found: a seed page, a feed item, or "search: <query>". */
   foundOn: string;
   label: string;
+  /** Found by a web search: may be fetched on any domain robots.txt allows, but never auto-published. */
+  fromSearch?: boolean;
+}
+
+/**
+ * The URLs in a search answer ("URL | name" per line, untrusted). Only http(s) URLs
+ * are kept, fragments dropped, duplicates removed; anything else in the text is ignored.
+ */
+export function parseSearchResults(answer: string, query: string, max = MAX_SEARCH_RESULTS): Candidate[] {
+  const out: Candidate[] = [];
+  const seen = new Set<string>();
+  for (const line of answer.split("\n")) {
+    const m = /(https?:\/\/[^\s|<>"')\]]+)/.exec(line);
+    if (!m) continue;
+    let url: URL;
+    try {
+      url = new URL(m[1].replace(/[.,;]+$/, ""));
+    } catch {
+      continue;
+    }
+    url.hash = "";
+    if (seen.has(url.href)) continue;
+    seen.add(url.href);
+    const label = line.includes("|") ? line.slice(line.indexOf("|") + 1).trim().slice(0, 120) : "";
+    out.push({ url: url.href, foundOn: `search: ${query}`, label, fromSearch: true });
+    if (out.length >= max) break;
+  }
+  return out;
 }
 
 /**
@@ -244,7 +286,7 @@ export type CandidateDecision =
  * Whether discovery may fetch a candidate. robots.txt and URL safety are
  * checked again at fetch time by the guarded fetch; this decides the rest.
  */
-export function decideCandidate(rawUrl: string, opts: { mode: AutoMode; config: DiscoverConfig; ownHosts: string[] }): CandidateDecision {
+export function decideCandidate(rawUrl: string, opts: { mode: AutoMode; config: DiscoverConfig; ownHosts: string[]; fromSearch?: boolean }): CandidateDecision {
   let url: URL;
   let domain: string;
   try {
@@ -259,6 +301,8 @@ export function decideCandidate(rawUrl: string, opts: { mode: AutoMode; config: 
   if (opts.ownHosts.some((h) => hostMatches(host, h))) return { fetch: true, reason: "one of your own feeds or seed pages", domain, logDomain: false };
   const allowed = matchesRule(host, opts.config.allowedDomains);
   if (allowed) return { fetch: true, reason: `${allowed.domain} is on your allowlist`, domain, logDomain: false };
+  // Search results may be fetched in any mode (robots.txt still decides); what they produce always waits for review.
+  if (opts.fromSearch) return { fetch: true, reason: `found by search (${TERMS_NOT_REVIEWED}; always reviewed)`, domain, logDomain: true };
   if (opts.mode === "allowlist") return { fetch: false, reason: `not on the allowlist (npm run allow -- ${domain})`, domain };
   return { fetch: true, reason: `robots-only mode (${TERMS_NOT_REVIEWED})`, domain, logDomain: true };
 }

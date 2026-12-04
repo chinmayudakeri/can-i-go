@@ -3,17 +3,21 @@ import { adaptersForFeeds, SingleUrlAdapter, type RawDocument, type SourceAdapte
 import { dedupeKey } from "./dedupe";
 import {
   DEFAULT_DISCOVER_KEYWORDS,
+  DEFAULT_SEARCH_QUERIES,
   DEFAULT_MAX_CANDIDATES,
   decideCandidate,
   effectiveAutoMode,
   harvestCandidates,
+  parseSearchResults,
   recordDomains,
   removeBlocked,
   type AutoMode,
   type Candidate,
   type CandidateDecision,
 } from "./discover";
-import type { ExtractionProvider } from "./extract/types";
+import { withBackoff } from "./backoff";
+import { CallBudget } from "./budget";
+import { ProviderError, type ExtractionProvider } from "./extract/types";
 import type { GuardedFetch } from "./fetcher";
 import { runIngest, type IngestReport } from "./pipeline";
 import type { Store } from "./store";
@@ -27,6 +31,9 @@ export interface DiscoverOptions {
   ingest: boolean;
   /** Publish verified records to auto-listings.json (requires ingest). */
   autoPublish: boolean;
+  /** Run web searches (config "searchQueries", or `queries`) for more candidates. Each counts as one call. */
+  search?: boolean;
+  queries?: string[];
   provider?: ExtractionProvider;
   /** Already resolved with resolveCallCap. */
   maxCalls: number;
@@ -46,8 +53,10 @@ export interface DiscoverReport {
   removed: { id: string; name: string; reason: string }[];
   /** Domains fetched for the first time in robots-only mode ("terms not reviewed"). */
   newDomains: string[];
-  /** Feeds or seed pages that couldn't be read. */
+  /** Feeds, seed pages or searches that couldn't be read. */
   sourceFailures: { source: string; reason: string }[];
+  /** Calls spent on searches (taken from the same cap as extraction). */
+  searchCalls: number;
   ingest: IngestReport | null;
 }
 
@@ -68,6 +77,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const log = o.log ?? (() => {});
   if (o.autoPublish && !o.ingest) throw new Error("--auto-publish needs --ingest");
   if (o.ingest && !o.provider) throw new Error("--ingest needs an extraction provider");
+  if (o.search && !o.provider?.searchEventPages) throw new Error("--search needs a provider that can search");
 
   const config = await o.store.readConfig();
   const { mode, warning } = effectiveAutoMode(config, { unattended: o.unattended });
@@ -103,7 +113,25 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
       sourceFailures.push({ source: adapter.name, reason: (e as Error).message });
     }
   }
-  const harvested: Candidate[] = harvestCandidates(feedDocs, DEFAULT_DISCOVER_KEYWORDS, Infinity);
+  // Searches first: they're the most targeted candidates, so the candidate limit doesn't crowd them out.
+  const searchBudget = new CallBudget(o.maxCalls);
+  const harvested: Candidate[] = [];
+  if (o.search) {
+    for (const query of o.queries ?? config.searchQueries ?? DEFAULT_SEARCH_QUERIES) {
+      if (searchBudget.remaining === 0) break;
+      try {
+        const answer = await withBackoff(() => o.provider!.searchEventPages!(query), { budget: searchBudget, sleep: o.sleep });
+        const found = parseSearchResults(answer, query);
+        log(`🔎 "${query}": ${found.length} page(s)`);
+        harvested.push(...found);
+      } catch (e) {
+        sourceFailures.push({ source: `search "${query}"`, reason: (e as Error).message });
+        // A quota or configuration error will fail the same way for every query.
+        if (e instanceof ProviderError) break;
+      }
+    }
+  }
+  harvested.push(...harvestCandidates(feedDocs, DEFAULT_DISCOVER_KEYWORDS, Infinity));
   for (const seed of seeds) {
     try {
       const docs = await new SingleUrlAdapter(seed.url, o.fetch).fetchDocuments();
@@ -115,10 +143,10 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
   const seen = new Set<string>();
   const unique = harvested.filter((c) => !seen.has(c.url) && !!seen.add(c.url)).slice(0, o.maxCandidates ?? DEFAULT_MAX_CANDIDATES);
   const ownHosts = [...feeds, ...seeds].map((s) => new URL(s.url).hostname.toLowerCase());
-  const candidates = unique.map((c) => ({ ...c, decision: decideCandidate(c.url, { mode, config, ownHosts }) }));
+  const candidates = unique.map((c) => ({ ...c, decision: decideCandidate(c.url, { mode, config, ownHosts, fromSearch: c.fromSearch }) }));
   for (const f of sourceFailures) log(`✗ ${f.source}: ${f.reason}`);
 
-  const report: DiscoverReport = { mode, modeWarning: warning, candidates, removed, newDomains: [], sourceFailures, ingest: null };
+  const report: DiscoverReport = { mode, modeWarning: warning, candidates, removed, newDomains: [], sourceFailures, searchCalls: searchBudget.used, ingest: null };
   if (!o.ingest) return report;
 
   // 3. Extract. Domains count as used only once a page was actually fetched.
@@ -130,6 +158,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     return [
       {
         name: page.name,
+        noAutoPublish: decision.logDomain,
         fetchDocuments: async () => {
           const docs = await page.fetchDocuments();
           if (decision.logDomain) used.push(decision.domain);
@@ -142,7 +171,7 @@ export async function runDiscover(o: DiscoverOptions): Promise<DiscoverReport> {
     adapters: [staticAdapter("Feeds", feedDocs), ...candidateAdapters],
     provider: o.provider!,
     store: o.store,
-    maxCalls: o.maxCalls,
+    maxCalls: Math.max(0, o.maxCalls - searchBudget.used),
     dryRun: o.dryRun,
     autoPublish: o.autoPublish,
     sleep: o.sleep,
