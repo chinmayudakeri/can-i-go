@@ -2,6 +2,8 @@
  * npm run discover                               → list candidate event pages and what would happen to each
  * npm run discover -- --ingest                   → extract feed items and allowed candidates into pending.json
  * npm run discover -- --ingest --auto-publish    → publish verified records to auto-listings.json, labelled NOT REVIEWED
+ * npm run discover -- --search [--query "…"]     → also Google-search for event pages (config "searchQueries" by default);
+ *                                                  found sites are fetched if robots.txt allows, and always wait for review
  * Options: --max-calls N, --max-candidates N (default 30), --dry-run (write nothing)
  *
  * Candidates come from data/real/feeds.json items and the links on data/real/seeds.json pages.
@@ -26,6 +28,8 @@ async function main() {
     options: {
       ingest: { type: "boolean", default: false },
       "auto-publish": { type: "boolean", default: false },
+      search: { type: "boolean", default: false },
+      query: { type: "string", multiple: true },
       "max-calls": { type: "string" },
       "max-candidates": { type: "string" },
       "dry-run": { type: "boolean", default: false },
@@ -33,7 +37,7 @@ async function main() {
     },
   });
   if (values.help) {
-    console.log("Usage: npm run discover [-- --ingest [--auto-publish]] [--max-calls N] [--max-candidates N] [--dry-run]");
+    console.log('Usage: npm run discover [-- --ingest [--auto-publish]] [--search [--query "…"]] [--max-calls N] [--max-candidates N] [--dry-run]');
     return;
   }
   if (values["auto-publish"] && !values.ingest) fail("--auto-publish needs --ingest");
@@ -58,19 +62,22 @@ async function main() {
   const fetch = createGuardedFetch({ isBlockedHost: (u) => userBlockedReason(u, config) });
 
   let provider: GeminiProvider | undefined;
-  if (values.ingest) {
+  if (values.query?.length && !values.search) fail("--query needs --search");
+  if (values.ingest || values.search) {
     if (existsSync(".env")) process.loadEnvFile(".env");
     provider = new GeminiProvider({ apiKey: process.env.GEMINI_API_KEY ?? "", model: process.env.GEMINI_MODEL?.trim() || DEFAULT_GEMINI_MODEL });
   }
 
   console.log(
-    `Discovering (${values.ingest ? `extracting with at most ${maxCalls} call(s)${values["auto-publish"] ? ", auto-publishing" : ""}` : "listing only, no extraction"}${values["dry-run"] ? ", dry run" : ""}${unattended ? ", unattended" : ""})…`,
+    `Discovering (${values.search ? "with Google search, " : ""}${values.ingest ? `extracting with at most ${maxCalls} call(s)${values["auto-publish"] ? ", auto-publishing" : ""}` : "listing only, no extraction"}${values["dry-run"] ? ", dry run" : ""}${unattended ? ", unattended" : ""})…`,
   );
   const report = await runDiscover({
     store,
     fetch,
     ingest: values.ingest,
     autoPublish: values["auto-publish"],
+    search: values.search,
+    queries: values.query,
     provider,
     maxCalls,
     maxCandidates,
@@ -81,6 +88,7 @@ async function main() {
   });
 
   console.log(`\nMode: ${report.mode}${report.modeWarning ? ` (${report.modeWarning})` : ""}`);
+  if (values.search) console.log(`Search calls: ${report.searchCalls}`);
   console.log(`Candidates: ${report.candidates.length}`);
   for (const c of report.candidates) console.log(`  ${c.decision.fetch ? "✓ fetch" : "✗ skip "} ${c.url}\n      ${c.decision.reason} (found on ${c.foundOn})`);
   if (report.removed.length) {
