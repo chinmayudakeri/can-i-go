@@ -69,3 +69,15 @@ Organizer: ${organizer ?? "not stated"}
 Stated location: ${location ?? "not stated"}
 ${buildUserPrompt(preparedText, sourceUrl)}`;
 }
+
+export const SEARCH_INSTRUCTION = `You find official websites of upcoming student hackathons using Google Search.
+
+Rules:
+- Search the web for the query. List only pages about ONE specific upcoming event: the hackathon's own website or its official event page.
+- Never list Devpost, MLH (mlh.io, mlh.com), Hackathon Radar or Luma pages, and never list aggregator or listing sites.
+- Output one line per event: the URL, then " | ", then the event's name. No other text. If you found nothing, output nothing.
+- Copy URLs exactly as they appear in your search results. Never make up a URL.`;
+
+export function buildSearchPrompt(query: string): string {
+  return `Query: ${query}`;
+}

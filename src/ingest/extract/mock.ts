@@ -14,7 +14,16 @@ export class MockProvider implements ExtractionProvider {
     private readonly respond: (input: ExtractionInput, callIndex: number) => unknown | Promise<unknown>,
     /** Answers estimatePlace; without it the mock has no estimate (null). */
     private readonly respondPlace?: (input: PlaceEstimateInput) => unknown | Promise<unknown>,
+    /** Answers searchEventPages; without it searches find nothing. */
+    private readonly respondSearch?: (query: string) => string | Promise<string>,
   ) {}
+
+  readonly searches: string[] = [];
+
+  async searchEventPages(query: string): Promise<string> {
+    this.searches.push(query);
+    return this.respondSearch ? this.respondSearch(query) : "";
+  }
 
   async extract(input: ExtractionInput): Promise<unknown> {
     this.calls.push(input);

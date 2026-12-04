@@ -14,6 +14,8 @@ export interface ExtractionProvider {
   extract(input: ExtractionInput): Promise<unknown>;
   /** Optional: proposes { location, timezone, reason } when the verified facts don't determine the timezone. Untrusted like extract(). */
   estimatePlace?(input: PlaceEstimateInput): Promise<unknown>;
+  /** Optional: a web search for event pages; returns untrusted text with one "URL | name" per line. */
+  searchEventPages?(query: string): Promise<string>;
 }
 
 export interface PlaceEstimateInput extends ExtractionInput {

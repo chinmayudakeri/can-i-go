@@ -1,5 +1,5 @@
 import { RetryableError, parseRetryAfter } from "../backoff";
-import { SYSTEM_INSTRUCTION, PLACE_INSTRUCTION, buildPlacePrompt, buildUserPrompt } from "./prompt";
+import { PLACE_INSTRUCTION, SEARCH_INSTRUCTION, SYSTEM_INSTRUCTION, buildPlacePrompt, buildSearchPrompt, buildUserPrompt } from "./prompt";
 import { EXTRACTION_SCHEMA, PLACE_SCHEMA } from "./schema";
 import { ProviderError, type ExtractionInput, type ExtractionProvider, type PlaceEstimateInput } from "./types";
 
@@ -125,6 +125,16 @@ export class GeminiProvider implements ExtractionProvider {
     return this.generate(PLACE_INSTRUCTION, buildPlacePrompt(text, sourceUrl, name, organizer, location), PLACE_SCHEMA);
   }
 
+  /**
+   * One Google Search grounded call: the model searches and lists event pages it
+   * found. The answer is untrusted text; callers take only the URLs out of it, and
+   * every URL is fetched through the guarded fetch and verified like any other page.
+   */
+  async searchEventPages(query: string): Promise<string> {
+    return (await this.generate(SEARCH_INSTRUCTION, buildSearchPrompt(query), null)) as string;
+  }
+
+  /** With a responseSchema the answer is parsed as JSON; without one (search) it's returned as text. */
   private async generate(systemInstruction: string, userText: string, responseSchema: unknown): Promise<unknown> {
     let res: Response;
     try {
@@ -136,7 +146,9 @@ export class GeminiProvider implements ExtractionProvider {
           contents: [{ role: "user", parts: [{ text: userText }] }],
           // No temperature: Gemini 3 models can loop or stall below the default of 1.0, and
           // determinism isn't needed because every value is verified in code.
-          generationConfig: { responseMimeType: "application/json", responseSchema },
+          ...(responseSchema
+            ? { generationConfig: { responseMimeType: "application/json", responseSchema } }
+            : { tools: [{ google_search: {} }] }),
         }),
         signal: AbortSignal.timeout(this.timeoutMs),
       });
@@ -193,6 +205,7 @@ export class GeminiProvider implements ExtractionProvider {
       .join("");
     const finish = typeof candidate.finishReason === "string" ? candidate.finishReason : "unknown";
     if (!answer) throw this.fail(`Gemini returned no answer text (finishReason ${finish}); ${shape}`);
+    if (!responseSchema) return answer;
     try {
       return JSON.parse(answer);
     } catch {

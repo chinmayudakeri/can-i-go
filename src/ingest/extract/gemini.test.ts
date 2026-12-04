@@ -72,6 +72,18 @@ describe("GeminiProvider: estimatePlace", () => {
   });
 });
 
+describe("GeminiProvider: searchEventPages", () => {
+  it("uses the Google Search tool without a JSON schema and returns the answer text", async () => {
+    const answer = "https://maple.example/2026 | Maple Hacks 2026";
+    const fetchImpl = vi.fn<typeof fetch>(async () => json({ candidates: [{ content: { parts: [{ text: answer }] }, finishReason: "STOP" }] }));
+    expect(await provider(fetchImpl).searchEventPages("student hackathon Ontario 2027")).toBe(answer);
+    const body = JSON.parse(fetchImpl.mock.calls[0][1]!.body as string);
+    expect(body.tools).toEqual([{ google_search: {} }]);
+    expect(body.generationConfig).toBeUndefined();
+    expect(body.contents[0].parts[0].text).toBe("Query: student hackathon Ontario 2027");
+  });
+});
+
 describe("GeminiProvider: response shapes", () => {
   it("parses the Gemini 2.x shape", async () => {
     const out = await provider(async () => json(v2Response(goodResponse())), "gemini-2.5-flash").extract(input);
