@@ -3,7 +3,9 @@ import type { EligibilityRequirements, Evidence, EvidenceField, Opportunity } fr
 import { parseOpportunities } from "@/lib/validate";
 import { allSourceUrls, normalizeName } from "./dedupe";
 import type { LocationValue } from "./evidence";
-import { buildOpportunity } from "./extract/extractOpportunity";
+import { withBackoff } from "./backoff";
+import { buildOpportunity, type ExtractOptions } from "./extract/extractOpportunity";
+import { prepareText } from "./extract/prompt";
 import { localToIso } from "./time";
 import { localFull } from "./timezoneDraft";
 import { deriveTimeZone } from "./timezones";
@@ -146,6 +148,13 @@ export function buildSupplement(raw: unknown, text: string, sourceUrl: string, f
   const applied = applySupplement(listing, patch);
   if (!applied.opportunity) return reject(applied.reason);
   return { patch, opportunity: applied.opportunity, fields, rejectReason: null };
+}
+
+/** A details page for `listing`: one extraction call, then only the fields the listing is missing. */
+export async function extractSupplement(text: string, sourceUrl: string, listing: Opportunity, options: ExtractOptions): Promise<SupplementResult> {
+  const prepared = prepareText(text);
+  const raw = await withBackoff(() => options.provider.extract({ text: prepared, sourceUrl }), { budget: options.budget, sleep: options.sleep });
+  return buildSupplement(raw, prepared, sourceUrl, options.fetchedAt, listing);
 }
 
 /**
