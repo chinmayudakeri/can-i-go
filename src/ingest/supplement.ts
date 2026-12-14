@@ -57,7 +57,9 @@ const hostOf = (url: string) => {
 export function buildSupplement(raw: unknown, text: string, sourceUrl: string, fetchedAt: string, listing: Opportunity): SupplementResult {
   const startDate = localDate(listing.start, listing.timezone);
   const endDate = localDate(listing.end, listing.timezone);
-  const built = buildOpportunity(raw, text, sourceUrl, fetchedAt, {
+  // The page is read as a details page for this listing, so the model's "not one event" flag doesn't apply.
+  const asEvent = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...raw, isEvent: true } : raw;
+  const built = buildOpportunity(asEvent, text, sourceUrl, fetchedAt, {
     deadlineYearQuotes: [listing.evidence?.start?.quote, listing.evidence?.end?.quote].filter((q): q is string => Boolean(q)),
     deadlineLatestBefore: endDate,
   });
@@ -153,7 +155,7 @@ export function buildSupplement(raw: unknown, text: string, sourceUrl: string, f
 /** A details page for `listing`: one extraction call, then only the fields the listing is missing. */
 export async function extractSupplement(text: string, sourceUrl: string, listing: Opportunity, options: ExtractOptions): Promise<SupplementResult> {
   const prepared = prepareText(text);
-  const raw = await withBackoff(() => options.provider.extract({ text: prepared, sourceUrl }), { budget: options.budget, sleep: options.sleep });
+  const raw = await withBackoff(() => options.provider.extract({ text: prepared, sourceUrl, detailsFor: listing.name }), { budget: options.budget, sleep: options.sleep });
   return buildSupplement(raw, prepared, sourceUrl, options.fetchedAt, listing);
 }
 

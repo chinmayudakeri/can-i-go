@@ -129,6 +129,11 @@ describe("buildSupplement", () => {
     expect(r.rejectReason).toMatch(/start date/);
   });
 
+  it("reads the page as about the listing even if the model says it isn't one event", () => {
+    const r = build(faqResponse({ isEvent: false }));
+    expect(r.rejectReason).toBeNull();
+  });
+
   it("rejects a page that adds nothing new", () => {
     const listing = sparseListing();
     const full = applySupplement(listing, build(faqResponse(), FAQ, FAQ_URL, listing).patch!);
