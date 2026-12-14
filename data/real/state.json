@@ -364,5 +364,11 @@
     "lastFetched": "2026-12-14T03:47:39.327Z",
     "outcome": "approved",
     "listingId": "real-hacklytics-digital-bloom-2027-02-26"
+  },
+  "page:https://pennapps.com/#details": {
+    "textHash": "a25e64e98fce6d87b14aea20b8d4e9ac39f3e4dc0d8f3cbb71bc468902c6f25e",
+    "lastFetched": "2026-12-14T03:48:11.528Z",
+    "outcome": "failed",
+    "supplementOf": "real-pennapps-xxvii-2027-02-05"
   }
 }
