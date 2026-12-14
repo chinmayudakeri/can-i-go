@@ -2,6 +2,7 @@ import { COUNTRY_NOT_STATED } from "@/lib/format";
 import type { Opportunity } from "@/lib/types";
 import { parseOpportunities } from "@/lib/validate";
 import { upsertListing } from "./dedupe";
+import { applySupplement } from "./supplement";
 import { NEEDS_REVIEWER_TIMEZONE, ReviewInputError, TIMEZONE_CONFIRMED_LABEL, confirmTimezone } from "./timezoneDraft";
 import { DERIVED_FROM_LOCATION, type FieldReport, type IngestState, type PendingRecord } from "./types";
 
@@ -36,6 +37,7 @@ export interface ReviewerTimezone {
 export function approvePending(data: ReviewData, index: number, reviewerTimezone?: ReviewerTimezone): ApproveResult {
   const record = data.pending[index];
   if (!record) throw new RangeError(`no pending record at ${index}`);
+  if (record.supplement) return approveSupplement(data, index, reviewerTimezone);
   let opportunity: Opportunity;
   if (record.flag === NEEDS_REVIEWER_TIMEZONE) {
     if (!reviewerTimezone) throw new ReviewInputError(`can't approve: ${NEEDS_REVIEWER_TIMEZONE}. Enter an IANA timezone and how you verified it.`);
@@ -61,6 +63,30 @@ export function approvePending(data: ReviewData, index: number, reviewerTimezone
 }
 
 /** One line for review: how this record's timezone was (or must be) decided. */
+/** A details page: fills the listing's still-missing fields, never anything else. */
+function approveSupplement(data: ReviewData, index: number, reviewerTimezone?: ReviewerTimezone): ApproveResult {
+  const record = data.pending[index];
+  const patch = record.supplement!;
+  if (reviewerTimezone) throw new ReviewInputError("a details page can't set a timezone");
+  const at = data.listings.findIndex((l) => l.id === patch.listingId);
+  if (at === -1) throw new ReviewInputError(`can't approve: listing ${patch.listingId} no longer exists. Reject this record.`);
+  const result = applySupplement(data.listings[at], patch);
+  if (!result.opportunity) throw new ReviewInputError(`can't approve: ${result.reason}. Reject this record.`);
+  const listings = [...data.listings];
+  listings[at] = result.opportunity;
+  return {
+    pending: data.pending.filter((_, i) => i !== index),
+    listings,
+    state: {
+      ...data.state,
+      [record.itemKey]: { textHash: record.textHash, lastFetched: record.fetchedAt, outcome: "approved", listingId: patch.listingId, supplementOf: patch.listingId },
+    },
+    action: "updated",
+    id: patch.listingId,
+    conflicts: [],
+  };
+}
+
 export function describeTimezoneStatus(record: PendingRecord): string {
   if (record.flag === NEEDS_REVIEWER_TIMEZONE) {
     const why = record.fields.find((f) => f.field === "timezone")?.reason;
@@ -123,7 +149,15 @@ export function rejectPending(data: ReviewData, index: number): ReviewData {
   return {
     pending: data.pending.filter((_, i) => i !== index),
     listings: data.listings,
-    state: { ...data.state, [record.itemKey]: { textHash: record.textHash, lastFetched: record.fetchedAt, outcome: "rejected" } },
+    state: {
+      ...data.state,
+      [record.itemKey]: {
+        textHash: record.textHash,
+        lastFetched: record.fetchedAt,
+        outcome: "rejected",
+        ...(record.supplement ? { supplementOf: record.supplement.listingId } : {}),
+      },
+    },
   };
 }
 
