@@ -104,8 +104,9 @@
   },
   "page:https://itstechnova.org/": {
     "textHash": "2c03967d7dfdeb977d05c00e00ac18cba8fd69aed91a0ad20d3a2c9052a0e9bc",
-    "lastFetched": "2026-12-14T03:42:04.532Z",
-    "outcome": "rejected"
+    "lastFetched": "2026-12-14T03:44:08.298Z",
+    "outcome": "approved",
+    "listingId": "real-technova-6-2027-01-22"
   },
   "page:https://infrahacks.org/": {
     "textHash": "2c251b333a12d959c6e2e0f1bcab453aaf35355107d966ebf09bab92139e7a48",

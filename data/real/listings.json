@@ -1005,19 +1005,19 @@
     "applyUrl": "https://itstechnova.org/signup",
     "format": "in-person",
     "location": {
-      "venue": "Pearl Sullivan Engineering Building (PSE) at the University of Waterloo",
+      "venue": "Pearl Sullivan Engineering Building (PSE)",
       "city": "Waterloo",
-      "region": "Ontario",
-      "country": null
+      "region": null,
+      "country": "CA"
     },
     "eligibility": {
       "studentStatusRequired": true,
       "universities": null,
       "programs": null,
       "years": null,
-      "experienceLevels": null,
+      "experienceLevels": "any",
       "otherRequirements": [
-        "TechNova is open to women and non-binary students."
+        "women and non-binary students"
       ]
     },
     "teamSize": null,
@@ -1032,10 +1032,10 @@
     "sourceUrls": [
       "https://itstechnova.org/"
     ],
-    "lastVerified": "2026-12-04",
+    "lastVerified": "2026-12-13",
     "evidence": {
       "location": {
-        "quote": "takes place in person at the Pearl Sullivan Engineering Building (PSE) at the University of Waterloo. The address is 200 University Avenue West, Waterloo, Ontario N2L 3G1.",
+        "quote": "Pearl Sullivan Engineering Building (PSE), University of Waterloo, 200 University Avenue West, Waterloo, ON, CA",
         "sourceUrl": "https://itstechnova.org/",
         "basis": "stated"
       },
@@ -1045,7 +1045,12 @@
         "basis": "stated"
       },
       "eligibility.studentStatusRequired": {
-        "quote": "TechNova is open to women and non-binary students.",
+        "quote": "TechNova is open to women and non-binary students. You can be enrolled at a university or at a non-traditional institution such as a code bootcamp, homeschool or online program.",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "No experience needed.",
         "sourceUrl": "https://itstechnova.org/",
         "basis": "stated"
       },
@@ -1060,12 +1065,12 @@
         "basis": "stated"
       },
       "start": {
-        "quote": "Jan 22–24, 2027",
+        "quote": "Starts: 2027-01-22",
         "sourceUrl": "https://itstechnova.org/",
         "basis": "stated"
       },
       "end": {
-        "quote": "Jan 22–24, 2027",
+        "quote": "Ends: 2027-01-24",
         "sourceUrl": "https://itstechnova.org/",
         "basis": "stated"
       },
