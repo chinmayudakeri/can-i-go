@@ -128,5 +128,20 @@
     "lastFetched": "2026-12-04T17:35:48.780Z",
     "outcome": "approved",
     "listingId": "real-uottahack-hackathon-2027-01-15"
+  },
+  "page:https://qhacks.io/": {
+    "textHash": "55882bdcbea665930671e08b652adbd7e253fde34662dd4c8898c15d3d8471a8",
+    "lastFetched": "2026-12-14T02:52:35.262Z",
+    "outcome": "failed"
+  },
+  "page:https://wichacks.io/": {
+    "textHash": "475c8bf9504ca8656834141a2416b5fc2fc257a28ea8519c8af1e4102f9466b0",
+    "lastFetched": "2026-12-14T02:52:36.880Z",
+    "outcome": "failed"
+  },
+  "page:https://devfe.st/": {
+    "textHash": "2159f872666c20dbd75a15aba4d94329383e77672fb8e8e79e7c68bfdb4f4195",
+    "lastFetched": "2026-12-14T02:52:39.796Z",
+    "outcome": "failed"
   }
 }
