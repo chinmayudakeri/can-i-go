@@ -266,7 +266,7 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
 
       const match = nextListings.find((l) => dedupeKey(l) === dedupeKey(result.opportunity!));
       // An update keeps the listing's facts whose quotes are still on the page, even if the model skipped them this time.
-      const carry = match ? carryForward(match, { ...result.opportunity, id: match.id }, prepareText(doc.text)) : null;
+      const carry = match ? carryForward(match, { ...result.opportunity, id: match.id }, prepareText(doc.text), doc.fetchedAt) : null;
       const opportunity = carry ? carry.opportunity : result.opportunity;
       if (carry?.carried.length) log(`  ${opportunity.name}: kept ${carry.carried.join(", ")} (quotes still on the page)`);
       try {

@@ -19,7 +19,11 @@ export interface CarryResult {
   carried: string[];
 }
 
-export function carryForward(listing: Opportunity, update: Opportunity, pageText: string): CarryResult {
+/**
+ * `readAt` (ISO): when the page was read. A deadline that had already passed by then is kept even if the
+ * page took it down: sites often remove "Apply by …" once applications close, and it's still passed.
+ */
+export function carryForward(listing: Opportunity, update: Opportunity, pageText: string, readAt?: string): CarryResult {
   const next: Opportunity = { ...update, eligibility: { ...update.eligibility }, evidence: { ...update.evidence } };
   const carried: string[] = [];
   const stillStated = (field: EvidenceField) => {
@@ -28,7 +32,8 @@ export function carryForward(listing: Opportunity, update: Opportunity, pageText
   };
 
   for (const field of FIELDS) {
-    if (update[field] !== null || listing[field] === null || !stillStated(field)) continue;
+    const passed = field === "applicationDeadline" && listing.applicationDeadline !== null && readAt !== undefined && Date.parse(listing.applicationDeadline) < Date.parse(readAt);
+    if (update[field] !== null || listing[field] === null || !(stillStated(field) || passed)) continue;
     (next as unknown as Record<string, unknown>)[field] = listing[field];
     if (field === "applicationDeadline") next.exactCutoffUnknown = listing.exactCutoffUnknown;
     next.evidence[field] = listing.evidence[field];

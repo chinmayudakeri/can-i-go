@@ -40,6 +40,13 @@ describe("carryForward", () => {
     expect(carried).not.toContain("registrationFee");
   });
 
+  it("keeps a deadline that had already passed, even once the page takes it down", () => {
+    const closed = PAGE.replace("Applications close November 1 at 11:59 PM ET.", "Applications are closed.");
+    expect(carryForward(listing, lossy, closed, "2026-11-05T12:00:00.000Z").opportunity.applicationDeadline).toBe(listing.applicationDeadline);
+    // Before it passed, a deadline the page no longer states is dropped.
+    expect(carryForward(listing, lossy, closed, "2026-10-20T12:00:00.000Z").opportunity.applicationDeadline).toBeNull();
+  });
+
   it("never overrides a value the new read has", () => {
     const { opportunity: o, carried } = carryForward(listing, listing, PAGE);
     expect(carried).toEqual([]);
