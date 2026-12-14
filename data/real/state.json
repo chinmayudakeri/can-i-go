@@ -257,6 +257,13 @@
     "listingId": "real-mchacks-14-2027-01-16",
     "supplementOf": "real-mchacks-14-2027-01-16"
   },
+  "page:https://itstechnova.org/#details": {
+    "textHash": "e5f04ca24bdb78a8f422a754fb3178622a55c787ffc745aeaa4af356ab284b52",
+    "lastFetched": "2026-12-14T03:31:05.211Z",
+    "outcome": "approved",
+    "listingId": "real-technova-6-2027-01-22",
+    "supplementOf": "real-technova-6-2027-01-22"
+  },
   "page:https://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
     "lastFetched": "2026-12-14T03:31:19.329Z",
