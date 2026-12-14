@@ -432,7 +432,7 @@
       "years": null,
       "experienceLevels": null,
       "otherRequirements": [
-        "All university and high school students over 13 during the date of the event are welcome"
+        "over 13 during the date of the event"
       ]
     },
     "teamSize": {
@@ -450,7 +450,7 @@
     "sourceUrls": [
       "https://www.deltahacks.com/"
     ],
-    "lastVerified": "2026-11-30",
+    "lastVerified": "2026-12-13",
     "evidence": {
       "teamSize": {
         "quote": "Hackers may form teams of up to 4 people.",
@@ -464,11 +464,6 @@
       },
       "eligibility.studentStatusRequired": {
         "quote": "All university and high school students over 13 during the date of the event are welcome at DeltaHacks!",
-        "sourceUrl": "https://www.deltahacks.com/",
-        "basis": "stated"
-      },
-      "eligibility.programs": {
-        "quote": "Anyone who is willing to learn and have fun!",
         "sourceUrl": "https://www.deltahacks.com/",
         "basis": "stated"
       },
@@ -491,7 +486,16 @@
         "quote": "Jan 9-10, 2027",
         "sourceUrl": "https://www.deltahacks.com/",
         "basis": "stated"
+      },
+      "eligibility.programs": {
+        "quote": "Anyone who is willing to learn and have fun!",
+        "sourceUrl": "https://www.deltahacks.com/",
+        "basis": "stated"
       }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "DeltaHacks is hosted annually by McMaster University, which is located in Hamilton, Ontario."
     },
     "id": "real-deltahacks-13-2027-01-09",
     "timezone": "America/Toronto",
@@ -501,12 +505,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "DeltaHacks is hosted by McMaster University, which is located in Hamilton, Ontario.",
-      "confirmedOn": "2026-11-30"
-    },
-    "locationEstimate": {
-      "basis": "estimated by AI",
-      "note": "DeltaHacks is the annual hackathon hosted by McMaster University, which is located in Hamilton, Ontario."
+      "note": "DeltaHacks is hosted annually by McMaster University, which is located in Hamilton, Ontario.",
+      "confirmedOn": "2026-12-13"
     }
   },
   {
