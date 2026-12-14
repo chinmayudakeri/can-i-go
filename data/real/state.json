@@ -217,6 +217,13 @@
     "listingId": "real-hack-canada-2027-01-08",
     "supplementOf": "real-hack-canada-2027-01-08"
   },
+  "page:https://www.deltahacks.com/#details": {
+    "textHash": "dc098ae974ad88170d44ac50b588770e1348176b992be9550d63864a85349ae3",
+    "lastFetched": "2026-12-14T03:30:38.561Z",
+    "outcome": "approved",
+    "listingId": "real-deltahacks-13-2027-01-09",
+    "supplementOf": "real-deltahacks-13-2027-01-09"
+  },
   "page:https://www.hackville.io/": {
     "textHash": "edc8bb95b40c7682c81716ad5ca4d359cf12c75a73f0de6f21ba370f51457386",
     "lastFetched": "2026-12-14T03:30:42.789Z",
