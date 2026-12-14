@@ -278,6 +278,10 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
 
   // Order checks in local time: start and end share the event's zone, so no zone is needed.
   if (localFull(endLocal!, "23:59:59") < localFull(startLocal!, "00:00:00")) return reject(`end (${endLocal}) is before start (${startLocal})`);
+  // A page for a past edition (an old site, last year's FAQ) isn't a listing. A day of slack covers timezones.
+  const readOn = waterlooDate(fetchedAt);
+  const dayBefore = new Date(Date.parse(`${readOn}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10);
+  if (endLocal!.slice(0, 10) < dayBefore) return reject(`the event already ended (${endLocal!.slice(0, 10)}) before this page was read (${readOn})`);
   keepEvidence("start");
   keepEvidence("end");
   let keptDeadline: string | null = null;

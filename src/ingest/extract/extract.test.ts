@@ -68,6 +68,12 @@ describe("buildOpportunity", () => {
     expect(r.opportunity).toMatchObject({ applicationDeadline: "2026-11-01T23:59:59-05:00", exactCutoffUnknown: true });
   });
 
+  it("rejects an event that ended before the page was read", () => {
+    expect(buildOpportunity(goodResponse(), PAGE, PAGE_URL, "2026-11-17T16:00:00.000Z").rejectReason).toMatch(/already ended \(2026-11-15\)/);
+    // The day after it ends still counts (timezones), so the listing isn't lost to a late-night run.
+    expect(buildOpportunity(goodResponse(), PAGE, PAGE_URL, "2026-11-16T16:00:00.000Z").rejectReason).toBeNull();
+  });
+
   it("discards a deadline after the event ends instead of rejecting the event", () => {
     const text = `${PAGE}\nLate registration: December 5, 2026.`;
     const r = build(goodResponse({ applicationDeadline: f("2026-12-05", "Late registration: December 5, 2026.") }), text);
