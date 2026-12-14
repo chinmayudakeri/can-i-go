@@ -1184,8 +1184,8 @@
     "applyUrl": "https://www.eventbrite.ca/e/hack-2027-tickets-2004304420476",
     "format": "in-person",
     "location": {
-      "venue": "Concordia University's downtown Montréal campus",
-      "city": null,
+      "venue": "Concordia University",
+      "city": "Montreal",
       "region": null,
       "country": null
     },
@@ -1206,22 +1206,22 @@
     "tags": [
       "Security"
     ],
-    "beginnerFriendly": null,
+    "beginnerFriendly": true,
     "sourceUrl": "https://www.athackctf.com/",
     "sourceUrls": [
       "https://www.athackctf.com/"
     ],
-    "lastVerified": "2026-12-04",
+    "lastVerified": "2026-12-13",
     "evidence": {
       "location": {
-        "quote": "Concordia University's downtown Montréal campus",
+        "quote": "Concordia University, Montreal",
         "sourceUrl": "https://www.athackctf.com/",
         "basis": "stated"
       },
-      "eligibility.studentStatusRequired": {
-        "quote": "Join hundreds of students",
+      "beginnerFriendly": {
+        "quote": "Explore CTF fundamentals with a recorded @HACK workshop and practice challenges.",
         "sourceUrl": "https://www.athackctf.com/",
-        "basis": "stated"
+        "basis": "inferred"
       },
       "start": {
         "quote": "March 27–28, 2027",
@@ -1230,6 +1230,11 @@
       },
       "end": {
         "quote": "March 27–28, 2027",
+        "sourceUrl": "https://www.athackctf.com/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Join hundreds of students",
         "sourceUrl": "https://www.athackctf.com/",
         "basis": "stated"
       }
@@ -1242,8 +1247,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "The event explicitly states it is held at Concordia University's downtown Montréal campus in Canada.",
-      "confirmedOn": "2026-12-04"
+      "note": "@HACK is held annually at Concordia University in Montreal, Quebec.",
+      "confirmedOn": "2026-12-13"
     }
   },
   {
