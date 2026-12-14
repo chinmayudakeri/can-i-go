@@ -9,6 +9,7 @@ import { ProviderError, type ExtractionProvider } from "./extract/types";
 import { hashText } from "./hash";
 import type { Store } from "./store";
 import { waterlooDate } from "./time";
+import { extractSupplement } from "./supplement";
 import { NEEDS_REVIEWER_TIMEZONE } from "./timezoneDraft";
 import type { FieldReport, PendingRecord } from "./types";
 
@@ -29,6 +30,12 @@ export interface IngestOptions {
    * instead of pending.json. Never writes listings.json.
    */
   autoPublish?: boolean;
+  /**
+   * `ingest --url <page> --for <listing id>`: the pages are details pages (FAQ, apply, info) for that
+   * reviewed listing. They only fill its missing fields, and the result still waits for review.
+   * A page recorded as a details page in state.json is read as one again on later runs.
+   */
+  supplementFor?: string;
   sleep?: (ms: number) => Promise<void>;
   log?: (message: string) => void;
 }
@@ -115,7 +122,8 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
       if (forced) log(`↻ ${doc.itemKey}: re-extracting (previously ${prev!.outcome === "failed" ? "rejected by the checks" : "rejected in review"})`);
       if (prev && prev.textHash === textHash && !forced) {
         report.skippedUnchanged++;
-        if (prev.outcome === "approved" && prev.listingId) {
+        // A details page never re-verifies the listing: its dates come from the listing's own page.
+        if (prev.outcome === "approved" && prev.listingId && !prev.supplementOf) {
           const verified = waterlooDate(doc.fetchedAt);
           nextListings = nextListings.map((l) => {
             if (l.id !== prev.listingId || l.lastVerified >= verified) return l;
@@ -142,25 +150,68 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
         continue;
       }
 
-      let result;
-      try {
-        result = await extractOpportunity(doc.text, doc.sourceUrl, { provider, budget, fetchedAt: doc.fetchedAt, sleep });
-      } catch (err) {
+      /** Records an extraction error; true when the whole run must stop. */
+      const onExtractError = (err: unknown): boolean => {
         if (err instanceof BudgetExhaustedError) {
           if (err.lastError) {
             // The call was made and failed; say why rather than silently deferring.
             report.failed.push({ source: doc.itemKey, reason: err.message });
             log(`✗ ${doc.itemKey}: ${err.message}`);
           } else report.deferred++;
-          continue;
+          return false;
         }
         // Provider or network trouble: leave state untouched so the next run tries again.
         report.failed.push({ source: doc.itemKey, reason: (err as Error).message });
         log(`✗ ${doc.itemKey}: ${(err as Error).message}`);
         if (err instanceof ProviderError && err.fatal) {
           report.stoppedEarly = err.message;
-          break run;
+          return true;
         }
+        return false;
+      };
+
+      const supplementOf = options.supplementFor ?? prev?.supplementOf;
+      if (supplementOf) {
+        const listing = nextListings.find((l) => l.id === supplementOf);
+        if (!listing) {
+          report.failed.push({ source: doc.itemKey, reason: `no reviewed listing with id ${supplementOf}` });
+          log(`✗ ${doc.itemKey}: no reviewed listing with id ${supplementOf}`);
+          continue;
+        }
+        let sup;
+        try {
+          sup = await extractSupplement(doc.text, doc.sourceUrl, listing, { provider, budget, fetchedAt: doc.fetchedAt, sleep });
+        } catch (err) {
+          if (onExtractError(err)) break run;
+          continue;
+        }
+        if (!sup.opportunity || !sup.patch) {
+          state[doc.itemKey] = { textHash, lastFetched: doc.fetchedAt, outcome: "failed", supplementOf };
+          report.rejected.push({ itemKey: doc.itemKey, sourceUrl: doc.sourceUrl, reason: sup.rejectReason ?? "unknown", fields: sup.fields });
+          log(`– ${doc.itemKey}: rejected (${sup.rejectReason})`);
+          continue;
+        }
+        const record: PendingRecord = {
+          opportunity: sup.opportunity,
+          itemKey: doc.itemKey,
+          textHash,
+          fetchedAt: doc.fetchedAt,
+          fields: sup.fields,
+          updateOf: listing.id,
+          supplement: sup.patch,
+        };
+        pending = [...pending.filter((p) => p.itemKey !== doc.itemKey), record];
+        state[doc.itemKey] = { textHash, lastFetched: doc.fetchedAt, outcome: "pending", listingId: listing.id, supplementOf };
+        report.pending++;
+        log(`+ ${listing.name}: details page fills ${sup.patch.filled.join(", ")} (pending review)`);
+        continue;
+      }
+
+      let result;
+      try {
+        result = await extractOpportunity(doc.text, doc.sourceUrl, { provider, budget, fetchedAt: doc.fetchedAt, sleep });
+      } catch (err) {
+        if (onExtractError(err)) break run;
         continue;
       }
 

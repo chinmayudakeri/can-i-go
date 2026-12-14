@@ -315,3 +315,51 @@ describe("runIngest with autoPublish", () => {
     expect((await store.readAutoListings()).map((o) => o.id)).toEqual(["auto-maple-hacks-fall-2026-11-14"]);
   });
 });
+
+describe("details pages (--for)", () => {
+  const FAQ_URL = "https://maple.example/faq";
+  const FAQ = `Maple Hacks FAQ
+Lodging: we do not provide overnight accommodation.`;
+  const NONE = { value: null, quote: null, basis: null };
+  const faqDoc = (text = FAQ) => makeDoc({ itemKey: `page:${FAQ_URL}`, sourceUrl: FAQ_URL, text });
+  const faqProvider = () =>
+    new MockProvider(() => goodResponse({ start: NONE, end: NONE, location: NONE, lodgingSupport: f("none", "Lodging: we do not provide overnight accommodation.") }));
+
+  async function approvedListing() {
+    await ingest([makeDoc()], good());
+    await approveAll();
+    return (await store.readListings())[0];
+  }
+
+  it("fills a missing field on the reviewed listing after review, and nothing else", async () => {
+    const listing = await approvedListing();
+    expect(listing.lodgingSupport).toBeNull();
+    const report = await runIngest({ adapters: [fakeAdapter([faqDoc()])], provider: faqProvider(), store, supplementFor: listing.id, sleep: noSleep });
+    expect(report.pending).toBe(1);
+    const [record] = await store.readPending();
+    expect(record).toMatchObject({ updateOf: listing.id, supplement: { listingId: listing.id, filled: ["lodgingSupport"] } });
+    // Still waiting for review.
+    expect((await store.readListings())[0].lodgingSupport).toBeNull();
+    await approveAll();
+    const [after] = await store.readListings();
+    expect(after).toMatchObject({ ...listing, lodgingSupport: "none", sourceUrls: [listing.sourceUrl, FAQ_URL], evidence: expect.any(Object) });
+    expect(after.evidence.lodgingSupport).toMatchObject({ sourceUrl: FAQ_URL });
+    expect((await store.readState())[`page:${FAQ_URL}`]).toMatchObject({ outcome: "approved", supplementOf: listing.id });
+  });
+
+  it("reads the page as a details page again on later runs, and doesn't re-verify the listing", async () => {
+    const listing = await approvedListing();
+    await runIngest({ adapters: [fakeAdapter([faqDoc()])], provider: faqProvider(), store, supplementFor: listing.id, sleep: noSleep });
+    await approveAll();
+    const later = await runIngest({ adapters: [fakeAdapter([{ ...faqDoc(), fetchedAt: "2026-12-01T16:00:00.000Z" }])], provider: faqProvider(), store, sleep: noSleep });
+    expect(later).toMatchObject({ skippedUnchanged: 1, reverified: 0 });
+    const changed = await runIngest({ adapters: [fakeAdapter([faqDoc(`${FAQ}\nMore soon.`)])], provider: faqProvider(), store, sleep: noSleep });
+    // The field is filled now, so the changed page adds nothing: rejected as a details page, not as an event.
+    expect(changed.rejected[0].reason).toMatch(/nothing/);
+  });
+
+  it("fails clearly when the listing id doesn't exist", async () => {
+    const report = await runIngest({ adapters: [fakeAdapter([faqDoc()])], provider: faqProvider(), store, supplementFor: "real-nope", sleep: noSleep });
+    expect(report.failed[0].reason).toMatch(/no reviewed listing/);
+  });
+});
