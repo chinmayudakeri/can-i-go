@@ -278,6 +278,13 @@
     "listingId": "real-hack-2027-03-27",
     "supplementOf": "real-hack-2027-03-27"
   },
+  "page:https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon#details": {
+    "textHash": "9cfbaa0d3dbb0497632828c21d9e76865f06d1fde0d6ff571154d6ce265aa013",
+    "lastFetched": "2026-12-14T03:31:16.361Z",
+    "outcome": "approved",
+    "listingId": "real-uottahack-hackathon-2027-01-15",
+    "supplementOf": "real-uottahack-hackathon-2027-01-15"
+  },
   "page:https://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
     "lastFetched": "2026-12-14T03:31:19.329Z",
