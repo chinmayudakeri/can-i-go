@@ -149,5 +149,24 @@
     "textHash": "2159f872666c20dbd75a15aba4d94329383e77672fb8e8e79e7c68bfdb4f4195",
     "lastFetched": "2026-12-14T02:52:39.796Z",
     "outcome": "failed"
+  },
+  "page:https://hackbu.org/about": {
+    "textHash": "eaff948230335f6b33dcacf1c23e454f51c10e03cf5cf12ba9756644d56add70",
+    "lastFetched": "2026-12-14T03:25:28.137Z",
+    "outcome": "rejected",
+    "supplementOf": "real-hackbu-2027-01-30"
+  },
+  "page:https://hackbu.org/register": {
+    "textHash": "74522eada21645f803a34dcd178d5942ba399848642584502e1dfb446151e011",
+    "lastFetched": "2026-12-14T03:25:32.618Z",
+    "outcome": "approved",
+    "listingId": "real-hackbu-2027-01-30",
+    "supplementOf": "real-hackbu-2027-01-30"
+  },
+  "page:https://www.spartahack.com/policies/travel": {
+    "textHash": "750ed25e06d1fb2b6fa712a95365a040b69e79f73fe96e3e6491054b289168d8",
+    "lastFetched": "2026-12-14T03:25:35.768Z",
+    "outcome": "rejected",
+    "supplementOf": "real-spartahack-12-2027-02-06"
   }
 }

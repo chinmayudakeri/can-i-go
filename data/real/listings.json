@@ -569,7 +569,7 @@
     "type": "hackathon",
     "description": "Over about 24 hours, teams take an idea and turn it into a web app, a mobile app or a hardware project — whatever they can make in the time.",
     "officialUrl": "https://hackbu.org/",
-    "applyUrl": null,
+    "applyUrl": "https://hackbu.org/register",
     "format": "in-person",
     "location": {
       "venue": "University Union, Binghamton University",
@@ -597,7 +597,8 @@
     "beginnerFriendly": true,
     "sourceUrl": "https://hackbu.org/",
     "sourceUrls": [
-      "https://hackbu.org/"
+      "https://hackbu.org/",
+      "https://hackbu.org/register"
     ],
     "lastVerified": "2026-11-30",
     "evidence": {
