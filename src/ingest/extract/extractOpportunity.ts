@@ -13,6 +13,7 @@ import {
   checkOtherRequirements,
   checkPrograms,
   checkRequirement,
+  checkSupport,
   checkTeamSize,
   checkUrlInText,
   checkValueInQuote,
@@ -255,9 +256,9 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   // Costs and support
   const registrationFee = verify<Money>("registrationFee", readField(out.registrationFee), checkMoney);
   const travelCostEstimate = verify<Money>("travelCostEstimate", readField(out.travelCostEstimate), checkMoney);
-  const lodgingSupport = verify<SupportLevel>("lodgingSupport", readField(out.lodgingSupport), checkOneOf(SUPPORT_LEVELS));
-  const foodSupport = verify<SupportLevel>("foodSupport", readField(out.foodSupport), checkOneOf(SUPPORT_LEVELS));
-  const travelSupport = verify<SupportLevel>("travelSupport", readField(out.travelSupport), checkOneOf(SUPPORT_LEVELS));
+  const lodgingSupport = verify<SupportLevel>("lodgingSupport", readField(out.lodgingSupport), checkSupport("lodging", SUPPORT_LEVELS));
+  const foodSupport = verify<SupportLevel>("foodSupport", readField(out.foodSupport), checkSupport("food", SUPPORT_LEVELS));
+  const travelSupport = verify<SupportLevel>("travelSupport", readField(out.travelSupport), checkSupport("travel", SUPPORT_LEVELS));
   for (const key of ["registrationFee", "travelCostEstimate", "lodgingSupport", "foodSupport", "travelSupport"] as const) keepEvidence(key);
 
   // Required facts: without these there is no listing. Location isn't one: an unstated venue stays null
