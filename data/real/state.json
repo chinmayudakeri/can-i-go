@@ -108,8 +108,8 @@
     "outcome": "rejected"
   },
   "page:https://infrahacks.org/": {
-    "textHash": "bc293d32988e47b5a8471bab5ddeac574fad65d6c66cca724e7a33a9ab332d6b",
-    "lastFetched": "2026-12-04T17:34:02.655Z",
+    "textHash": "2c251b333a12d959c6e2e0f1bcab453aaf35355107d966ebf09bab92139e7a48",
+    "lastFetched": "2026-12-14T03:42:07.827Z",
     "outcome": "approved",
     "listingId": "real-infrahacks-2027-03-20"
   },

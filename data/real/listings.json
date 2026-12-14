@@ -1103,7 +1103,7 @@
       "years": null,
       "experienceLevels": null,
       "otherRequirements": [
-        "Students who can make it to the venue in Waterloo for the weekend"
+        "Students who can make it to the venue in Waterloo"
       ]
     },
     "teamSize": null,
@@ -1116,18 +1116,24 @@
     "foodSupport": "full",
     "travelSupport": null,
     "tags": [
+      "Data science",
       "Design",
-      "Data science"
+      "Web"
     ],
     "beginnerFriendly": true,
     "sourceUrl": "https://infrahacks.org/",
     "sourceUrls": [
       "https://infrahacks.org/"
     ],
-    "lastVerified": "2026-12-04",
+    "lastVerified": "2026-12-13",
     "evidence": {
       "location": {
-        "quote": "Waterloo, Canada",
+        "quote": "Waterloo, Canada | Free & In person",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "First-timers are a huge part of the field.",
         "sourceUrl": "https://infrahacks.org/",
         "basis": "stated"
       },
@@ -1147,22 +1153,17 @@
         "basis": "stated"
       },
       "foodSupport": {
-        "quote": "you're fed all weekend, five meals plus round-the-clock snacks and coffee",
+        "quote": "Five meals, plus snacks and coffee to keep you going.",
         "sourceUrl": "https://infrahacks.org/",
         "basis": "stated"
       },
       "start": {
-        "quote": "MARCH 20–21, 2027",
+        "quote": "Mar 20–21, 2027",
         "sourceUrl": "https://infrahacks.org/",
         "basis": "stated"
       },
       "end": {
-        "quote": "MARCH 20–21, 2027",
-        "sourceUrl": "https://infrahacks.org/",
-        "basis": "stated"
-      },
-      "beginnerFriendly": {
-        "quote": "First-timers are a huge part of the field.",
+        "quote": "Mar 20–21, 2027",
         "sourceUrl": "https://infrahacks.org/",
         "basis": "stated"
       }
