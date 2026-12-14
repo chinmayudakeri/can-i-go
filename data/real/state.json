@@ -115,5 +115,11 @@
     "textHash": "4b2313db8c12679138aea7c45e476a6392405df3b6480685e749597513bf4935",
     "lastFetched": "2026-12-04T17:35:25.543Z",
     "outcome": "failed"
+  },
+  "page:https://www.athackctf.com/": {
+    "textHash": "615ab54c2a2ff73831b0f124cc79676f4da52ba57013c776dc6384fc982c9a70",
+    "lastFetched": "2026-12-04T17:35:41.291Z",
+    "outcome": "approved",
+    "listingId": "real-hack-2027-03-27"
   }
 }
