@@ -832,5 +832,102 @@
       "note": "The event is explicitly stated to take place at Concordia University in Montreal, QC, which uses the America/Toronto timezone.",
       "confirmedOn": "2026-12-04"
     }
+  },
+  {
+    "name": "McHacks 14",
+    "organizer": "McGill University",
+    "type": "hackathon",
+    "description": "Join 750+ hackers at McGill University for 24 hours of building, learning, and connecting. Whether you're exploring your first idea or bringing years of experience, McHacks is a place to try something new, collaborate with like-minded people, and turn your ideas into real projects.",
+    "officialUrl": "https://mchacks.io/",
+    "applyUrl": "https://app.mchacks.ca/",
+    "format": "in-person",
+    "location": {
+      "venue": "McGill University’s downtown campus",
+      "city": "Montreal",
+      "region": "QC",
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": "full",
+    "foodSupport": "full",
+    "travelSupport": "none",
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://mchacks.io/",
+    "sourceUrls": [
+      "https://mchacks.io/"
+    ],
+    "lastVerified": "2026-12-04",
+    "evidence": {
+      "location": {
+        "quote": "McHacks 14 will take place on January 16-17, 2027 in-person at McGill University’s downtown campus in Montreal, QC.",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams can have up to 4 people.",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "McHacks is a great place to try your first hackathon.",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Any high school, college/CEGEP and university students can join!",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "lodgingSupport": {
+        "quote": "we will have sleeping areas available at the venue itself so you don't need to pay for lodging.",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "We'll take care of the food",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "Unfortunately, at this time we are not able to provide travel reimbursements",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "McHacks 14 will take place on January 16-17, 2027",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "McHacks 14 will take place on January 16-17, 2027",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "You have until December 14th, 2026 at 11:59pm EST to apply.",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-mchacks-14-2027-01-16",
+    "timezone": "America/Toronto",
+    "start": "2027-01-16T00:00:00-05:00",
+    "end": "2027-01-17T23:59:59-05:00",
+    "applicationDeadline": "2026-12-14T23:59:00-05:00",
+    "exactCutoffUnknown": false
   }
 ]
