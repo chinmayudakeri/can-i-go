@@ -1015,5 +1015,92 @@
     "end": "2027-01-24T23:59:59-05:00",
     "applicationDeadline": "2026-12-04T23:59:00-05:00",
     "exactCutoffUnknown": false
+  },
+  {
+    "name": "InfraHacks 2027",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "A free, in-person weekend for student builders who want to work on the things that keep a city running.",
+    "officialUrl": "https://infrahacks.org/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": null,
+      "city": "Waterloo",
+      "region": null,
+      "country": "Canada"
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "Students who can make it to the venue in Waterloo for the weekend"
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": null,
+    "tags": [
+      "Design",
+      "Data science"
+    ],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://infrahacks.org/",
+    "sourceUrls": [
+      "https://infrahacks.org/"
+    ],
+    "lastVerified": "2026-12-04",
+    "evidence": {
+      "location": {
+        "quote": "Waterloo, Canada",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "A free, in-person weekend for student builders",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Students who can make it to the venue in Waterloo for the weekend",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Applying and competing are free.",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "you're fed all weekend, five meals plus round-the-clock snacks and coffee",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "MARCH 20–21, 2027",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "MARCH 20–21, 2027",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-infrahacks-2027-03-20",
+    "timezone": "America/Toronto",
+    "start": "2027-03-20T00:00:00-04:00",
+    "end": "2027-03-21T23:59:59-04:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false
   }
 ]

@@ -105,6 +105,12 @@
     "outcome": "approved",
     "listingId": "real-technova-6-2027-01-22"
   },
+  "page:https://infrahacks.org/": {
+    "textHash": "bc293d32988e47b5a8471bab5ddeac574fad65d6c66cca724e7a33a9ab332d6b",
+    "lastFetched": "2026-12-04T17:34:02.655Z",
+    "outcome": "approved",
+    "listingId": "real-infrahacks-2027-03-20"
+  },
   "page:https://genaigenesis.ca/": {
     "textHash": "4b2313db8c12679138aea7c45e476a6392405df3b6480685e749597513bf4935",
     "lastFetched": "2026-12-04T17:35:25.543Z",
