@@ -122,6 +122,15 @@ describe("buildSupplement", () => {
     expect(r.rejectReason).toBeNull();
   });
 
+  it("accepts another site whose event has the same start date and first name word", () => {
+    const text = `${FAQ.replace("Maple Hacks FAQ", "Maple 2026 is coming")}\nWhen: November 14–15, 2026`;
+    const r = build(faqResponse({ name: f("Maple", "Maple 2026 is coming"), start: f("2026-11-14", "When: November 14–15, 2026") }), text, "https://other.example/");
+    expect(r.rejectReason).toBeNull();
+    // Without the matching start date it isn't enough.
+    const noDate = build(faqResponse({ name: f("Maple", "Maple 2026 is coming") }), text, "https://other.example/");
+    expect(noDate.rejectReason).toMatch(/website/);
+  });
+
   it("refuses a page about another edition (different start date)", () => {
     const text = `${FAQ}\nWhen: November 13–14, 2027`;
     const r = build(faqResponse({ start: f("2027-11-13", "When: November 13–14, 2027") }), text);

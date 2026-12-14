@@ -67,15 +67,19 @@ export function buildSupplement(raw: unknown, text: string, sourceUrl: string, f
   const reject = (reason: string): SupplementResult => ({ patch: null, opportunity: null, fields, rejectReason: reason });
   const kept = (field: string) => fields.find((f) => f.field === field && f.status === "kept");
 
-  // Same event? The page must be on the listing's own site or name it, and any start date it states must match.
+  // Same event? Any start date the page states must match. Then the page must be on the listing's own site,
+  // name it, or state the same start date under a name with the same first word ("uOttaHack 9" for "uOttaHack Hackathon").
   const keptName = kept("name");
-  const sameSite = allSourceUrls(listing).some((u) => hostOf(u) === hostOf(sourceUrl));
-  const sameName = typeof keptName?.value === "string" && normalizeName(keptName.value) === normalizeName(listing.name);
-  if (!sameSite && !sameName) return reject(`not on ${listing.name}'s website and doesn't name it`);
   const keptStart = kept("start");
   if (typeof keptStart?.value === "string" && keptStart.value.slice(0, 10) !== startDate) {
     return reject(`the page's start date (${keptStart.value.slice(0, 10)}) isn't ${listing.name}'s (${startDate})`);
   }
+  const pageName = typeof keptName?.value === "string" ? normalizeName(keptName.value) : null;
+  const sameSite = allSourceUrls(listing).some((u) => hostOf(u) === hostOf(sourceUrl));
+  const sameName = pageName === normalizeName(listing.name);
+  const firstWord = (n: string) => n.split(" ")[0];
+  const sameStartAndWord = typeof keptStart?.value === "string" && pageName !== null && pageName !== "" && firstWord(pageName) === firstWord(normalizeName(listing.name));
+  if (!sameSite && !sameName && !sameStartAndWord) return reject(`not on ${listing.name}'s website and doesn't name it`);
   if (built.rejectReason && /not about one specific event|not valid JSON|not a JSON object/.test(built.rejectReason)) return reject(built.rejectReason);
 
   const patch: SupplementPatch = { listingId: listing.id, sourceUrl, fill: {}, eligibility: {}, evidence: {}, filled: [] };
