@@ -18,6 +18,7 @@ import { exportShortlistIcs } from "@/lib/calendar/exportIcs";
 import { assumptionsFromProfile } from "@/lib/feasibility/assumptions";
 import { feasibilityFor } from "@/lib/feasibility/forOpportunity";
 import { findShortlistConflicts } from "@/lib/feasibility";
+import type { EligibilityStatus } from "@/lib/eligibility";
 import { buildFeedItem } from "@/lib/feed";
 import { formatEventDates } from "@/lib/format";
 import { APPLICATION_STATUSES, MAX_NOTES_LENGTH, STATUS_LABELS, type ApplicationStatus, type SavedOpportunity } from "@/lib/shortlist";
@@ -152,7 +153,7 @@ function Shortlist({ opportunities, profile }: { opportunities: Opportunity[]; p
                   </dd>
                   <dt>Eligibility</dt>
                   <dd>
-                    <EligibilityBadge status={item.eligibility.status} small />
+                    <EligibilityCell status={item.eligibility.status} hasProfile={profile !== null} />
                   </dd>
                   <dt>Cost</dt>
                   <dd>
@@ -211,7 +212,7 @@ function Shortlist({ opportunities, profile }: { opportunities: Opportunity[]; p
               <Row label="Eligibility">
                 {columns.map(({ item }) => (
                   <td key={item.opportunity.id}>
-                    <EligibilityBadge status={item.eligibility.status} small />
+                    <EligibilityCell status={item.eligibility.status} hasProfile={profile !== null} />
                   </td>
                 ))}
               </Row>
@@ -307,10 +308,15 @@ function SavedItem({
 
   return (
     <li className="saved-item">
-      <h3 id={id}>
-        <Link href={`/events/${encodeURIComponent(o.id)}`}>{o.name}</Link>
-      </h3>
-      <div className="saved-fields">
+      <div className="saved-head">
+        <h3 id={id}>
+          <Link href={`/events/${encodeURIComponent(o.id)}`}>{o.name}</Link>
+        </h3>
+        <button type="button" className="danger small-button" aria-describedby={id} onClick={() => setError(actions.remove(o.id))}>
+          Remove
+        </button>
+      </div>
+      <div className={`saved-fields${calendarOn && o.format !== "online" ? " with-travel" : ""}`}>
         <label className="field">
           <span>Application status</span>
           <select value={s.status} onChange={(e) => setError(actions.update(o.id, { status: e.target.value as ApplicationStatus }))}>
@@ -343,22 +349,29 @@ function SavedItem({
           <textarea
             value={notes}
             maxLength={MAX_NOTES_LENGTH}
-            rows={3}
+            rows={2}
             onChange={(e) => setNotes(e.target.value)}
             onBlur={() => notes !== s.notes && setError(actions.update(o.id, { notes }))}
           />
         </label>
       </div>
-      <div className="form-actions">
-        <button type="button" className="danger" aria-describedby={id} onClick={() => setError(actions.remove(o.id))}>
-          Remove from shortlist
-        </button>
-        {error && (
-          <span role="alert" className="error-text">
-            {error}
-          </span>
-        )}
-      </div>
+      {error && (
+        <p role="alert" className="error-text">
+          {error}
+        </p>
+      )}
     </li>
   );
+}
+
+/** Without a profile every event would say "Needs confirmation"; point to the profile instead. */
+function EligibilityCell({ status, hasProfile }: { status: EligibilityStatus; hasProfile: boolean }) {
+  if (!hasProfile && status === "needs-confirmation") {
+    return (
+      <span className="muted small">
+        <Link href="/profile">Add your profile</Link> to check
+      </span>
+    );
+  }
+  return <EligibilityBadge status={status} small />;
 }
