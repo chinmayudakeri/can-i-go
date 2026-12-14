@@ -169,6 +169,12 @@
     "outcome": "rejected",
     "supplementOf": "real-spartahack-12-2027-02-06"
   },
+  "page:https://calgaryhacks.ca/": {
+    "textHash": "798efb03624e9c4c8b7d7ce167baae0f74912c857173c8715183f4b850017c61",
+    "lastFetched": "2026-12-14T03:28:24.426Z",
+    "outcome": "approved",
+    "listingId": "real-calgaryhacks-2027-02-13"
+  },
   "page:https://www.bearhacks.com/": {
     "textHash": "9d5053d22d36f58433a53a3e28c08c4d403ff68107e8e324e57d6ba2218a5f64",
     "lastFetched": "2026-12-14T03:28:30.528Z",

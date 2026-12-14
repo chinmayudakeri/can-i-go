@@ -1453,5 +1453,79 @@
       "note": "HackHive is hosted by Ontario Tech University, which is located in Oshawa, Ontario.",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "CalgaryHacks 2027",
+    "organizer": "Computer Science Undergraduate Society",
+    "type": "hackathon",
+    "description": "The University of Calgary's student hackathon, run by the Computer Science Undergraduate Society. One weekend to build something new, alone or in a team, whatever your experience.",
+    "officialUrl": "https://calgaryhacks.ca/",
+    "applyUrl": "https://calgaryhacks.ca/register",
+    "format": "in-person",
+    "location": {
+      "venue": "University of Calgary",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://calgaryhacks.ca/",
+    "sourceUrls": [
+      "https://calgaryhacks.ca/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "location": {
+        "quote": "University of Calgary",
+        "sourceUrl": "https://calgaryhacks.ca/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "whatever your experience",
+        "sourceUrl": "https://calgaryhacks.ca/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "February 13 to 14, 2027",
+        "sourceUrl": "https://calgaryhacks.ca/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "February 13 to 14, 2027",
+        "sourceUrl": "https://calgaryhacks.ca/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "Closes Friday, February 5, 2027 at 11:59 p.m.",
+        "sourceUrl": "https://calgaryhacks.ca/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-calgaryhacks-2027-02-13",
+    "timezone": "America/Edmonton",
+    "start": "2027-02-13T00:00:00-06:00",
+    "end": "2027-02-14T23:59:59-06:00",
+    "applicationDeadline": "2027-02-05T23:59:00-06:00",
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "CalgaryHacks is hosted by the University of Calgary in Calgary, Alberta, which uses the America/Edmonton timezone.",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]
