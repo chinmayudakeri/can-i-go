@@ -120,7 +120,7 @@ export default function PrivacyPage() {
         </p>
         <p>
           The website never calls an AI. Your calendar, commitments, profile and shortlist are never sent to the AI provider
-          or anyone else.
+          or anyone else. <Link href="/about">How listings are checked</Link>.
         </p>
       </section>
 
