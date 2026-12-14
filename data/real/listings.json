@@ -1096,7 +1096,7 @@
       "Design",
       "Data science"
     ],
-    "beginnerFriendly": null,
+    "beginnerFriendly": true,
     "sourceUrl": "https://infrahacks.org/",
     "sourceUrls": [
       "https://infrahacks.org/"
@@ -1135,6 +1135,11 @@
       },
       "end": {
         "quote": "MARCH 20–21, 2027",
+        "sourceUrl": "https://infrahacks.org/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "First-timers are a huge part of the field.",
         "sourceUrl": "https://infrahacks.org/",
         "basis": "stated"
       }

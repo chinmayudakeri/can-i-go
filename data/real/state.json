@@ -264,6 +264,13 @@
     "listingId": "real-technova-6-2027-01-22",
     "supplementOf": "real-technova-6-2027-01-22"
   },
+  "page:https://infrahacks.org/#details": {
+    "textHash": "bc293d32988e47b5a8471bab5ddeac574fad65d6c66cca724e7a33a9ab332d6b",
+    "lastFetched": "2026-12-14T03:31:08.860Z",
+    "outcome": "approved",
+    "listingId": "real-infrahacks-2027-03-20",
+    "supplementOf": "real-infrahacks-2027-03-20"
+  },
   "page:https://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
     "lastFetched": "2026-12-14T03:31:19.329Z",
