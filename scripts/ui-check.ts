@@ -217,6 +217,10 @@ async function run(viewport: (typeof VIEWPORTS)[number]): Promise<void> {
   await visit("/events/demo-lakeshore-hacks", "detail restored");
   await expectText(page, `${viewport.name} detail restored`, /2 conflicts found/);
 
+  // How it works: static, reachable from the Privacy page.
+  await visit("/about", "about");
+  await expectText(page, `${viewport.name} about`, "Unknown means unknown");
+
   // 9. Privacy: switch state, export and delete everything.
   await visit("/privacy", "privacy");
   await expectText(page, `${viewport.name} privacy`, "Use my calendar is on.");
