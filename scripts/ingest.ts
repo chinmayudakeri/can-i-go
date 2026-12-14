@@ -1,6 +1,8 @@
 /**
  * npm run ingest                      → every feed in data/real/feeds.json
  * npm run ingest -- --url <link>      → one event page you chose
+ * npm run ingest -- --url <link> --for <listing id>
+ *                                     → a details page (FAQ, apply, info) that fills a reviewed listing's missing fields
  * Options: --max-calls N (default 20), --dry-run (write nothing),
  *          --show-rejected (print every field of rejected records with its quote and why it was kept or discarded),
  *          --force (re-extract pages state.json recorded as rejected, even if unchanged; still capped)
@@ -29,6 +31,7 @@ async function main() {
   const { values } = parseArgs({
     options: {
       url: { type: "string", multiple: true },
+      for: { type: "string" },
       "max-calls": { type: "string" },
       "dry-run": { type: "boolean", default: false },
       "show-rejected": { type: "boolean", default: false },
@@ -37,7 +40,7 @@ async function main() {
     },
   });
   if (values.help) {
-    console.log("Usage: npm run ingest [-- --url <link>] [--max-calls N] [--dry-run] [--show-rejected] [--force]");
+    console.log("Usage: npm run ingest [-- --url <link> [--for <listing id>]] [--max-calls N] [--dry-run] [--show-rejected] [--force]");
     return;
   }
 
@@ -45,6 +48,11 @@ async function main() {
   if (!Number.isInteger(maxCalls) || maxCalls < 0) fail("--max-calls must be a whole number ≥ 0");
 
   const store = createStore();
+  const supplementFor = values.for;
+  if (supplementFor !== undefined) {
+    if (!values.url?.length) fail("--for needs --url <details page>");
+    if (!(await store.readListings()).some((l) => l.id === supplementFor)) fail(`--for: no reviewed listing with id ${supplementFor} in ${store.files.listings}`);
+  }
   // Your blocklist (data/real/config.json) applies here too, on every request and redirect.
   const config = await store.readConfig();
   const fetch = createGuardedFetch({ isBlockedHost: (u) => userBlockedReason(u, config) });
@@ -73,7 +81,7 @@ async function main() {
   });
 
   console.log(`Extracting with ${provider.name}, at most ${maxCalls} call(s)${values["dry-run"] ? " (dry run)" : ""}…`);
-  const report = await runIngest({ adapters, provider, store, maxCalls, dryRun: values["dry-run"], force: values.force, log: (m) => console.log(`  ${m}`) });
+  const report = await runIngest({ adapters, provider, store, maxCalls, dryRun: values["dry-run"], force: values.force, supplementFor, log: (m) => console.log(`  ${m}`) });
 
   console.log(`
 Documents: ${report.documents}
