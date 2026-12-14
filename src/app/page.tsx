@@ -11,7 +11,7 @@ import { useProfile } from "@/hooks/useProfile";
 import { useStudentContext, type StudentContextState } from "@/hooks/useStudentContext";
 import { feasibilityForAll } from "@/lib/feasibility/forOpportunity";
 import { ELIGIBILITY_LABELS } from "@/lib/eligibility";
-import { DEFAULT_FILTERS, getFeed, getFilterOptions, type FeedFilters, type FeedItem, type SortKey } from "@/lib/feed";
+import { DEFAULT_FILTERS, closingSoon, getFeed, getFilterOptions, type FeedFilters, type FeedItem, type SortKey } from "@/lib/feed";
 import { parseFeedParams, toFeedParams } from "@/lib/feedParams";
 import { TYPE_LABELS, trustOf } from "@/lib/format";
 import type { Opportunity, StudentProfile } from "@/lib/types";
@@ -265,6 +265,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
         <p className="result-count" aria-live="polite">
           {items.length} of {opportunities.length} events
         </p>
+        <ClosingSoon items={items} now={now} />
         {items.length === 0 ? (
           <StateMessage kind="empty" title="No events match these filters">
             <p>
@@ -294,7 +295,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
             />
             {opportunities.some((o) => trustOf(o).kind === "auto") && (
               <FeedSection
-              hasProfile={profile !== null}
+                hasProfile={profile !== null}
                 id="auto-listings"
                 title="Auto-added (not reviewed)"
                 note="Found automatically, not reviewed yet. Check the official page."
@@ -345,6 +346,24 @@ function StudentNotices({ state }: { state: StudentContextState }) {
         </p>
       )}
     </>
+  );
+}
+
+/** One line naming the shown events whose applications close within a week. */
+function ClosingSoon({ items, now }: { items: FeedItem[]; now: Date }) {
+  const soon = closingSoon(items, now);
+  if (soon.length === 0) return null;
+  const left = (d: number | null) => (d === null ? "may already be closed" : d === 0 ? "closes today" : d === 1 ? "1 day left" : `${d} days left`);
+  return (
+    <p className="notice closing-soon">
+      <strong>Closing soon:</strong>{" "}
+      {soon.map(({ item, daysLeft }, i) => (
+        <span key={item.opportunity.id}>
+          {i > 0 && " · "}
+          <Link href={`/events/${encodeURIComponent(item.opportunity.id)}`}>{item.opportunity.name}</Link> ({left(daysLeft)})
+        </span>
+      ))}
+    </p>
   );
 }
 
