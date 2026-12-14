@@ -8,6 +8,8 @@ export interface FeedItem {
   opportunity: Opportunity;
   eligibility: EligibilityResult;
   deadline: DeadlineStatus;
+  /** The event is over, so there's nothing left to apply to even if no deadline was published. */
+  ended: boolean;
   costs: CostSummary;
   relevance: Relevance;
 }
@@ -43,6 +45,7 @@ export function buildFeedItem(opp: Opportunity, profile: StudentProfile | null, 
     opportunity: opp,
     eligibility: checkEligibility(opp, profile),
     deadline: getDeadlineStatus(opp, now),
+    ended: new Date(opp.end).getTime() <= now.getTime(),
     costs,
     relevance: explainRelevance(opp, profile, costs),
   };
@@ -73,15 +76,16 @@ function matchesLocation(opp: Opportunity, location: LocationFilter): boolean {
 }
 
 export function filterFeed(items: FeedItem[], f: FeedFilters): FeedItem[] {
-  return items.filter(({ opportunity: o, eligibility, deadline }) => {
+  return items.filter(({ opportunity: o, eligibility, deadline, ended }) => {
+    const closed = ended || deadline.kind === "passed";
     if (!matchesQuery(o, f.query)) return false;
     if (f.types.length > 0 && !f.types.includes(o.type)) return false;
     if (f.topic && !o.tags.includes(f.topic)) return false;
     if (!matchesLocation(o, f.location)) return false;
     if (f.beginnerFriendlyOnly && o.beginnerFriendly !== true) return false;
     if (f.eligibility !== "any" && eligibility.status !== f.eligibility) return false;
-    if (f.deadline === "hide-passed" && deadline.kind === "passed") return false;
-    if (f.deadline === "only-passed" && deadline.kind !== "passed") return false;
+    if (f.deadline === "hide-passed" && closed) return false;
+    if (f.deadline === "only-passed" && !closed) return false;
     return true;
   });
 }

@@ -79,6 +79,15 @@ describe("filterFeed", () => {
     expect(filter({})).toContain("online-unknown-deadline");
   });
 
+  it("hides events that already ended, even with no published deadline", () => {
+    const later = new Date("2026-11-10T12:00:00-05:00");
+    const after = OPPS.map((o) => buildFeedItem(o, profile, later));
+    const shown = ids(filterFeed(after, DEFAULT_FILTERS));
+    expect(shown).not.toContain("online-unknown-deadline"); // ended Nov 5, no deadline
+    expect(ids(filterFeed(after, { ...DEFAULT_FILTERS, deadline: "only-passed" }))).toContain("online-unknown-deadline");
+    expect(ids(filterFeed(after, { ...DEFAULT_FILTERS, deadline: "all" }))).toHaveLength(OPPS.length);
+  });
+
   it("searches across name, organizer, tags and city", () => {
     expect(filter({ query: "delta" })).toEqual(["restricted-unknown-cost"]);
     expect(filter({ query: "toronto" })).toEqual(["restricted-unknown-cost"]);
