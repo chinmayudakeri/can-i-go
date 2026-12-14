@@ -325,5 +325,15 @@
     "textHash": "e5c9f3589feff54348fbefb88c5a0e14660f53523e147f78ddd4715fb41045e1",
     "lastFetched": "2026-12-14T03:33:28.116Z",
     "outcome": "failed"
+  },
+  "page:https://hacksaigon.org/": {
+    "textHash": "0cfb468f00f49bafd4c6dca337270ac8fc72dfcb82f7cffed6018df38902763d",
+    "lastFetched": "2026-12-14T03:35:22.804Z",
+    "outcome": "failed"
+  },
+  "page:https://uottahack.ca/": {
+    "textHash": "c1b9a4b75d44bb715e62106d35da853b7c1dd948d932e47784e9ea7a5a895abb",
+    "lastFetched": "2026-12-14T03:35:25.602Z",
+    "outcome": "failed"
   }
 }
