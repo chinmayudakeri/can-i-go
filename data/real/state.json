@@ -187,7 +187,7 @@
   },
   "page:https://nwhacks.io/": {
     "textHash": "b8ff6f49b7f93b13d1d8b63f14d7eba22af2810959565918c0e623e8301253d5",
-    "lastFetched": "2026-12-14T03:37:47.495Z",
+    "lastFetched": "2026-12-14T03:43:03.650Z",
     "outcome": "approved",
     "listingId": "real-nwhacks-2027-01-16"
   },
@@ -306,7 +306,7 @@
   },
   "page:https://www.syntaxhacks.org/": {
     "textHash": "5554e616992c6b4325ee539cd110ba65c97a1e88442d5e5b5cf45baf023472c3",
-    "lastFetched": "2026-12-14T03:36:47.621Z",
+    "lastFetched": "2026-12-14T03:43:03.386Z",
     "outcome": "approved",
     "listingId": "real-syntaxhacks-2026-12-14"
   },
