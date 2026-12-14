@@ -271,6 +271,13 @@
     "listingId": "real-infrahacks-2027-03-20",
     "supplementOf": "real-infrahacks-2027-03-20"
   },
+  "page:https://www.athackctf.com/#details": {
+    "textHash": "52ce502e3fc9965b9c5a47fbe997944d558c18e80c568e006221d6c175315386",
+    "lastFetched": "2026-12-14T03:31:12.589Z",
+    "outcome": "approved",
+    "listingId": "real-hack-2027-03-27",
+    "supplementOf": "real-hack-2027-03-27"
+  },
   "page:https://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
     "lastFetched": "2026-12-14T03:31:19.329Z",
