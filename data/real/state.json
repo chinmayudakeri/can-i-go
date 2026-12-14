@@ -382,5 +382,11 @@
     "lastFetched": "2026-12-14T23:55:44.799Z",
     "outcome": "approved",
     "listingId": "real-boilermake-xiv-2027-01-22"
+  },
+  "page:https://www.yhack.org/": {
+    "textHash": "ba45e12e2fa98e66f0b28cb02fb6f88a109e957d214ecc63c7315fe1bafbe23d",
+    "lastFetched": "2026-12-14T23:57:11.478Z",
+    "outcome": "approved",
+    "listingId": "real-yhack-2027-03-26"
   }
 }
