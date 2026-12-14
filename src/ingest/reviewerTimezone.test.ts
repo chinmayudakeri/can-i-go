@@ -92,6 +92,14 @@ describe("approving a flagged record", () => {
     for (const zone of ["America/Toronto", "America/Vancouver", "America/St_Johns", "Europe/London"]) expect(validateReviewerTimezone(` ${zone} `)).toBe(zone);
   });
 
+  it("accepts current names the runtime lists under an older one", () => {
+    for (const zone of ["America/Indiana/Indianapolis", "Asia/Kolkata", "America/Argentina/Buenos_Aires"]) expect(validateReviewerTimezone(zone)).toBe(zone);
+  });
+
+  it("refuses backward-compatibility aliases outside a region", () => {
+    for (const zone of ["US/Eastern", "Canada/Eastern", "EST5EDT"]) expect(() => validateReviewerTimezone(zone)).toThrow(/not an IANA timezone/);
+  });
+
   it("refuses notes with non-http links and strips control characters", () => {
     expect(() => validateReviewerNote("javascript:alert(1) checked")).toThrow(/only http/);
     expect(validateReviewerNote("Checked\u001b[2J the venue site")).toBe("Checked[2J the venue site");

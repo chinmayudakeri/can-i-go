@@ -36,13 +36,29 @@ export function draftId(draft: Pick<TimezoneDraft, "name" | "startLocal">): stri
 }
 
 const IANA_ZONES = new Set(Intl.supportedValuesOf("timeZone"));
+/** Region/City names only: rules out abbreviations like "EST" that Intl also accepts. */
+const AREA_ZONE = /^(Africa|America|Antarctica|Asia|Atlantic|Australia|Europe|Indian|Pacific)\/[A-Za-z_]+(\/[A-Za-z_]+)?$/;
 
-/** The reviewer's zone must be a real IANA name from the runtime's zone list (not "EST" or "Toronto"). */
+/**
+ * The reviewer's zone must be a real IANA name (not "EST" or "Toronto"). The runtime's list keeps some
+ * zones under older names (America/Indianapolis, Asia/Calcutta), so a current name that resolves to a
+ * listed zone is accepted too (America/Indiana/Indianapolis, Asia/Kolkata).
+ */
 export function validateReviewerTimezone(input: unknown): string {
   const zone = typeof input === "string" ? input.trim() : "";
   if (!zone) throw new ReviewInputError("enter an IANA timezone, e.g. America/Toronto");
-  if (!IANA_ZONES.has(zone)) throw new ReviewInputError(`"${zone}" is not an IANA timezone (e.g. America/Toronto, America/Vancouver)`);
+  if (!IANA_ZONES.has(zone) && !(AREA_ZONE.test(zone) && IANA_ZONES.has(resolvedZone(zone) ?? ""))) {
+    throw new ReviewInputError(`"${zone}" is not an IANA timezone (e.g. America/Toronto, America/Vancouver)`);
+  }
   return zone;
+}
+
+function resolvedZone(zone: string): string | null {
+  try {
+    return new Intl.DateTimeFormat("en-US", { timeZone: zone }).resolvedOptions().timeZone;
+  } catch {
+    return null;
+  }
 }
 
 /** A short note or URL saying how the zone was verified. URLs must be http(s). */
