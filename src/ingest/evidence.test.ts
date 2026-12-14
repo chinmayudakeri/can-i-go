@@ -165,6 +165,10 @@ describe("other checks", () => {
     expect(checkTeamSize({ min: 2, max: 4 }, "Teams of up to 4.").ok).toBe(false);
     expect(checkTeamSize({ min: 1, max: 5 }, "Teams of up to 4.").ok).toBe(false);
     expect(checkTeamSize({ min: 3, max: 2 }, "Teams of 2 to 3.").ok).toBe(false);
+    expect(checkTeamSize({ min: 1, max: 4 }, "Teams can have up to four people").ok).toBe(true);
+    expect(checkTeamSize({ min: 2, max: 4 }, "Teams of two to four.").ok).toBe(true);
+    expect(checkTeamSize({ min: 1, max: 5 }, "Teams can have up to four people").ok).toBe(false);
+    expect(checkTeamSize({ min: 1, max: 1 }, "Everyone is welcome").ok).toBe(false);
   });
 
   it("timezones must be IANA names", () => {

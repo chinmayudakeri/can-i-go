@@ -298,11 +298,19 @@ export function checkTimeZone(value: string): Check<string> {
   return isValidTimeZone(value) ? { ok: true, value } : { ok: false, reason: `"${String(value)}" is not an IANA timezone` };
 }
 
+const NUMBER_WORDS = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten"];
+
+/** Whole numbers in a quote, as digits or as the words one to ten ("up to four people"). */
+function teamNumbersIn(quote: string): number[] {
+  const words = quote.toLowerCase().match(/[a-z]+/g) ?? [];
+  return [...amountsIn(quote), ...words.map((w) => NUMBER_WORDS.indexOf(w)).filter((n) => n > 0)];
+}
+
 export function checkTeamSize(value: { min: number; max: number }, quote: string): Check<{ min: number; max: number }> {
   if (!value || !Number.isInteger(value.min) || !Number.isInteger(value.max) || value.min < 1 || value.min > value.max) {
     return { ok: false, reason: "team size needs whole numbers with 1 ≤ min ≤ max" };
   }
-  const numbers = amountsIn(quote);
+  const numbers = teamNumbersIn(quote);
   if (!numbers.includes(value.max)) return { ok: false, reason: `quote does not contain the maximum team size ${value.max}` };
   if (value.min !== 1 && !numbers.includes(value.min)) return { ok: false, reason: `quote does not contain the minimum team size ${value.min}` };
   return { ok: true, value: { min: value.min, max: value.max } };
