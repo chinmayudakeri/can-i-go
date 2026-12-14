@@ -1362,5 +1362,95 @@
       "note": "MakeUofT is organized by the IEEE University of Toronto Student Branch in Toronto, Ontario.",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "HackHive 2027",
+    "organizer": "Ontario Tech University",
+    "type": "hackathon",
+    "description": "Ontario Tech’s very own hackathon, the largest in the Durham Region. A weekend to build with people from here and far beyond.",
+    "officialUrl": "https://www.hackhive.ca/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "Ontario Tech University",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "you can only participate if you have not yet graduated from university but are studying as a student.",
+        "Yes, every team member needs to have attended at least one of the days in-person."
+      ]
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://www.hackhive.ca/",
+    "sourceUrls": [
+      "https://www.hackhive.ca/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "location": {
+        "quote": "January 29–31, 2027 • Ontario Tech University",
+        "sourceUrl": "https://www.hackhive.ca/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "The maximum amount of team members for this challenge is 4, so that's 3 other team members including you!",
+        "sourceUrl": "https://www.hackhive.ca/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "First-time hackers are welcome, you do not need previous experience to join.",
+        "sourceUrl": "https://www.hackhive.ca/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "you can only participate if you have not yet graduated from university but are studying as a student.",
+        "sourceUrl": "https://www.hackhive.ca/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "you can only participate if you have not yet graduated from university but are studying as a student.",
+        "sourceUrl": "https://www.hackhive.ca/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "January 29–31, 2027",
+        "sourceUrl": "https://www.hackhive.ca/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "January 29–31, 2027",
+        "sourceUrl": "https://www.hackhive.ca/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hackhive-2027-01-29",
+    "timezone": "America/Toronto",
+    "start": "2027-01-29T00:00:00-05:00",
+    "end": "2027-01-31T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "HackHive is hosted by Ontario Tech University, which is located in Oshawa, Ontario.",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]

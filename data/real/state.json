@@ -129,6 +129,12 @@
     "outcome": "approved",
     "listingId": "real-uottahack-hackathon-2027-01-15"
   },
+  "page:https://hackhive.ca/": {
+    "textHash": "d87ce39ca7c3c007653d0591a830974ac1a13b0c2e013baffc0e17daa2eb3bb2",
+    "lastFetched": "2026-12-14T02:52:15.854Z",
+    "outcome": "approved",
+    "listingId": "real-hackhive-2027-01-29"
+  },
   "page:https://qhacks.io/": {
     "textHash": "55882bdcbea665930671e08b652adbd7e253fde34662dd4c8898c15d3d8471a8",
     "lastFetched": "2026-12-14T02:52:35.262Z",
