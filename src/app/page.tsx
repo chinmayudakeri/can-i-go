@@ -278,6 +278,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
         ) : (
           <>
             <FeedSection
+              hasProfile={profile !== null}
               id="real-listings"
               title="Real listings"
               note="Checked against each event's own website."
@@ -293,6 +294,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
             />
             {opportunities.some((o) => trustOf(o).kind === "auto") && (
               <FeedSection
+              hasProfile={profile !== null}
                 id="auto-listings"
                 title="Auto-added (not reviewed)"
                 note="Found automatically, not reviewed yet. Check the official page."
@@ -304,6 +306,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
               />
             )}
             <FeedSection
+              hasProfile={profile !== null}
               id="demo-listings"
               title="Demo (fictional)"
               note="Made-up events for trying the app."
@@ -354,6 +357,7 @@ function FeedSection({
   now,
   student,
   shortlist,
+  hasProfile,
 }: {
   id: string;
   title: string;
@@ -363,6 +367,7 @@ function FeedSection({
   now: Date;
   student: StudentContextState;
   shortlist: ShortlistProps;
+  hasProfile: boolean;
 }) {
   const checks = useMemo(
     () => feasibilityForAll(items.map((i) => i.opportunity), student.status === "ready" ? student.ctx : null, now),
@@ -386,6 +391,7 @@ function FeedSection({
               item={item}
               now={now}
               feasibility={showFeasibility ? (checks.get(item.opportunity.id) ?? null) : "off"}
+              hasProfile={hasProfile}
               saved={shortlist.isSaved(item.opportunity.id)}
               onToggleSave={() => shortlist.toggle(item.opportunity.id)}
             />
