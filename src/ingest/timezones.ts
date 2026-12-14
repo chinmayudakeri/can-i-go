@@ -86,7 +86,8 @@ export const TABLE_ZONES = [...new Set([...PROVINCES.flatMap((p) => (p.zone ? [p
 export function deriveTimeZone(location: EventLocation | null): TimeZoneDerivation {
   if (!location) return { timezone: null, reason: "no stated location to derive it from" };
   const { city, region, country } = location;
-  if (country && norm(country) !== "canada") return { timezone: null, reason: `the table only covers Canada, and the stated country is ${country}` };
+  // "CA" / "CAN" are the ISO codes structured data (JSON-LD addressCountry) uses for Canada.
+  if (country && !["canada", "ca", "can"].includes(norm(country))) return { timezone: null, reason: `the table only covers Canada, and the stated country is ${country}` };
 
   const province = region ? findProvince(region) : undefined;
   if (region && !province) return { timezone: null, reason: `"${region}" is not a Canadian province or territory in the table` };
