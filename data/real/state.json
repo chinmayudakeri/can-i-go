@@ -64,7 +64,7 @@
   },
   "page:https://ellehacks.com/": {
     "textHash": "c1f75fd2405e4cc63ad3410f4875888003b51d298ef07ed875230794c461d490",
-    "lastFetched": "2026-12-14T02:51:07.339Z",
+    "lastFetched": "2026-12-14T03:38:20.146Z",
     "outcome": "failed"
   },
   "page:https://hackbu.org/": {
@@ -81,13 +81,13 @@
   },
   "page:http://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
-    "lastFetched": "2026-12-14T02:51:11.254Z",
+    "lastFetched": "2026-12-14T03:38:37.206Z",
     "outcome": "approved",
     "listingId": "real-makeuoft-2027-02-13"
   },
   "page:https://hackathon.utra.ca/": {
-    "textHash": "6919eb8856b923fa2ba77068d6c1cfef6ee7c0eeb98fa5328c62b181a11d20aa",
-    "lastFetched": "2026-12-14T02:51:17.665Z",
+    "textHash": "3d4da3482ecc119801d462de4d351e02c7caa8fac98375e5c1bcf5441128a5e8",
+    "lastFetched": "2026-12-14T03:38:24.931Z",
     "outcome": "failed"
   },
   "page:https://www.conuhacks.io/": {
@@ -115,8 +115,8 @@
     "listingId": "real-infrahacks-2027-03-20"
   },
   "page:https://genaigenesis.ca/": {
-    "textHash": "8f5bf9786ea3edf884576545fef5b3654e46e09fa615749309ad126f7f96bb85",
-    "lastFetched": "2026-12-14T02:51:17.891Z",
+    "textHash": "88f902d33f0393c3ae3b0f428a9e4faf1e7d9545e670eb681af5bd607c894305",
+    "lastFetched": "2026-12-14T03:38:20.456Z",
     "outcome": "failed"
   },
   "page:https://www.athackctf.com/": {
@@ -138,18 +138,18 @@
     "listingId": "real-hackhive-2027-01-29"
   },
   "page:https://qhacks.io/": {
-    "textHash": "55882bdcbea665930671e08b652adbd7e253fde34662dd4c8898c15d3d8471a8",
-    "lastFetched": "2026-12-14T02:52:35.262Z",
+    "textHash": "bf267667866ae6d3b0ceb594965158db85100d4391ff6b42b3bb7dd9502be316",
+    "lastFetched": "2026-12-14T03:38:32.415Z",
     "outcome": "failed"
   },
   "page:https://wichacks.io/": {
     "textHash": "475c8bf9504ca8656834141a2416b5fc2fc257a28ea8519c8af1e4102f9466b0",
-    "lastFetched": "2026-12-14T02:52:36.880Z",
+    "lastFetched": "2026-12-14T03:38:34.246Z",
     "outcome": "failed"
   },
   "page:https://devfe.st/": {
-    "textHash": "2159f872666c20dbd75a15aba4d94329383e77672fb8e8e79e7c68bfdb4f4195",
-    "lastFetched": "2026-12-14T02:52:39.796Z",
+    "textHash": "9bed389d77e09116d78b672fcc961e92d513844d872b4f0530883c207fc0d876",
+    "lastFetched": "2026-12-14T03:38:34.717Z",
     "outcome": "failed"
   },
   "page:https://hackbu.org/about": {
@@ -178,8 +178,8 @@
     "listingId": "real-calgaryhacks-2027-02-13"
   },
   "page:https://www.bearhacks.com/": {
-    "textHash": "9d5053d22d36f58433a53a3e28c08c4d403ff68107e8e324e57d6ba2218a5f64",
-    "lastFetched": "2026-12-14T03:28:30.528Z",
+    "textHash": "0338cacc73f7f59000d32b834b7f635945c17ee69c27037a449d072b2305b4e6",
+    "lastFetched": "2026-12-14T03:38:29.514Z",
     "outcome": "failed"
   },
   "page:https://cuhacking.ca/": {
