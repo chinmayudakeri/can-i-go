@@ -81,7 +81,7 @@ src/ingest/             Stage 2 pipeline. Node-only, never imported by the app
 scripts/                ingest and review CLIs
 src/hooks/              React hooks for loading data and profile
 src/components/         UI pieces (cards, badges, cost list…)
-src/app/                Pages: / (Discover), /events/[id], /shortlist, /calendar, /profile, /privacy
+src/app/                Pages: / (Discover), /events/[id], /shortlist, /calendar, /profile, /privacy, /about (How it works)
 ```
 
 ### Rules the app follows
