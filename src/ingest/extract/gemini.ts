@@ -117,8 +117,8 @@ export class GeminiProvider implements ExtractionProvider {
     return this.fail(`Gemini ${stage} failed, not retried: ${detail}`);
   }
 
-  async extract({ text, sourceUrl }: ExtractionInput): Promise<unknown> {
-    return this.generate(SYSTEM_INSTRUCTION, buildUserPrompt(text, sourceUrl), EXTRACTION_SCHEMA);
+  async extract({ text, sourceUrl, detailsFor }: ExtractionInput): Promise<unknown> {
+    return this.generate(SYSTEM_INSTRUCTION, buildUserPrompt(text, sourceUrl, detailsFor), EXTRACTION_SCHEMA);
   }
 
   async estimatePlace({ text, sourceUrl, name, organizer, location }: PlaceEstimateInput): Promise<unknown> {

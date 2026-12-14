@@ -2,6 +2,8 @@ export interface ExtractionInput {
   /** Prepared page text (see prepareText). Untrusted. */
   text: string;
   sourceUrl: string;
+  /** A details page for this reviewed listing (its name, from listings.json; trusted). */
+  detailsFor?: string;
 }
 
 /**
