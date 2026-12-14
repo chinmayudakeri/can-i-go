@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_FILTERS, buildFeedItem, filterFeed, getFeed, getFilterOptions, sortFeed, type FeedFilters } from "./feed";
+import { DEFAULT_FILTERS, buildFeedItem, closingSoon, filterFeed, getFeed, getFilterOptions, sortFeed, type FeedFilters } from "./feed";
 import { NOW, makeOpportunity, makeProfile } from "./testFixtures";
 import type { Opportunity } from "./types";
 
@@ -192,5 +192,22 @@ describe("getFilterOptions", () => {
     expect(opts.cities).toEqual(["Toronto", "Waterloo"]);
     expect(opts.topics).toEqual(["AI", "Robotics", "Security", "Web"]);
     expect(opts.types).toEqual(["conference", "hackathon", "meetup", "workshop"]);
+  });
+});
+
+describe("closingSoon", () => {
+  const real = (o: Opportunity): Opportunity => ({ ...o, dataset: "real" });
+  const at = (now: Date) => OPPS.map((o) => buildFeedItem(real(o), profile, now));
+
+  it("lists open deadlines within a week, soonest first, with days left", () => {
+    // NOW is Oct 17 noon; Alpha closes Oct 20 23:59.
+    expect(closingSoon(at(NOW), NOW).map((c) => [c.item.opportunity.id, c.daysLeft])).toEqual([["open-soon", 3]]);
+  });
+
+  it("leaves out passed, unknown and far-off deadlines, and demo events", () => {
+    const early = new Date("2026-10-01T12:00:00-04:00");
+    expect(closingSoon(at(early), early).map((c) => c.item.opportunity.id)).toEqual(["passed"]);
+    const demo = OPPS.map((o) => buildFeedItem(o, profile, NOW));
+    expect(closingSoon(demo, NOW)).toEqual([]);
   });
 });

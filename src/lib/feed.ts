@@ -1,5 +1,6 @@
 import { summarizeCosts, type CostSummary } from "./costs";
-import { getDeadlineStatus, type DeadlineStatus } from "./deadline";
+import { daysUntil, getDeadlineStatus, type DeadlineStatus } from "./deadline";
+import { trustOf } from "./format";
 import { checkEligibility, type EligibilityResult, type EligibilityStatus } from "./eligibility";
 import { explainRelevance, type Relevance } from "./relevance";
 import type { Opportunity, OpportunityType, StudentProfile } from "./types";
@@ -88,6 +89,32 @@ export function filterFeed(items: FeedItem[], f: FeedFilters): FeedItem[] {
     if (f.deadline === "only-passed" && !closed) return false;
     return true;
   });
+}
+
+export const CLOSING_SOON_DAYS = 7;
+
+export interface ClosingSoon {
+  item: FeedItem;
+  /** Whole days left (0 = closes today), or null when the cutoff is today and may already have passed. */
+  daysLeft: number | null;
+}
+
+/**
+ * Shown events (not demo) whose application deadline is still open and closes within `days` days,
+ * soonest first. Only what the filters already show: nothing hidden is pulled back in.
+ */
+export function closingSoon(items: FeedItem[], now: Date, days = CLOSING_SOON_DAYS): ClosingSoon[] {
+  return items
+    .flatMap((item): (ClosingSoon & { at: number })[] => {
+      const d = item.deadline;
+      if (trustOf(item.opportunity).kind === "demo" || item.ended) return [];
+      if (d.kind === "uncertain") return [{ item, daysLeft: null, at: d.deadline.getTime() }];
+      if (d.kind !== "open") return [];
+      const left = daysUntil(d.deadline, now);
+      return left <= days ? [{ item, daysLeft: left, at: d.deadline.getTime() }] : [];
+    })
+    .sort((a, b) => a.at - b.at)
+    .map(({ item, daysLeft }) => ({ item, daysLeft }));
 }
 
 /** Lower rank sorts first. Open deadlines (soonest first), then unknown, then passed. */
