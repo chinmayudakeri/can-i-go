@@ -281,17 +281,17 @@
   },
   {
     "name": "Hack Canada 2027",
-    "organizer": "Unknown",
+    "organizer": "Hack Canada",
     "type": "hackathon",
     "description": "Hack Canada is a hackathon that brings together some of the most talented hackers from universities across Canada. We partner with student clubs across the country and offer travel reimbursement to make it easier for students from different campuses to join us.",
     "officialUrl": "https://hackcanada.org/",
     "applyUrl": "https://app.hackcanada.org/apply",
     "format": "in-person",
     "location": {
-      "venue": "Myhal Centre, University of Toronto",
-      "city": "Toronto",
-      "region": "Ontario",
-      "country": "Canada"
+      "venue": "Myhal Centre @Uoft",
+      "city": null,
+      "region": null,
+      "country": null
     },
     "eligibility": {
       "studentStatusRequired": true,
@@ -299,7 +299,9 @@
       "programs": null,
       "years": "any",
       "experienceLevels": "any",
-      "otherRequirements": null
+      "otherRequirements": [
+        "Any student in high school or university."
+      ]
     },
     "teamSize": {
       "min": 1,
@@ -313,14 +315,29 @@
     "lodgingSupport": null,
     "foodSupport": "full",
     "travelSupport": "partial",
-    "tags": [],
+    "tags": [
+      "Web",
+      "Hardware",
+      "Game dev",
+      "AI"
+    ],
     "beginnerFriendly": true,
     "sourceUrl": "https://hackcanada.org/",
     "sourceUrls": [
       "https://hackcanada.org/"
     ],
-    "lastVerified": "2026-11-30",
+    "lastVerified": "2026-12-13",
     "evidence": {
+      "location": {
+        "quote": "January 8-10, 2027 | Myhal Centre @Uoft | In-person event",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
       "beginnerFriendly": {
         "quote": "First-time hackers are very welcome — no experience needed.",
         "sourceUrl": "https://hackcanada.org/",
@@ -341,8 +358,8 @@
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       },
-      "registrationFee": {
-        "quote": "Hack Canada is free, including meals, swag and workshops for every attendee.",
+      "eligibility.otherRequirements": {
+        "quote": "Any student in high school or university.",
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       },
@@ -366,18 +383,18 @@
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       },
-      "teamSize": {
-        "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
+      "applicationDeadline": {
+        "quote": "Apply at app.hackcanada.org by December 7.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Hack Canada is free, including meals, swag and workshops for every attendee.",
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       },
       "eligibility.years": {
         "quote": "Any student in high school or university.",
-        "sourceUrl": "https://hackcanada.org/",
-        "basis": "stated"
-      },
-      "applicationDeadline": {
-        "quote": "Apply at app.hackcanada.org by December 7.",
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       }
@@ -390,12 +407,8 @@
     "exactCutoffUnknown": true,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "The event explicitly states it is held at the University of Toronto in Toronto, Ontario.",
-      "confirmedOn": "2026-11-30"
-    },
-    "locationEstimate": {
-      "basis": "estimated by AI",
-      "note": "The page explicitly states the event is at the Myhal Centre at the University of Toronto in Toronto, Ontario."
+      "note": "The page explicitly states the event is at the Myhal Centre at the University of Toronto in Toronto, Ontario.",
+      "confirmedOn": "2026-12-13"
     }
   },
   {
