@@ -237,8 +237,8 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
               value={filters.deadline}
               onChange={(e) => update({ deadline: e.target.value as FeedFilters["deadline"] })}
             >
-              <option value="hide-passed">Hide passed deadlines</option>
-              <option value="only-passed">Only passed deadlines</option>
+              <option value="hide-passed">Hide closed and past events</option>
+              <option value="only-passed">Only closed or past events</option>
               <option value="all">Show all</option>
             </select>
           </label>
@@ -268,7 +268,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
         {items.length === 0 ? (
           <StateMessage kind="empty" title="No events match these filters">
             <p>
-              {filters.deadline === "hide-passed" ? "Events with passed deadlines are hidden. " : ""}
+              {filters.deadline === "hide-passed" ? "Closed and past events are hidden. " : ""}
               Try removing a filter.
             </p>
             <button type="button" onClick={() => update(DEFAULT_FILTERS)}>
