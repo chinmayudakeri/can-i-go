@@ -388,5 +388,11 @@
     "lastFetched": "2026-12-14T23:57:11.478Z",
     "outcome": "approved",
     "listingId": "real-yhack-2027-03-26"
+  },
+  "page:https://www.hoyahacks.com/": {
+    "textHash": "eb155532a88d687abe5a8a52e66ffec0fd6f266605571eb370d6e79d57dfde50",
+    "lastFetched": "2026-12-14T23:57:20.503Z",
+    "outcome": "approved",
+    "listingId": "real-hoya-hacks-2027-01-22"
   }
 }

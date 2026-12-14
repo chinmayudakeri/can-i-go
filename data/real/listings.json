@@ -2519,5 +2519,69 @@
       "note": "YHack is explicitly stated to take place at Yale University in New Haven, Connecticut, which operates in the Eastern Time zone.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "Hoya Hacks 2027",
+    "organizer": "Georgetown University",
+    "type": "hackathon",
+    "description": "No description stated by the source.",
+    "officialUrl": "https://hoyahacks.georgetown.domains/",
+    "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSeNXc4PDaqqSCyUtw2IgmQHfqJkP1dzmEIS2IK9UFl7gqd8GQ/viewform?usp=header",
+    "format": "in-person",
+    "location": {
+      "venue": "Georgetown University",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://hoyahacks.georgetown.domains/",
+    "sourceUrls": [
+      "https://hoyahacks.georgetown.domains/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "invite you to Georgetown University for Hoya Hacks 2027!",
+        "sourceUrl": "https://hoyahacks.georgetown.domains/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "January 22-24, 2027!",
+        "sourceUrl": "https://hoyahacks.georgetown.domains/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "January 22-24, 2027!",
+        "sourceUrl": "https://hoyahacks.georgetown.domains/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hoya-hacks-2027-01-22",
+    "timezone": "America/New_York",
+    "start": "2027-01-22T00:00:00-05:00",
+    "end": "2027-01-24T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "Hoya Hacks is organized by and hosted at Georgetown University, which is located in Washington, D.C.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]
