@@ -21,16 +21,7 @@ import { useStudentContext } from "@/hooks/useStudentContext";
 import { eventHoursUnknown } from "@/lib/feasibility/attendance";
 import { feasibilityFor } from "@/lib/feasibility/forOpportunity";
 import { buildFeedItem } from "@/lib/feed";
-import {
-  FORMAT_LABELS,
-  COUNTRY_NOT_STATED,
-  SUPPORT_LABELS,
-  TYPE_LABELS,
-  formatDate,
-  formatDateTime,
-  sourceHost,
-  trustOf,
-} from "@/lib/format";
+import { COUNTRY_NOT_STATED, FORMAT_LABELS, formatDate, formatDateTime, sourceHost, staleDays, SUPPORT_LABELS, trustOf, TYPE_LABELS } from "@/lib/format";
 import type { Opportunity, StudentProfile, SupportLevel } from "@/lib/types";
 
 export default function EventDetailPage() {
@@ -112,6 +103,16 @@ function EventDetail({
           <strong>Not reviewed.</strong> Added automatically from {sourceHost(o.sourceUrl)} and last checked on{" "}
           {formatDate(`${o.lastVerified}T12:00:00Z`, "UTC")}. Every detail shown was matched to a quote on that page, but a
           person hasn&apos;t reviewed it yet; check the <a href={o.officialUrl}>official page</a> before relying on it.
+        </p>
+      )}
+
+      {staleDays(o, now) !== null && (
+        <p className="notice" role="note">
+          Last checked against its website {staleDays(o, now)} days ago, so details may have changed. Check the{" "}
+          <a href={o.officialUrl} target="_blank" rel="noreferrer">
+            official page
+          </a>{" "}
+          before relying on them.
         </p>
       )}
 
