@@ -303,5 +303,15 @@
     "lastFetched": "2026-12-14T03:31:27.997Z",
     "outcome": "failed",
     "supplementOf": "real-calgaryhacks-2027-02-13"
+  },
+  "page:https://www.syntaxhacks.org/": {
+    "textHash": "afa200c9cd1756fc5e27da8c52521fb78645c6669945e33103bc2515a852974e",
+    "lastFetched": "2026-12-14T03:33:13.159Z",
+    "outcome": "failed"
+  },
+  "page:https://www.sfhacks.io/": {
+    "textHash": "e5c9f3589feff54348fbefb88c5a0e14660f53523e147f78ddd4715fb41045e1",
+    "lastFetched": "2026-12-14T03:33:28.116Z",
+    "outcome": "failed"
   }
 }
