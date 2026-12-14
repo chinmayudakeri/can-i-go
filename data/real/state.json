@@ -103,10 +103,9 @@
     "listingId": "real-mchacks-14-2027-01-16"
   },
   "page:https://itstechnova.org/": {
-    "textHash": "a5beb593ab892a74ecb37cf6319b9ed67886b3c563e20fce080b263cfc9704f6",
-    "lastFetched": "2026-12-04T17:33:04.217Z",
-    "outcome": "approved",
-    "listingId": "real-technova-6-2027-01-22"
+    "textHash": "2c03967d7dfdeb977d05c00e00ac18cba8fd69aed91a0ad20d3a2c9052a0e9bc",
+    "lastFetched": "2026-12-14T03:42:04.532Z",
+    "outcome": "rejected"
   },
   "page:https://infrahacks.org/": {
     "textHash": "bc293d32988e47b5a8471bab5ddeac574fad65d6c66cca724e7a33a9ab332d6b",
@@ -159,10 +158,9 @@
     "supplementOf": "real-hackbu-2027-01-30"
   },
   "page:https://hackbu.org/register": {
-    "textHash": "74522eada21645f803a34dcd178d5942ba399848642584502e1dfb446151e011",
-    "lastFetched": "2026-12-14T03:25:32.618Z",
-    "outcome": "approved",
-    "listingId": "real-hackbu-2027-01-30",
+    "textHash": "3869aff3f0de0a59e572c0f1cabc58fb569b92b3d23e230f88e48bd3527640df",
+    "lastFetched": "2026-12-14T03:41:49.041Z",
+    "outcome": "failed",
     "supplementOf": "real-hackbu-2027-01-30"
   },
   "page:https://www.spartahack.com/policies/travel": {
@@ -228,8 +226,8 @@
     "supplementOf": "real-deltahacks-13-2027-01-09"
   },
   "page:https://www.hackville.io/": {
-    "textHash": "edc8bb95b40c7682c81716ad5ca4d359cf12c75a73f0de6f21ba370f51457386",
-    "lastFetched": "2026-12-14T03:30:42.789Z",
+    "textHash": "00259a6e71def9c5e5ccdb7575166e0b6410d5308385d252bc46e13aec2a84a5",
+    "lastFetched": "2026-12-14T03:41:41.236Z",
     "outcome": "failed",
     "supplementOf": "real-hack-ville-2027-01-23"
   },
@@ -290,15 +288,14 @@
   },
   "page:https://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
-    "lastFetched": "2026-12-14T03:31:19.329Z",
+    "lastFetched": "2026-12-14T03:42:16.045Z",
     "outcome": "rejected",
     "supplementOf": "real-makeuoft-2027-02-13"
   },
   "page:https://www.hackhive.ca/": {
-    "textHash": "d87ce39ca7c3c007653d0591a830974ac1a13b0c2e013baffc0e17daa2eb3bb2",
-    "lastFetched": "2026-12-14T03:31:23.064Z",
-    "outcome": "approved",
-    "listingId": "real-hackhive-2027-01-29",
+    "textHash": "09179eb503690268de7973f053731848472b6127d013093d3169b63d31f81f5d",
+    "lastFetched": "2026-12-14T03:42:19.081Z",
+    "outcome": "failed",
     "supplementOf": "real-hackhive-2027-01-29"
   },
   "page:https://calgaryhacks.ca/#details": {
@@ -320,10 +317,9 @@
     "listingId": "real-treehacks-2027-02-12"
   },
   "page:https://datahacks.ds3ucsd.com/": {
-    "textHash": "97bb64ef6d7be7b0c4b3034799678c34c9bade5ca55cd170040eb02680714140",
-    "lastFetched": "2026-12-14T03:33:21.607Z",
-    "outcome": "approved",
-    "listingId": "real-datahacks-2027-01-16"
+    "textHash": "1f02b1e964fe5dfacc8bf49a3d4abbebaba7c3f1e08852dd0a0b573fb4e028aa",
+    "lastFetched": "2026-12-14T03:42:32.868Z",
+    "outcome": "rejected"
   },
   "page:https://www.sfhacks.io/": {
     "textHash": "e5c9f3589feff54348fbefb88c5a0e14660f53523e147f78ddd4715fb41045e1",
