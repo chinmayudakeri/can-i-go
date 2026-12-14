@@ -123,13 +123,18 @@ function EventDetail({
           {o.beginnerFriendly === true && <span className="chip chip-accent">Beginner friendly</span>}
         </div>
         <h1>{o.name}</h1>
-        <p className="muted">{o.organizer}</p>
+        {o.organizer !== "Unknown" && <p className="muted">{o.organizer}</p>}
         <p>{o.description}</p>
         <div className="link-row">
           <a href={o.officialUrl} target="_blank" rel="noreferrer">
             Official page
           </a>
-          {o.applyUrl ? (
+          {o.applyUrl && deadline.kind === "passed" ? (
+            // Still linked (late or waitlist applications), but not the main action any more.
+            <a href={o.applyUrl} target="_blank" rel="noreferrer">
+              Application page (deadline passed)
+            </a>
+          ) : o.applyUrl ? (
             <a href={o.applyUrl} target="_blank" rel="noreferrer" className="button">
               Apply
             </a>
