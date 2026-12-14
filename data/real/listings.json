@@ -797,7 +797,10 @@
         "You are also eligible if you have graduated within the last 6 months!"
       ]
     },
-    "teamSize": null,
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
     "registrationFee": null,
     "travelCostEstimate": null,
     "lodgingSupport": null,
@@ -840,6 +843,11 @@
       },
       "end": {
         "quote": "FEBRUARY 6-7, 2027",
+        "sourceUrl": "https://www.conuhacks.io/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams can have up to four people.",
         "sourceUrl": "https://www.conuhacks.io/",
         "basis": "stated"
       }

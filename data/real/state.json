@@ -243,6 +243,13 @@
     "outcome": "failed",
     "supplementOf": "real-spartahack-12-2027-02-06"
   },
+  "page:https://www.conuhacks.io/#details": {
+    "textHash": "d7134d7695c88243f187a1f58c603f43633677ef66b6acf2a809b00d2821fc41",
+    "lastFetched": "2026-12-14T03:30:56.369Z",
+    "outcome": "approved",
+    "listingId": "real-conuhacks-xi-2027-02-06",
+    "supplementOf": "real-conuhacks-xi-2027-02-06"
+  },
   "page:https://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
     "lastFetched": "2026-12-14T03:31:19.329Z",
