@@ -50,24 +50,32 @@ async function main() {
     const flagged = record.flag === NEEDS_REVIEWER_TIMEZONE;
     const name = flagged ? record.draft.name : record.opportunity.name;
     const id = flagged ? draftId(record.draft) : record.opportunity.id;
-    const sourceUrl = flagged ? record.draft.sourceUrl : record.opportunity.sourceUrl;
+    const sourceUrl = flagged ? record.draft.sourceUrl : (record.supplement?.sourceUrl ?? record.opportunity.sourceUrl);
     const existing = record.updateOf ? data.listings.find((l) => l.id === record.updateOf) : undefined;
     console.log(`\n${"═".repeat(width)}`);
     console.log(terminalSafe(`[${position}/${total}] ${name}  (${id})`));
-    console.log(terminalSafe(existing ? `Update to existing listing ${existing.id}` : "New listing"));
+    console.log(
+      terminalSafe(
+        record.supplement
+          ? `Details page for ${record.supplement.listingId}: fills only ${record.supplement.filled.join(", ")}`
+          : existing
+            ? `Update to existing listing ${existing.id}`
+            : "New listing",
+      ),
+    );
     console.log(terminalSafe(`Source: ${sourceUrl}`));
     if (flagged) {
       console.log(terminalSafe(`Fetched: ${record.fetchedAt}`));
     } else {
       const o = record.opportunity;
       console.log(terminalSafe(`Fetched: ${record.fetchedAt}   Dates: ${o.start} → ${o.end}   Deadline: ${o.applicationDeadline ?? "Unknown"}`));
-      if (existing) {
+      if (existing && !record.supplement) {
         const { conflicts } = mergeOpportunities(existing, o);
         if (conflicts.length) console.log(terminalSafe(`Changes vs current listing: ${conflicts.join(", ")}`));
       }
     }
-    console.log(describeTimezoneStatus(record));
-    if (existing?.timezoneConfirmation) console.log(`Current listing: ${describeListingTimezone(existing)} (not reused; confirm again)`);
+    if (!record.supplement) console.log(describeTimezoneStatus(record));
+    if (existing?.timezoneConfirmation && flagged) console.log(`Current listing: ${describeListingTimezone(existing)} (not reused; confirm again)`);
     console.log(`${"─".repeat(width)}\n${formatFieldTable(record.fields, width)}`);
 
     const answer = (await rl.question("\n[a]pprove  [r]eject  [s]kip  [q]uit > ")).trim().toLowerCase();
