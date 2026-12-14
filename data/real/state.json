@@ -186,9 +186,10 @@
     "outcome": "rejected"
   },
   "page:https://nwhacks.io/": {
-    "textHash": "56f37cb95e5d5fb83c71fde8e1dc2c2837031054e7fe35ceab87cbe4504e3e0d",
-    "lastFetched": "2026-12-14T03:28:39.329Z",
-    "outcome": "failed"
+    "textHash": "b8ff6f49b7f93b13d1d8b63f14d7eba22af2810959565918c0e623e8301253d5",
+    "lastFetched": "2026-12-14T03:37:47.495Z",
+    "outcome": "approved",
+    "listingId": "real-nwhacks-2027-01-16"
   },
   "page:https://hackathon.cornell.edu/digitalag": {
     "textHash": "9cbeaeeab28e31175388643e2df43e7cb34a224747f1f34736a56d301c3b51a3",

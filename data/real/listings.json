@@ -1811,5 +1811,69 @@
       "note": "The event is fully online and uses an offset of -05:00, which corresponds to Eastern Standard Time (America/New_York).",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "nwHacks 2027",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "nwHacks is Western Canada's largest hackathon. Join us in person on January 16-17, 2027 at the UBC Life Sciences Institute for a weekend of creativity, community, and innovation.",
+    "officialUrl": "https://nwhacks.io/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "UBC Life Sciences Institute",
+      "city": "Vancouver",
+      "region": "BC",
+      "country": "CA"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://nwhacks.io/",
+    "sourceUrls": [
+      "https://nwhacks.io/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "location": {
+        "quote": "UBC Life Sciences Institute, Vancouver, BC, CA",
+        "sourceUrl": "https://nwhacks.io/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "Whether you’re taking your first steps into tech or you’re already a seasoned builder, you’re invited to wander through a space buzzing with energy, inspiration, and possibility.",
+        "sourceUrl": "https://nwhacks.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Starts: 2027-01-16",
+        "sourceUrl": "https://nwhacks.io/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Ends: 2027-01-17",
+        "sourceUrl": "https://nwhacks.io/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-nwhacks-2027-01-16",
+    "timezone": "America/Vancouver",
+    "start": "2027-01-16T00:00:00-07:00",
+    "end": "2027-01-17T23:59:59-07:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false
   }
 ]
