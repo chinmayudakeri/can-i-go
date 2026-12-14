@@ -164,7 +164,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
         <label className="field">
           <span>Sort by</span>
           <select value={sort} onChange={(e) => update({}, e.target.value as SortKey)}>
-            <option value="relevance">Relevance (reasons for minus against)</option>
+            <option value="relevance">Best fit for you</option>
             <option value="deadline">Application deadline</option>
             <option value="start">Event date</option>
             <option value="cost">Estimated cost</option>
