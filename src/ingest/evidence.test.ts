@@ -80,6 +80,18 @@ describe("verifyField", () => {
 });
 
 describe("checkDate", () => {
+  it("lets a deadline with no year take the latest such day before the event ends", () => {
+    const ctx = ["January 16 - 17, 2027"];
+    expect(checkDate("2026-12-14", "Applications close December 14", ctx, null, "2027-01-17").ok).toBe(true);
+    expect(checkDate("2027-01-10", "Applications close January 10", ctx, null, "2027-01-17").ok).toBe(true);
+    // Not the latest occurrence: a year earlier still.
+    expect(checkDate("2025-12-14", "Applications close December 14", ctx, null, "2027-01-17").ok).toBe(false);
+    // Without the event's end date, the year must be stated.
+    expect(checkDate("2026-12-14", "Applications close December 14", ctx).ok).toBe(false);
+    // The event dates must state that year or the next.
+    expect(checkDate("2026-12-14", "Applications close December 14", [], null, "2027-01-17").ok).toBe(false);
+  });
+
   it("accepts month names, abbreviations, ordinals, ranges and ISO dates", () => {
     expect(checkDate("2026-11-14", "Join us November 14–15, 2026")).toEqual({ ok: true, value: "2026-11-14" });
     expect(checkDate("2026-11-15", "Join us Nov. 14-15, 2026")).toEqual({ ok: true, value: "2026-11-15" });

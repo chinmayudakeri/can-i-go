@@ -179,7 +179,13 @@ export function quoteHasTime(quote: string, hour: number, minute: number): boole
  * from a separate `timeQuote` that the caller has already verified verbatim.
  * A time neither states is dropped, keeping only the date.
  */
-export function checkDate(value: string, quote: string, yearContext: string[] = [], timeQuote: string | null = null): Check<string> {
+/**
+ * `latestBefore` (deadlines only): the event's local end date. A quote with no year may then take the
+ * year that makes the date the most recent such day on or before the event ends, as long as the event
+ * dates state that year or the next one ("Applications close December 14" for a January 2027 event is
+ * December 14, 2026). Decided here in code, never by the model.
+ */
+export function checkDate(value: string, quote: string, yearContext: string[] = [], timeQuote: string | null = null, latestBefore: string | null = null): Check<string> {
   const m = LOCAL_DATE_TIME.exec(value);
   if (!m) return { ok: false, reason: `"${value}" is not a date (expected YYYY-MM-DD or YYYY-MM-DDTHH:mm)` };
   const [year, month, day] = [Number(m[1]), Number(m[2]), Number(m[3])];
@@ -194,7 +200,9 @@ export function checkDate(value: string, quote: string, yearContext: string[] = 
   if (yearsInQuote.length > 0) {
     if (!yearsInQuote.includes(String(year))) return { ok: false, reason: `quote states ${yearsInQuote.join("/")}, not ${year}` };
   } else if (!yearContext.some((q) => yearsIn(q).includes(String(year)))) {
-    return { ok: false, reason: `the year ${year} is not stated in the quote or the event dates` };
+    if (!isLatestOccurrenceBefore(date, latestBefore) || !yearContext.some((q) => yearsIn(q).includes(String(year + 1)))) {
+      return { ok: false, reason: `the year ${year} is not stated in the quote or the event dates` };
+    }
   }
 
   if (m[4] === undefined) return { ok: true, value: date };
@@ -202,6 +210,13 @@ export function checkDate(value: string, quote: string, yearContext: string[] = 
   if (quoteHasTime(quote, hour, minute)) return { ok: true, value: `${date}T${m[4]}:${m[5]}` };
   if (timeQuote && quoteHasTime(timeQuote, hour, minute)) return { ok: true, value: `${date}T${m[4]}:${m[5]}`, note: "time from the separate time quote" };
   return { ok: true, value: date, note: `time ${m[4]}:${m[5]} is not in the quote${timeQuote ? " or the time quote" : ""}; kept the date only` };
+}
+
+/** True when `date` (YYYY-MM-DD) is on or before `limit` and the same day a year later is after it. */
+function isLatestOccurrenceBefore(date: string, limit: string | null): boolean {
+  if (!limit) return false;
+  const nextYear = `${Number(date.slice(0, 4)) + 1}${date.slice(4)}`;
+  return date <= limit && nextYear > limit;
 }
 
 // ---------------------------------------------------------------------------
