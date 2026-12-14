@@ -2231,5 +2231,103 @@
       "note": "The event is held at the Klaus Advanced Computing Building in Atlanta, Georgia, which operates in the Eastern Time zone.",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "HackIllinois 2027",
+    "organizer": "The HackIllinois Team",
+    "type": "hackathon",
+    "description": "HackIllinois has always been powered by passionate people who love creating, problem solving, and making a lasting impact on the community around them. Behind the scenes, our team has been pouring months of creativity and dedication into making this an unforgettable weekend for y’all.",
+    "officialUrl": "https://hackillinois.org/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "University of Illinois Urbana-Champaign",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": "any",
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "18 years of age or older by February 26, 2027"
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": "partial",
+    "tags": [
+      "Web"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://hackillinois.org/",
+    "sourceUrls": [
+      "https://hackillinois.org/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "HackIllinois 2027 will be held at the University of Illinois Urbana-Champaign.",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "You do not need any prior coding experience — we welcome students of all skill levels!",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "HackIllinois is open to all current college students and recent graduates (within one year of graduation)",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "eligibility.universities": {
+        "quote": "HackIllinois is open to all current college students and recent graduates",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "who are 18 years of age or older by February 26, 2027.",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "HackIllinois will offer only travel reimbursement this year to attendees that submit a qualified project.",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "February 26–28, 2027",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "February 26–28, 2027",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "Regular: January 29th",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hackillinois-2027-02-26",
+    "timezone": "America/Chicago",
+    "start": "2027-02-26T00:00:00-06:00",
+    "end": "2027-02-28T23:59:59-06:00",
+    "applicationDeadline": "2027-01-29T23:59:59-06:00",
+    "exactCutoffUnknown": true,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "HackIllinois is hosted at the University of Illinois Urbana-Champaign in Illinois, which follows the Central time zone.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]

@@ -370,5 +370,11 @@
     "lastFetched": "2026-12-14T03:48:11.528Z",
     "outcome": "failed",
     "supplementOf": "real-pennapps-xxvii-2027-02-05"
+  },
+  "page:https://hackillinois.org/": {
+    "textHash": "0d2f57086f9e2569f43b6f74c4a5fa5fdbc55f69e455aad1747ea9a277678b0f",
+    "lastFetched": "2026-12-14T23:55:11.773Z",
+    "outcome": "approved",
+    "listingId": "real-hackillinois-2027-02-26"
   }
 }
