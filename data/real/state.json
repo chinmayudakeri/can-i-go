@@ -336,5 +336,15 @@
     "textHash": "c1b9a4b75d44bb715e62106d35da853b7c1dd948d932e47784e9ea7a5a895abb",
     "lastFetched": "2026-12-14T03:35:25.602Z",
     "outcome": "failed"
+  },
+  "page:https://mhacks.org/": {
+    "textHash": "a61a1cc35c45951971aaf2a95963c61ae4080550fae2ce88f5e01fce1636e330",
+    "lastFetched": "2026-12-14T03:47:06.985Z",
+    "outcome": "failed"
+  },
+  "page:https://hackru.org/": {
+    "textHash": "6c26133b69fa747cc3dab79aa8d525ad96618f1b0470ac44de433b5afac94058",
+    "lastFetched": "2026-12-14T03:47:12.680Z",
+    "outcome": "failed"
   }
 }
