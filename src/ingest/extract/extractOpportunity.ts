@@ -143,7 +143,17 @@ function toReport(field: string, r: FieldResult<unknown>): FieldReport {
 }
 
 /** Pure: raw model output + the exact text it saw → verified record. Exported for tests. */
-export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, fetchedAt: string): ExtractionResult {
+export interface BuildOptions {
+  /**
+   * Extra verified quotes the deadline may borrow its year from. A details page (supplement.ts)
+   * passes the listing's own verified start and end quotes, since the page itself may not repeat them.
+   */
+  deadlineYearQuotes?: string[];
+  /** The listing's local end date, for a deadline quote with no year (see checkDate). */
+  deadlineLatestBefore?: string;
+}
+
+export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, fetchedAt: string, buildOptions: BuildOptions = {}): ExtractionResult {
   const fields: FieldReport[] = [];
   const reject = (reason: string): ExtractionResult => ({ opportunity: null, fields, rejectReason: reason });
 
@@ -179,11 +189,11 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
     return r?.status === "kept" ? [r.quote] : [];
   };
   /** A date, whose time of day may come from a separate verified fragment and whose year may come from `yearFrom` fields. */
-  function verifyDate(field: "start" | "end" | "applicationDeadline", raw: ReturnType<typeof readDateField>, yearFrom: string[]): string | null {
+  function verifyDate(field: "start" | "end" | "applicationDeadline", raw: ReturnType<typeof readDateField>, yearFrom: string[], latestBefore: string | null = null): string | null {
     const timeQuote = raw?.timeQuote ?? null;
     const verifiedTimeQuote = timeQuote && quoteAppearsIn(timeQuote, text) ? timeQuote : null;
-    const yearContext = yearFrom.flatMap(keptQuote);
-    const local = verify<string>(field, raw, (v, q) => checkDate(v, q, yearContext, verifiedTimeQuote));
+    const yearContext = [...yearFrom.flatMap(keptQuote), ...(field === "applicationDeadline" ? (buildOptions.deadlineYearQuotes ?? []) : [])];
+    const local = verify<string>(field, raw, (v, q) => checkDate(v, q, yearContext, verifiedTimeQuote, latestBefore));
     const report = fields[fields.length - 1];
     if (timeQuote) {
       report.timeQuote = timeQuote;
@@ -229,7 +239,7 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   // the deadline from the verified start or end quote.
   const startLocal = verifyDate("start", readDateField(out.start), []);
   const endLocal = verifyDate("end", readDateField(out.end), ["start"]);
-  const deadlineLocal = verifyDate("applicationDeadline", readDateField(out.applicationDeadline), ["start", "end"]);
+  const deadlineLocal = verifyDate("applicationDeadline", readDateField(out.applicationDeadline), ["start", "end"], buildOptions.deadlineLatestBefore ?? endLocal?.slice(0, 10) ?? null);
 
   // Eligibility
   const eligibility: EligibilityRequirements = {
