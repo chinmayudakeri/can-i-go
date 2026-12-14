@@ -8,6 +8,11 @@ Find student opportunities (hackathons, conferences, workshops…) and check whe
 
 **Stage 3** adds calendar import and an attendance check. You import your `.ics` calendars and add commitments, and every event shows whether you can realistically attend, naming each clash. You can shortlist events, compare them side by side, track applications and export them to your calendar. All of it runs and is stored in your browser. See [Stage 3](#stage-3-calendar-and-attendance-check).
 
+<p>
+  <img src="docs/discover.png" alt="Discover page: real hackathon listings with dates, place, eligibility badge, deadline and fee" width="49%">
+  <img src="docs/event.png" alt="Event page: when and where with the quoted source, and the application deadline" width="49%">
+</p>
+
 ## Requirements
 
 - [Node.js](https://nodejs.org/) 20.12 or newer (`node -v` to check)
