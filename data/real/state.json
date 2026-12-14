@@ -16,8 +16,8 @@
     "listingId": "real-terminal-x26-2026-11-28"
   },
   "page:https://uofthacks.com/": {
-    "textHash": "719399a4ba208d097d05b1aad6d5306ee31c686662a2398814a5e4399e038360",
-    "lastFetched": "2026-12-14T02:51:06.978Z",
+    "textHash": "4119a036d9f2545cbed8a06ebab321602ae40e2c9ea4f5d90a1700c58f8ba3b1",
+    "lastFetched": "2026-12-14T03:36:40.094Z",
     "outcome": "failed"
   },
   "page:https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026": {
@@ -196,8 +196,8 @@
     "outcome": "rejected"
   },
   "page:https://tartanhacks.com/": {
-    "textHash": "03618a4376292ef7822c9eebc2263b0c0f82604b72dcdf4f57b1658de44dd31a",
-    "lastFetched": "2026-12-14T03:28:49.208Z",
+    "textHash": "10269d1e0cd1dbe90febdd1dc9bc76c46b7fe1282bb227755176a647215a61b7",
+    "lastFetched": "2026-12-14T03:36:36.528Z",
     "outcome": "failed"
   },
   "page:https://guides.library.cmu.edu/hackathon": {
