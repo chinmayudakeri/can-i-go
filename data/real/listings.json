@@ -2329,5 +2329,106 @@
       "note": "HackIllinois is hosted at the University of Illinois Urbana-Champaign in Illinois, which follows the Central time zone.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "BoilerMake XIV",
+    "organizer": "BoilerMake",
+    "type": "hackathon",
+    "description": "BoilerMake is Purdue University's premier hackathon, bringing together over 500 students from numerous universities and majors to compete in 36 hours of hacking for $4000+ in prizes. Designed for hackers of all levels, BoilerMake provides unique and valuable experiences regardless of skill level -- you can participate in fun activities, win cool prizes, get free swag and food, and most importantly, have a whole lot of fun!",
+    "officialUrl": "https://boilermake.org/",
+    "applyUrl": "https://apply.boilermake.org/",
+    "format": "in-person",
+    "location": {
+      "venue": null,
+      "city": "Purdue University",
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": "any",
+      "programs": "any",
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "age 18 or older"
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": "none",
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://boilermake.org/",
+    "sourceUrls": [
+      "https://boilermake.org/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "Purdue University’s flagship hackathon",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "No experience or technical background is required to participate",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Any undergraduate university student age 18 or older",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "eligibility.universities": {
+        "quote": "Any undergraduate university student age 18 or older from any school or major can attend BoilerMake!",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "eligibility.programs": {
+        "quote": "Any undergraduate university student age 18 or older from any school or major can attend BoilerMake!",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Any undergraduate university student age 18 or older",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "We do provide all meals while you are at the hackathon",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "Unfortunately, BoilerMake is not able to offer travel reimbursements at this time to those attending from other universities.",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "January 22-24, 2027",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "January 22-24, 2027",
+        "sourceUrl": "https://boilermake.org/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-boilermake-xiv-2027-01-22",
+    "timezone": "America/Indianapolis",
+    "start": "2027-01-22T00:00:00-05:00",
+    "end": "2027-01-24T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "confirmed by reviewer",
+      "note": "Purdue University is in West Lafayette, Indiana (Tippecanoe County, Eastern Time); https://www.purdue.edu/",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]
