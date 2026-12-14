@@ -1,4 +1,4 @@
-import type { Opportunity } from "@/lib/types";
+import type { EligibilityRequirements, EvidenceField, Opportunity } from "@/lib/types";
 
 /**
  * Two records are the same event when their normalized names and local start
@@ -64,13 +64,14 @@ export interface MergeResult {
 export function mergeOpportunities(existing: Opportunity, incoming: Opportunity): MergeResult {
   const winner = incoming.lastVerified >= existing.lastVerified ? incoming : existing;
   const loser = winner === incoming ? existing : incoming;
+  const kept = keptFromOtherPages(winner, loser);
   const conflicts = (Object.keys(winner) as (keyof Opportunity)[]).filter(
-    (key) => !IGNORED_IN_CONFLICTS.has(key) && JSON.stringify(winner[key]) !== JSON.stringify(loser[key]),
+    (key) => !IGNORED_IN_CONFLICTS.has(key) && JSON.stringify(kept.merged[key]) !== JSON.stringify(loser[key]),
   );
   const sourceUrls = [...new Set([...allSourceUrls(winner), ...allSourceUrls(loser)])];
   return {
     merged: {
-      ...winner,
+      ...kept.merged,
       id: existing.id,
       sourceUrl: winner.sourceUrl,
       sourceUrls,
@@ -78,6 +79,35 @@ export function mergeOpportunities(existing: Opportunity, incoming: Opportunity)
     },
     conflicts,
   };
+}
+
+const OTHER_PAGE_FIELDS = ["applicationDeadline", "registrationFee", "travelCostEstimate", "lodgingSupport", "foodSupport", "travelSupport", "teamSize", "beginnerFriendly"] as const;
+const ELIGIBILITY_FIELDS = ["studentStatusRequired", "universities", "programs", "years", "experienceLevels", "otherRequirements"] as const;
+
+/**
+ * A value the newer record lacks, but the older one verified on a page the newer one didn't read
+ * (a details page), is kept with its evidence: re-reading the main page doesn't erase what the FAQ said.
+ */
+function keptFromOtherPages(winner: Opportunity, loser: Opportunity): { merged: Opportunity } {
+  const winnerPages = new Set(allSourceUrls(winner));
+  const fromOtherPage = (field: EvidenceField) => {
+    const ev = loser.evidence?.[field];
+    return ev !== undefined && !winnerPages.has(ev.sourceUrl);
+  };
+  const merged: Opportunity = { ...winner, eligibility: { ...winner.eligibility }, evidence: { ...winner.evidence } };
+  for (const field of OTHER_PAGE_FIELDS) {
+    if (winner[field] !== null || loser[field] === null || !fromOtherPage(field)) continue;
+    (merged as unknown as Record<string, unknown>)[field] = loser[field];
+    if (field === "applicationDeadline") merged.exactCutoffUnknown = loser.exactCutoffUnknown;
+    merged.evidence[field] = loser.evidence[field];
+  }
+  for (const key of ELIGIBILITY_FIELDS) {
+    const field = `eligibility.${key}` as const;
+    if (winner.eligibility[key] !== null || loser.eligibility[key] === null || !fromOtherPage(field)) continue;
+    (merged.eligibility as unknown as Record<string, unknown>)[key] = loser.eligibility[key as keyof EligibilityRequirements];
+    merged.evidence[field] = loser.evidence[field];
+  }
+  return { merged };
 }
 
 export interface UpsertResult {

@@ -52,6 +52,33 @@ describe("mergeOpportunities", () => {
   });
 });
 
+describe("mergeOpportunities and details pages", () => {
+  const FAQ = "https://a.example/faq";
+  const listing = real({
+    sourceUrl: "https://a.example/maple",
+    sourceUrls: ["https://a.example/maple", FAQ],
+    lastVerified: "2026-10-01",
+    registrationFee: { amount: 0, currency: "CAD" },
+    evidence: { ...real().evidence, registrationFee: { quote: "Free to attend.", sourceUrl: FAQ, basis: "stated" } },
+  });
+
+  it("keeps a value a details page verified when the re-read main page doesn't state it", () => {
+    const reread = real({ sourceUrl: "https://a.example/maple", lastVerified: "2026-11-01", registrationFee: null, evidence: { ...real().evidence, registrationFee: undefined } });
+    const { merged, conflicts } = mergeOpportunities(listing, reread);
+    expect(merged.registrationFee).toEqual({ amount: 0, currency: "CAD" });
+    expect(merged.evidence.registrationFee?.sourceUrl).toBe(FAQ);
+    expect(conflicts).not.toContain("registrationFee");
+  });
+
+  it("lets the main page's own newer value win, and drops values its own page no longer states", () => {
+    const reread = real({ sourceUrl: "https://a.example/maple", lastVerified: "2026-11-01", registrationFee: { amount: 5, currency: "CAD" } });
+    expect(mergeOpportunities(listing, reread).merged.registrationFee?.amount).toBe(5);
+    const own = { ...listing, evidence: { ...listing.evidence, registrationFee: { quote: "Free to attend.", sourceUrl: "https://a.example/maple", basis: "stated" as const } } };
+    const gone = real({ sourceUrl: "https://a.example/maple", lastVerified: "2026-11-01", registrationFee: null });
+    expect(mergeOpportunities(own, gone).merged.registrationFee).toBeNull();
+  });
+});
+
 describe("upsertListing", () => {
   it("adds new events and merges duplicates", () => {
     const first = upsertListing([], real({ sourceUrl: "https://a.example/maple", lastVerified: "2026-10-01" }));
