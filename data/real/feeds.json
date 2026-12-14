@@ -1,1 +1,23 @@
-[]
+[
+  {
+    "name": "University of Waterloo Engineering events",
+    "kind": "ics",
+    "url": "https://uwaterloo.ca/engineering/events/ical",
+    "timezone": "America/Toronto",
+    "keywords": ["hackathon", "hack", "hacks", "makeathon", "designathon"]
+  },
+  {
+    "name": "University of Waterloo Computer Science events",
+    "kind": "ics",
+    "url": "https://uwaterloo.ca/computer-science/events/ical",
+    "timezone": "America/Toronto",
+    "keywords": ["hackathon", "hack", "hacks", "makeathon"]
+  },
+  {
+    "name": "University of Toronto Engineering undergraduate events",
+    "kind": "ics",
+    "url": "https://undergrad.engineering.utoronto.ca/events/?ical=1",
+    "timezone": "America/Toronto",
+    "keywords": ["hackathon", "hack", "hacks", "makeathon"]
+  }
+]
