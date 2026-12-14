@@ -1546,9 +1546,9 @@
     "format": "in-person",
     "location": {
       "venue": "University of Calgary",
-      "city": null,
-      "region": null,
-      "country": null
+      "city": "Calgary",
+      "region": "AB",
+      "country": "CA"
     },
     "eligibility": {
       "studentStatusRequired": null,
@@ -1573,7 +1573,7 @@
     "lastVerified": "2026-12-13",
     "evidence": {
       "location": {
-        "quote": "University of Calgary",
+        "quote": "University of Calgary, 2500 University Drive NW, Calgary, AB, CA",
         "sourceUrl": "https://calgaryhacks.ca/",
         "basis": "stated"
       },
@@ -1583,12 +1583,12 @@
         "basis": "stated"
       },
       "start": {
-        "quote": "February 13 to 14, 2027",
+        "quote": "Starts: 2027-02-13T14:00:00.000Z",
         "sourceUrl": "https://calgaryhacks.ca/",
         "basis": "stated"
       },
       "end": {
-        "quote": "February 13 to 14, 2027",
+        "quote": "Ends: 2027-02-14T22:00:00.000Z",
         "sourceUrl": "https://calgaryhacks.ca/",
         "basis": "stated"
       },
@@ -1600,15 +1600,10 @@
     },
     "id": "real-calgaryhacks-2027-02-13",
     "timezone": "America/Edmonton",
-    "start": "2027-02-13T00:00:00-06:00",
-    "end": "2027-02-14T23:59:59-06:00",
+    "start": "2027-02-13T14:00:00-06:00",
+    "end": "2027-02-14T22:00:00-06:00",
     "applicationDeadline": "2027-02-05T23:59:00-06:00",
-    "exactCutoffUnknown": false,
-    "timezoneConfirmation": {
-      "basis": "estimated by AI",
-      "note": "CalgaryHacks is hosted by the University of Calgary in Calgary, Alberta, which uses the America/Edmonton timezone.",
-      "confirmedOn": "2026-12-13"
-    }
+    "exactCutoffUnknown": false
   },
   {
     "name": "TreeHacks 2027",
