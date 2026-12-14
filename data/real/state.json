@@ -81,5 +81,15 @@
     "textHash": "4726e87f135a2295c8a9fd52068afcfed7fbcb2aa78d657c00371b96dacbc607",
     "lastFetched": "2026-11-30T19:06:19.368Z",
     "outcome": "failed"
+  },
+  "page:https://hackathon.utra.ca/": {
+    "textHash": "6919eb8856b923fa2ba77068d6c1cfef6ee7c0eeb98fa5328c62b181a11d20aa",
+    "lastFetched": "2026-12-04T17:32:46.184Z",
+    "outcome": "failed"
+  },
+  "page:https://genaigenesis.ca/": {
+    "textHash": "4b2313db8c12679138aea7c45e476a6392405df3b6480685e749597513bf4935",
+    "lastFetched": "2026-12-04T17:35:25.543Z",
+    "outcome": "failed"
   }
 }
