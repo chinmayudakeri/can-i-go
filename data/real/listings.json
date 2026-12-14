@@ -745,5 +745,92 @@
       "basis": "estimated by AI",
       "note": "The event is hosted at the MSU STEM Building in East Lansing, Michigan, which is in the America/Detroit IANA timezone."
     }
+  },
+  {
+    "name": "ConUHacks XI",
+    "organizer": "HackConcordia",
+    "type": "hackathon",
+    "description": "ConUHacks is a 24-hour competition where teams of up to four students build a software or hardware project. The theme and our sponsored challenges serve as guides for your creativity.",
+    "officialUrl": "https://www.conuhacks.io/",
+    "applyUrl": "https://register.conuhacks.io/",
+    "format": "in-person",
+    "location": {
+      "venue": "Concordia University, John Molson Building",
+      "city": "Montreal",
+      "region": "QC",
+      "country": "Canada"
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "You are also eligible if you have graduated within the last 6 months!"
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": "partial",
+    "tags": [
+      "Web"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://www.conuhacks.io/",
+    "sourceUrls": [
+      "https://www.conuhacks.io/"
+    ],
+    "lastVerified": "2026-12-04",
+    "evidence": {
+      "beginnerFriendly": {
+        "quote": "If you are a passionate learner looking to build something cool, we want you to apply!",
+        "sourceUrl": "https://www.conuhacks.io/",
+        "basis": "inferred"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "If you will be a high school, college or university student at the time of the event, do not hesitate to apply!",
+        "sourceUrl": "https://www.conuhacks.io/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "You are also eligible if you have graduated within the last 6 months!",
+        "sourceUrl": "https://www.conuhacks.io/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "We are offering travel reimbursements for hackers travelling from outside of Québec.",
+        "sourceUrl": "https://www.conuhacks.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "FEBRUARY 6-7, 2027",
+        "sourceUrl": "https://www.conuhacks.io/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "FEBRUARY 6-7, 2027",
+        "sourceUrl": "https://www.conuhacks.io/",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The event is explicitly stated to take place at Concordia University in Montreal, QC, which uses the America/Toronto timezone."
+    },
+    "id": "real-conuhacks-xi-2027-02-06",
+    "timezone": "America/Toronto",
+    "start": "2027-02-06T00:00:00-05:00",
+    "end": "2027-02-07T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The event is explicitly stated to take place at Concordia University in Montreal, QC, which uses the America/Toronto timezone.",
+      "confirmedOn": "2026-12-04"
+    }
   }
 ]
