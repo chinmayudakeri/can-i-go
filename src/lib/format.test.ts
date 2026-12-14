@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { describeTimezoneSource, formatPlace, locationUnknown, trustOf } from "./format";
+import { describeTimezoneSource, formatPlace, locationUnknown, staleDays, trustOf } from "./format";
 import { explainRelevance } from "./relevance";
 import { summarizeCosts } from "./costs";
 import { makeOpportunity, makeProfile } from "./testFixtures";
@@ -66,5 +66,17 @@ describe("trustOf", () => {
   it("auto-added listings show how their timezone was decided; demo events don't", () => {
     expect(describeTimezoneSource(makeOpportunity({ dataset: "auto" }))?.label).toBe("Derived from the stated location");
     expect(describeTimezoneSource(makeOpportunity({ dataset: "demo" }))).toBeNull();
+  });
+});
+
+describe("staleDays", () => {
+  const now = new Date("2026-12-13T12:00:00Z");
+  it("counts days since the last check once it's over two weeks", () => {
+    expect(staleDays({ dataset: "real", lastVerified: "2026-11-20" }, now)).toBe(23);
+    expect(staleDays({ dataset: "auto", lastVerified: "2026-11-28" }, now)).toBe(15);
+    expect(staleDays({ dataset: "real", lastVerified: "2026-11-29" }, now)).toBeNull();
+  });
+  it("never flags demo events", () => {
+    expect(staleDays({ dataset: undefined, lastVerified: "2026-01-01" }, now)).toBeNull();
   });
 });

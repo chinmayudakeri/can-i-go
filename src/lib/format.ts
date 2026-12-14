@@ -99,6 +99,18 @@ export function trustOf(o: Pick<Opportunity, "dataset">): Trust {
   return { kind: "demo", label: "DEMO", reviewed: false };
 }
 
+export const STALE_AFTER_DAYS = 14;
+
+/**
+ * Whole days since a real or auto-added listing was last checked against its source, when that's more
+ * than STALE_AFTER_DAYS; otherwise null. Demo events are never stale.
+ */
+export function staleDays(o: Pick<Opportunity, "dataset" | "lastVerified">, now: Date): number | null {
+  if (trustOf(o).kind === "demo") return null;
+  const days = Math.floor((now.getTime() - Date.parse(`${o.lastVerified}T12:00:00Z`)) / 86_400_000);
+  return days > STALE_AFTER_DAYS ? days : null;
+}
+
 export const COUNTRY_NOT_STATED = "Country not stated";
 export const TIMEZONE_CONFIRMED_LABEL = "Timezone confirmed by reviewer";
 export const TIMEZONE_ESTIMATED_LABEL = "Timezone estimated by AI";
