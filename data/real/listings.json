@@ -814,7 +814,8 @@
       "years": null,
       "experienceLevels": null,
       "otherRequirements": [
-        "You are also eligible if you have graduated within the last 6 months!"
+        "high school, college or university student at the time of the event",
+        "graduated within the last 6 months"
       ]
     },
     "teamSize": {
@@ -827,27 +828,32 @@
     "foodSupport": null,
     "travelSupport": "partial",
     "tags": [
-      "Web"
+      "Hardware"
     ],
     "beginnerFriendly": true,
     "sourceUrl": "https://www.conuhacks.io/",
     "sourceUrls": [
       "https://www.conuhacks.io/"
     ],
-    "lastVerified": "2026-12-04",
+    "lastVerified": "2026-12-13",
     "evidence": {
+      "teamSize": {
+        "quote": "teams of up to four students",
+        "sourceUrl": "https://www.conuhacks.io/",
+        "basis": "stated"
+      },
       "beginnerFriendly": {
         "quote": "If you are a passionate learner looking to build something cool, we want you to apply!",
         "sourceUrl": "https://www.conuhacks.io/",
-        "basis": "inferred"
+        "basis": "stated"
       },
       "eligibility.studentStatusRequired": {
-        "quote": "If you will be a high school, college or university student at the time of the event, do not hesitate to apply!",
+        "quote": "If you will be a high school, college or university student at the time of the event, do not hesitate to apply! You are also eligible if you have graduated within the last 6 months!",
         "sourceUrl": "https://www.conuhacks.io/",
         "basis": "stated"
       },
       "eligibility.otherRequirements": {
-        "quote": "You are also eligible if you have graduated within the last 6 months!",
+        "quote": "If you will be a high school, college or university student at the time of the event, do not hesitate to apply! You are also eligible if you have graduated within the last 6 months!",
         "sourceUrl": "https://www.conuhacks.io/",
         "basis": "stated"
       },
@@ -865,16 +871,11 @@
         "quote": "FEBRUARY 6-7, 2027",
         "sourceUrl": "https://www.conuhacks.io/",
         "basis": "stated"
-      },
-      "teamSize": {
-        "quote": "Teams can have up to four people.",
-        "sourceUrl": "https://www.conuhacks.io/",
-        "basis": "stated"
       }
     },
     "locationEstimate": {
       "basis": "estimated by AI",
-      "note": "The event is explicitly stated to take place at Concordia University in Montreal, QC, which uses the America/Toronto timezone."
+      "note": "The event is hosted at Concordia University in Montreal, Quebec, which operates in the America/Toronto timezone."
     },
     "id": "real-conuhacks-xi-2027-02-06",
     "timezone": "America/Toronto",
@@ -884,8 +885,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "The event is explicitly stated to take place at Concordia University in Montreal, QC, which uses the America/Toronto timezone.",
-      "confirmedOn": "2026-12-04"
+      "note": "The event is hosted at Concordia University in Montreal, Quebec, which operates in the America/Toronto timezone.",
+      "confirmedOn": "2026-12-13"
     }
   },
   {
