@@ -168,5 +168,40 @@
     "lastFetched": "2026-12-14T03:25:35.768Z",
     "outcome": "rejected",
     "supplementOf": "real-spartahack-12-2027-02-06"
+  },
+  "page:https://www.bearhacks.com/": {
+    "textHash": "9d5053d22d36f58433a53a3e28c08c4d403ff68107e8e324e57d6ba2218a5f64",
+    "lastFetched": "2026-12-14T03:28:30.528Z",
+    "outcome": "failed"
+  },
+  "page:https://cuhacking.ca/": {
+    "textHash": "6fc266c72a74b87c676e11c741adbf19c4ec9a3f276105e8aad7ecf2c767618d",
+    "lastFetched": "2026-12-14T03:28:33.512Z",
+    "outcome": "rejected"
+  },
+  "page:https://nwhacks.io/": {
+    "textHash": "56f37cb95e5d5fb83c71fde8e1dc2c2837031054e7fe35ceab87cbe4504e3e0d",
+    "lastFetched": "2026-12-14T03:28:39.329Z",
+    "outcome": "failed"
+  },
+  "page:https://hackathon.cornell.edu/digitalag": {
+    "textHash": "9cbeaeeab28e31175388643e2df43e7cb34a224747f1f34736a56d301c3b51a3",
+    "lastFetched": "2026-12-14T03:28:43.183Z",
+    "outcome": "rejected"
+  },
+  "page:https://tartanhacks.com/": {
+    "textHash": "03618a4376292ef7822c9eebc2263b0c0f82604b72dcdf4f57b1658de44dd31a",
+    "lastFetched": "2026-12-14T03:28:49.208Z",
+    "outcome": "failed"
+  },
+  "page:https://guides.library.cmu.edu/hackathon": {
+    "textHash": "96ea38f747ecf53a1a734390d9865fbe7ceb63c4f5173991ebe3c0ad06772275",
+    "lastFetched": "2026-12-14T03:28:52.155Z",
+    "outcome": "rejected"
+  },
+  "page:https://experienceventures.ca/national-hackathon-2027/": {
+    "textHash": "8905aeafcd6600417ab6bde2f6defce0bdca5e3b1fc775a684b032385844e900",
+    "lastFetched": "2026-12-14T03:28:56.679Z",
+    "outcome": "rejected"
   }
 }
