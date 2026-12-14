@@ -1173,5 +1173,99 @@
       "note": "The event explicitly states it is held at Concordia University's downtown Montréal campus in Canada.",
       "confirmedOn": "2026-12-04"
     }
+  },
+  {
+    "name": "uOttaHack Hackathon",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "uOttaHack is Ottawa’s largest hackathon, bringing together creative minds to build, learn, and connect.",
+    "officialUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "Learning Crossroads (CRX)",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": false,
+      "universities": "any",
+      "programs": "any",
+      "years": "any",
+      "experienceLevels": "any",
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+    "sourceUrls": [
+      "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon"
+    ],
+    "lastVerified": "2026-12-04",
+    "evidence": {
+      "location": {
+        "quote": "Learning Crossroads (CRX)",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "First time attending a hackathon? No previous experience? No problem!",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Everyone is welcome, regardless of their background or skill level.",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      },
+      "eligibility.universities": {
+        "quote": "Everyone is welcome, regardless of their background or skill level.",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      },
+      "eligibility.programs": {
+        "quote": "Everyone is welcome, regardless of their background or skill level.",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      },
+      "eligibility.years": {
+        "quote": "Everyone is welcome, regardless of their background or skill level.",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "First time attending a hackathon? No previous experience? No problem! Everyone is welcome, regardless of their background or skill level.",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Jan 15, 2027",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Jan 17, 2027",
+        "sourceUrl": "https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon",
+        "basis": "stated"
+      }
+    },
+    "id": "real-uottahack-hackathon-2027-01-15",
+    "timezone": "America/Toronto",
+    "start": "2027-01-15T00:00:00-05:00",
+    "end": "2027-01-17T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "uOttaHack is hosted by the University of Ottawa in Ottawa, Ontario.",
+      "confirmedOn": "2026-12-04"
+    }
   }
 ]

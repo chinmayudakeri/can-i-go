@@ -121,5 +121,11 @@
     "lastFetched": "2026-12-04T17:35:41.291Z",
     "outcome": "approved",
     "listingId": "real-hack-2027-03-27"
+  },
+  "page:https://www.uottawa.ca/faculty-engineering/events-all/uottahack-hackathon": {
+    "textHash": "9cfbaa0d3dbb0497632828c21d9e76865f06d1fde0d6ff571154d6ce265aa013",
+    "lastFetched": "2026-12-04T17:35:48.780Z",
+    "outcome": "approved",
+    "listingId": "real-uottahack-hackathon-2027-01-15"
   }
 }
