@@ -210,6 +210,13 @@
     "lastFetched": "2026-12-14T03:28:56.679Z",
     "outcome": "rejected"
   },
+  "page:https://hackcanada.org/#details": {
+    "textHash": "d4043b8a07e2e41faefe1e538f60c3dc41ac17f61a94cbe478f98ac9c2d35621",
+    "lastFetched": "2026-12-14T03:30:34.552Z",
+    "outcome": "approved",
+    "listingId": "real-hack-canada-2027-01-08",
+    "supplementOf": "real-hack-canada-2027-01-08"
+  },
   "page:https://www.hackville.io/": {
     "textHash": "edc8bb95b40c7682c81716ad5ca4d359cf12c75a73f0de6f21ba370f51457386",
     "lastFetched": "2026-12-14T03:30:42.789Z",

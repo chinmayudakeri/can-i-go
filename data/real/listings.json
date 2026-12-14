@@ -283,7 +283,7 @@
     "name": "Hack Canada 2027",
     "organizer": "Unknown",
     "type": "hackathon",
-    "description": "No description stated by the source.",
+    "description": "Hack Canada is a hackathon that brings together some of the most talented hackers from universities across Canada. We partner with student clubs across the country and offer travel reimbursement to make it easier for students from different campuses to join us.",
     "officialUrl": "https://hackcanada.org/",
     "applyUrl": "https://app.hackcanada.org/apply",
     "format": "in-person",
@@ -297,11 +297,14 @@
       "studentStatusRequired": true,
       "universities": "any",
       "programs": null,
-      "years": null,
+      "years": "any",
       "experienceLevels": "any",
       "otherRequirements": null
     },
-    "teamSize": null,
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
     "registrationFee": {
       "amount": 0,
       "currency": "CAD"
@@ -362,14 +365,29 @@
         "quote": "January 8-10, 2027",
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "eligibility.years": {
+        "quote": "Any student in high school or university.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "Apply at app.hackcanada.org by December 7.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
       }
     },
     "id": "real-hack-canada-2027-01-08",
     "timezone": "America/Toronto",
     "start": "2027-01-08T00:00:00-05:00",
     "end": "2027-01-10T23:59:59-05:00",
-    "applicationDeadline": null,
-    "exactCutoffUnknown": false,
+    "applicationDeadline": "2026-12-07T23:59:59-05:00",
+    "exactCutoffUnknown": true,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
       "note": "The event explicitly states it is held at the University of Toronto in Toronto, Ontario.",
