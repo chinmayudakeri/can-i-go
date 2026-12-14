@@ -1744,5 +1744,72 @@
       "note": "DataHacks 2027 is organized by DS3 at UC San Diego, which is located in La Jolla, California.",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "SyntaxHacks 2026",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "A free, fully online hackathon for high school and college students. Build a real piece of software in any language, solo or as a team, and ship a working link.",
+    "officialUrl": "https://www.syntaxhacks.org/",
+    "applyUrl": null,
+    "format": "online",
+    "location": null,
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://www.syntaxhacks.org/",
+    "sourceUrls": [
+      "https://www.syntaxhacks.org/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "eligibility.studentStatusRequired": {
+        "quote": "for high school and college students",
+        "sourceUrl": "https://www.syntaxhacks.org/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "SyntaxHacks 2026 is a free, fully online hackathon",
+        "sourceUrl": "https://www.syntaxhacks.org/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Dec 14, 2026 – Jan 17, 2027",
+        "sourceUrl": "https://www.syntaxhacks.org/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Dec 14, 2026 – Jan 17, 2027",
+        "sourceUrl": "https://www.syntaxhacks.org/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-syntaxhacks-2026-12-14",
+    "timezone": "America/New_York",
+    "start": "2026-12-14T00:00:00-05:00",
+    "end": "2027-01-17T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The event is fully online and uses an offset of -05:00, which corresponds to Eastern Standard Time (America/New_York).",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]

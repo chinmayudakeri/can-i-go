@@ -305,9 +305,10 @@
     "supplementOf": "real-calgaryhacks-2027-02-13"
   },
   "page:https://www.syntaxhacks.org/": {
-    "textHash": "afa200c9cd1756fc5e27da8c52521fb78645c6669945e33103bc2515a852974e",
-    "lastFetched": "2026-12-14T03:33:13.159Z",
-    "outcome": "failed"
+    "textHash": "5554e616992c6b4325ee539cd110ba65c97a1e88442d5e5b5cf45baf023472c3",
+    "lastFetched": "2026-12-14T03:36:47.621Z",
+    "outcome": "approved",
+    "listingId": "real-syntaxhacks-2026-12-14"
   },
   "page:https://treehacks.com/": {
     "textHash": "e4129a6fce3b5509cf351d9ab1e73c9722997f2cd365a674e7c8c6dfc24f93ea",
