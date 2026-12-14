@@ -26,6 +26,8 @@ export function createGuardedFetch(deps: GuardedFetchDeps = {}): GuardedFetch {
   return (url, purpose) =>
     safeFetch(url, {
       transport: deps.transport,
+      // A huge event page (inline images or scripts) is read up to the cap; feeds and robots.txt must be whole.
+      truncate: purpose === "page",
       beforeRequest: async (u) => {
         const policy = checkSitePolicy(u, purpose);
         if (!policy.allowed) throw new BlockedError(`${u.hostname}: ${policy.reason}`);
