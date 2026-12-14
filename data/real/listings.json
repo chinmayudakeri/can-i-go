@@ -1574,5 +1574,112 @@
       "note": "CalgaryHacks is hosted by the University of Calgary in Calgary, Alberta, which uses the America/Edmonton timezone.",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "TreeHacks 2027",
+    "organizer": "Stanford",
+    "type": "hackathon",
+    "description": "TreeHacks is Stanford's premier hackathon. We fly out the world's most talented builders to Stanford, where they create products that tackle humanity's toughest challenges in just 36 hours.",
+    "officialUrl": "https://treehacks.com/",
+    "applyUrl": "https://trunk.treehacks.com/",
+    "format": "in-person",
+    "location": {
+      "venue": "Stanford's campus",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": "any",
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "Every TreeHacks applicant must agree to this Code of Conduct to be considered for admission."
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": "full",
+    "tags": [
+      "Hardware",
+      "Web"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://treehacks.com/",
+    "sourceUrls": [
+      "https://treehacks.com/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "location": {
+        "quote": "At TreeHacks, for 36 hours (February 12th to 14th) on Stanford's campus",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "We provide beginner-friendly workshops and mentors to help you build something you can be proud of.",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "TreeHacks applications are open to any enrolled college student (undergrad or grad) from all over the world.",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "eligibility.universities": {
+        "quote": "TreeHacks applications are open to any enrolled college student (undergrad or grad) from all over the world.",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Every TreeHacks applicant must agree to this Code of Conduct to be considered for admission.",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "TreeHacks is free for all admitted hackers!",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "We cover flights (regional caps), food, and swag for all hackers",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "We cover flights (regional caps), food, and swag for all hackers",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Feb 12 - 14 · 2027",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Feb 12 - 14 · 2027",
+        "sourceUrl": "https://treehacks.com/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-treehacks-2027-02-12",
+    "timezone": "America/Los_Angeles",
+    "start": "2027-02-12T00:00:00-08:00",
+    "end": "2027-02-14T23:59:59-08:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "TreeHacks is explicitly stated to be held at Stanford University in Stanford, California.",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]

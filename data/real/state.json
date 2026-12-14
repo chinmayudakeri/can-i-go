@@ -309,6 +309,12 @@
     "lastFetched": "2026-12-14T03:33:13.159Z",
     "outcome": "failed"
   },
+  "page:https://treehacks.com/": {
+    "textHash": "e4129a6fce3b5509cf351d9ab1e73c9722997f2cd365a674e7c8c6dfc24f93ea",
+    "lastFetched": "2026-12-14T03:33:16.585Z",
+    "outcome": "approved",
+    "listingId": "real-treehacks-2027-02-12"
+  },
   "page:https://www.sfhacks.io/": {
     "textHash": "e5c9f3589feff54348fbefb88c5a0e14660f53523e147f78ddd4715fb41045e1",
     "lastFetched": "2026-12-14T03:33:28.116Z",
