@@ -17,7 +17,7 @@
   },
   "page:https://uofthacks.com/": {
     "textHash": "719399a4ba208d097d05b1aad6d5306ee31c686662a2398814a5e4399e038360",
-    "lastFetched": "2026-11-30T05:16:23.612Z",
+    "lastFetched": "2026-12-14T02:51:06.978Z",
     "outcome": "failed"
   },
   "page:https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026": {
@@ -61,8 +61,8 @@
     "listingId": "real-hack-ville-2027-01-23"
   },
   "page:https://ellehacks.com/": {
-    "textHash": "557a1bf40436bcc199c3bb02eb7ca7f27aeefbbcaaeb2814dcd8708e370c0e79",
-    "lastFetched": "2026-11-30T19:06:03.421Z",
+    "textHash": "c1f75fd2405e4cc63ad3410f4875888003b51d298ef07ed875230794c461d490",
+    "lastFetched": "2026-12-14T02:51:07.339Z",
     "outcome": "failed"
   },
   "page:https://hackbu.org/": {
@@ -84,7 +84,7 @@
   },
   "page:https://hackathon.utra.ca/": {
     "textHash": "6919eb8856b923fa2ba77068d6c1cfef6ee7c0eeb98fa5328c62b181a11d20aa",
-    "lastFetched": "2026-12-04T17:32:46.184Z",
+    "lastFetched": "2026-12-14T02:51:17.665Z",
     "outcome": "failed"
   },
   "page:https://www.conuhacks.io/": {
@@ -112,8 +112,8 @@
     "listingId": "real-infrahacks-2027-03-20"
   },
   "page:https://genaigenesis.ca/": {
-    "textHash": "4b2313db8c12679138aea7c45e476a6392405df3b6480685e749597513bf4935",
-    "lastFetched": "2026-12-04T17:35:25.543Z",
+    "textHash": "8f5bf9786ea3edf884576545fef5b3654e46e09fa615749309ad126f7f96bb85",
+    "lastFetched": "2026-12-14T02:51:17.891Z",
     "outcome": "failed"
   },
   "page:https://www.athackctf.com/": {
