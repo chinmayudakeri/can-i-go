@@ -161,6 +161,10 @@ describe("safeFetch", () => {
       status: 404,
     });
     await expect(safeFetch("https://example.org/", { transport: async () => ok("x".repeat(20)), maxBytes: 10 })).rejects.toThrow(FetchError);
+    const cut = await safeFetch("https://example.org/", { transport: async () => ok("x".repeat(20)), maxBytes: 10, truncate: true });
+    expect(cut).toMatchObject({ text: "x".repeat(10), truncated: true });
+    const whole = await safeFetch("https://example.org/", { transport: async () => ok("x".repeat(5)), maxBytes: 10, truncate: true });
+    expect(whole.truncated).toBeUndefined();
     await expect(safeFetch("https://example.org/", { transport: async () => ok("MZ", "application/octet-stream") })).rejects.toThrow(
       /content type/,
     );

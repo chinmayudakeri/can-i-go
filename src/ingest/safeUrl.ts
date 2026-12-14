@@ -177,18 +177,22 @@ export interface TransportResponse {
   status: number;
   headers: Record<string, string | undefined>;
   body: Buffer;
+  /** The body stopped at maxBytes (only with `truncate`). */
+  truncated?: boolean;
 }
 export interface TransportOptions {
   timeoutMs: number;
   maxBytes: number;
   headers: Record<string, string>;
+  /** Over maxBytes: keep the first maxBytes and stop reading, instead of failing. */
+  truncate?: boolean;
 }
 export type Transport = (url: URL, options: TransportOptions) => Promise<TransportResponse>;
 
 /** Real network transport: node:http(s) with the safe lookup, a size cap and a hard timeout. */
 export function createNodeTransport(resolve?: Resolver): Transport {
   const lookup = createSafeLookup(resolve);
-  return (url, { timeoutMs, maxBytes, headers }) =>
+  return (url, { timeoutMs, maxBytes, headers, truncate = false }) =>
     new Promise((resolvePromise, reject) => {
       const mod = url.protocol === "https:" ? https : http;
       const req = mod.request(
@@ -197,16 +201,34 @@ export function createNodeTransport(resolve?: Resolver): Transport {
         (res) => {
           const chunks: Buffer[] = [];
           let size = 0;
-          res.on("data", (chunk: Buffer) => {
-            size += chunk.length;
-            if (size > maxBytes) req.destroy(new FetchError(`response is larger than ${maxBytes} bytes`));
-            else chunks.push(chunk);
-          });
-          res.on("end", () => {
-            clearTimeout(timer);
+          let done = false;
+          const flatHeaders = () => {
             const flat: Record<string, string | undefined> = {};
             for (const [k, v] of Object.entries(res.headers)) flat[k] = Array.isArray(v) ? v.join(", ") : v;
-            resolvePromise({ status: res.statusCode ?? 0, headers: flat, body: Buffer.concat(chunks) });
+            return flat;
+          };
+          res.on("data", (chunk: Buffer) => {
+            if (done) return;
+            size += chunk.length;
+            if (size <= maxBytes) {
+              chunks.push(chunk);
+              return;
+            }
+            if (!truncate) {
+              req.destroy(new FetchError(`response is larger than ${maxBytes} bytes`));
+              return;
+            }
+            // Keep exactly maxBytes, then stop downloading.
+            chunks.push(chunk.subarray(0, chunk.length - (size - maxBytes)));
+            done = true;
+            clearTimeout(timer);
+            resolvePromise({ status: res.statusCode ?? 0, headers: flatHeaders(), body: Buffer.concat(chunks), truncated: true });
+            req.destroy();
+          });
+          res.on("end", () => {
+            if (done) return;
+            clearTimeout(timer);
+            resolvePromise({ status: res.statusCode ?? 0, headers: flatHeaders(), body: Buffer.concat(chunks) });
           });
           res.on("error", reject);
         },
@@ -240,6 +262,8 @@ export interface SafeFetchOptions {
   maxBytes?: number;
   /** `null` accepts any content type. */
   allowedContentTypes?: string[] | null;
+  /** Use the first maxBytes of a larger response instead of failing (event pages only; never feeds or robots.txt). */
+  truncate?: boolean;
   now?: () => Date;
 }
 
@@ -250,6 +274,8 @@ export interface FetchResult {
   contentType: string;
   text: string;
   fetchedAt: string;
+  /** Only the first maxBytes were read. */
+  truncated?: boolean;
 }
 
 let defaultTransport: Transport | null = null;
@@ -262,6 +288,7 @@ export async function safeFetch(rawUrl: string, options: SafeFetchOptions = {}):
     timeoutMs = 15_000,
     maxBytes = 2_000_000,
     allowedContentTypes = DEFAULT_CONTENT_TYPES,
+    truncate = false,
     now = () => new Date(),
   } = options;
   const headers = {
@@ -274,7 +301,7 @@ export async function safeFetch(rawUrl: string, options: SafeFetchOptions = {}):
   for (let hop = 0; ; hop++) {
     const url = parseSafeUrl(current);
     await beforeRequest?.(url);
-    const res = await transport(url, { timeoutMs, maxBytes, headers });
+    const res = await transport(url, { timeoutMs, maxBytes, headers, truncate });
 
     if (res.status >= 300 && res.status < 400 && res.headers.location) {
       if (hop >= maxRedirects) throw new FetchError(`too many redirects (more than ${maxRedirects})`, res.status);
@@ -282,14 +309,16 @@ export async function safeFetch(rawUrl: string, options: SafeFetchOptions = {}):
       continue;
     }
     if (res.status < 200 || res.status >= 300) throw new FetchError(`HTTP ${res.status} for ${url.href}`, res.status);
-    if (res.body.length > maxBytes) throw new FetchError(`response is larger than ${maxBytes} bytes`);
+    const body = truncate && res.body.length > maxBytes ? res.body.subarray(0, maxBytes) : res.body;
+    if (body.length > maxBytes) throw new FetchError(`response is larger than ${maxBytes} bytes`);
+    const truncated = Boolean(res.truncated) || body !== res.body;
 
     const contentTypeHeader = res.headers["content-type"] ?? "";
     const contentType = contentTypeHeader.split(";")[0].trim().toLowerCase();
     if (allowedContentTypes && !allowedContentTypes.includes(contentType)) {
       throw new FetchError(`unsupported content type "${contentType || "none"}" for ${url.href}`);
     }
-    return { url: url.href, status: res.status, contentType, text: decode(res.body, contentTypeHeader), fetchedAt: now().toISOString() };
+    return { url: url.href, status: res.status, contentType, text: decode(body, contentTypeHeader), fetchedAt: now().toISOString(), ...(truncated ? { truncated } : {}) };
   }
 }
 
