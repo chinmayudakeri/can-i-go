@@ -90,7 +90,12 @@ function ProfileForm({
         <legend>Studies</legend>
         <label className="field">
           <span>University</span>
-          <input value={draft.university} onChange={(e) => set("university", e.target.value)} autoComplete="organization" />
+          <input value={draft.university} onChange={(e) => set("university", e.target.value)} autoComplete="organization" list="university-suggestions" />
+          <datalist id="university-suggestions">
+            {UNIVERSITY_SUGGESTIONS.map((u) => (
+              <option key={u} value={u} />
+            ))}
+          </datalist>
         </label>
         <label className="field">
           <span>Program</span>
@@ -280,3 +285,27 @@ function ProfileForm({
     </form>
   );
 }
+
+/** Suggestions only (the field stays free text): consistent names make university rules easier to match. */
+const UNIVERSITY_SUGGESTIONS = [
+  "University of Waterloo",
+  "Wilfrid Laurier University",
+  "Conestoga College",
+  "University of Guelph",
+  "University of Toronto",
+  "Toronto Metropolitan University",
+  "York University",
+  "McMaster University",
+  "Western University",
+  "Queen's University",
+  "University of Ottawa",
+  "Carleton University",
+  "Ontario Tech University",
+  "Sheridan College",
+  "Humber Polytechnic",
+  "McGill University",
+  "Concordia University",
+  "University of British Columbia",
+  "University of Calgary",
+  "University of Alberta",
+];
