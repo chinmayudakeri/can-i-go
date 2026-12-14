@@ -598,7 +598,7 @@
     "name": "HackBU 2027",
     "organizer": "HackBU",
     "type": "hackathon",
-    "description": "Over about 24 hours, teams take an idea and turn it into a web app, a mobile app or a hardware project — whatever they can make in the time.",
+    "description": "HackBU is Binghamton University’s annual hackathon. Over about 24 hours, teams take an idea and turn it into a web app, a mobile app or a hardware project — whatever they can make in the time.",
     "officialUrl": "https://hackbu.org/",
     "applyUrl": "https://hackbu.org/register",
     "format": "in-person",
@@ -614,7 +614,9 @@
       "programs": null,
       "years": null,
       "experienceLevels": "any",
-      "otherRequirements": null
+      "otherRequirements": [
+        "Have your resume ready — the form asks for one, as a PDF or Word file up to 5 MB."
+      ]
     },
     "teamSize": {
       "min": 1,
@@ -634,10 +636,10 @@
       "https://hackbu.org/",
       "https://hackbu.org/register"
     ],
-    "lastVerified": "2026-11-30",
+    "lastVerified": "2026-12-13",
     "evidence": {
       "beginnerFriendly": {
-        "quote": "You don’t need any experience to come.",
+        "quote": "No experience required",
         "sourceUrl": "https://hackbu.org/",
         "basis": "stated"
       },
@@ -647,7 +649,12 @@
         "basis": "stated"
       },
       "eligibility.experienceLevels": {
-        "quote": "No experience required.",
+        "quote": "No experience required",
+        "sourceUrl": "https://hackbu.org/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Have your resume ready — the form asks for one, as a PDF or Word file up to 5 MB.",
         "sourceUrl": "https://hackbu.org/",
         "basis": "stated"
       },
@@ -672,6 +679,10 @@
         "basis": "stated"
       }
     },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The event explicitly lists its location as the University Union at Binghamton University in Vestal, NY."
+    },
     "id": "real-hackbu-2027-01-30",
     "timezone": "America/New_York",
     "start": "2027-01-30T00:00:00-05:00",
@@ -680,12 +691,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "HackBU is hosted at Binghamton University, located in Vestal, NY, which is in the Eastern Time zone.",
-      "confirmedOn": "2026-11-30"
-    },
-    "locationEstimate": {
-      "basis": "estimated by AI",
-      "note": "The event explicitly lists the University Union at Binghamton University in Vestal, NY as the venue."
+      "note": "The event explicitly lists its location as the University Union at Binghamton University in Vestal, NY.",
+      "confirmedOn": "2026-12-13"
     }
   },
   {
