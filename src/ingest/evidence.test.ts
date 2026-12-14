@@ -4,6 +4,7 @@ import {
   checkLocation,
   checkMoney,
   checkPrograms,
+  checkSupport,
   checkTeamSize,
   checkTimeZone,
   checkUrlInText,
@@ -76,6 +77,24 @@ describe("verifyField", () => {
     expect(ok).toMatchObject({ status: "kept", value: "2026-11-01T23:59" });
     const wrong = verifyField("applicationDeadline", field("2026-11-02", quote), { text: PAGE, check: (v, q) => checkDate(v, q, yearContext) });
     expect(wrong).toMatchObject({ status: "discarded", reason: expect.stringMatching(/does not state 2026-11-02/) });
+  });
+});
+
+describe("checkSupport", () => {
+  const levels = ["full", "partial", "none"] as const;
+  it("needs a quote about that kind of support", () => {
+    expect(checkSupport("food", levels)("full", "All meals are provided.").ok).toBe(true);
+    expect(checkSupport("lodging", levels)("full", "All meals are provided.").ok).toBe(false);
+    expect(checkSupport("travel", levels)("partial", "Travel reimbursements up to $50 are available.").ok).toBe(true);
+    expect(checkSupport("travel", levels)("partial", "Free swag for everyone!").ok).toBe(false);
+  });
+  it("needs negative wording for none", () => {
+    expect(checkSupport("lodging", levels)("none", "We do not provide overnight accommodation.").ok).toBe(true);
+    expect(checkSupport("lodging", levels)("none", "We don't offer hotels.").ok).toBe(true);
+    expect(checkSupport("lodging", levels)("none", "Accommodation details coming soon.").ok).toBe(false);
+  });
+  it("refuses values outside the list", () => {
+    expect(checkSupport("food", levels)("some" as "full", "Meals provided.").ok).toBe(false);
   });
 });
 

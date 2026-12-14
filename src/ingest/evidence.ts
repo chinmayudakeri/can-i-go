@@ -278,6 +278,26 @@ export function checkOneOf<T extends string>(allowed: readonly T[]) {
     allowed.includes(value) ? { ok: true, value } : { ok: false, reason: `"${String(value)}" is not one of ${allowed.join(", ")}` };
 }
 
+const SUPPORT_TOPICS = {
+  food: /\b(food|foods|meals?|snacks?|breakfast|lunch|dinner|catering|catered|eat|drinks?)\b/i,
+  lodging: /\b(lodging|accommodations?|hotels?|housing|overnight|sleep(ing)?|stay|hostel)\b/i,
+  travel: /\b(travel|reimburse(d|ments?)?|bus(es)?|transport(ation)?|flights?|airfare|mileage|gas|shuttle|train)\b/i,
+};
+const NEGATION = /\b(no|not|none|without|excluded?|unable|cannot)\b|n['’]t\b/i;
+
+/**
+ * Food, lodging and travel support: the quote must be about that topic, and "none" needs negative
+ * wording ("we do not provide accommodation"). A quote about one kind of support can't set another.
+ */
+export function checkSupport<T extends string>(topic: keyof typeof SUPPORT_TOPICS, allowed: readonly T[]) {
+  return (value: T, quote: string): Check<T> => {
+    if (!allowed.includes(value)) return { ok: false, reason: `"${String(value)}" is not one of ${allowed.join(", ")}` };
+    if (!SUPPORT_TOPICS[topic].test(quote)) return { ok: false, reason: `quote is not about ${topic}` };
+    if (value === ("none" as T) && !NEGATION.test(quote)) return { ok: false, reason: "quote does not say it isn't provided" };
+    return { ok: true, value };
+  };
+}
+
 export function checkBoolean(value: boolean): Check<boolean> {
   return typeof value === "boolean" ? { ok: true, value } : { ok: false, reason: "must be true or false" };
 }
