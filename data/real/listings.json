@@ -707,7 +707,7 @@
       "venue": "MSU STEM Building",
       "city": "East Lansing",
       "region": "Michigan",
-      "country": "United States"
+      "country": "USA"
     },
     "eligibility": {
       "studentStatusRequired": true,
@@ -734,10 +734,10 @@
     "sourceUrls": [
       "https://www.spartahack.com/"
     ],
-    "lastVerified": "2026-11-30",
+    "lastVerified": "2026-12-13",
     "evidence": {
       "beginnerFriendly": {
-        "quote": "SpartaHack welcomes first-time hackers",
+        "quote": "SpartaHack welcomes first-time hackers, designers, builders, storytellers, and experienced developers.",
         "sourceUrl": "https://www.spartahack.com/",
         "basis": "stated"
       },
@@ -772,10 +772,14 @@
         "basis": "stated"
       },
       "applicationDeadline": {
-        "quote": "Submit your application by November 29, 2026, at 11:59 p.m. Eastern Time",
+        "quote": "Submit your application by November 29, 2026, at 11:59 p.m. Eastern Time for:",
         "sourceUrl": "https://www.spartahack.com/",
         "basis": "stated"
       }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The event explicitly states it is held at the MSU STEM Building in East Lansing, Michigan."
     },
     "id": "real-spartahack-12-2027-02-06",
     "timezone": "America/Detroit",
@@ -785,12 +789,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "SpartaHack is hosted at Michigan State University in East Lansing, Michigan.",
-      "confirmedOn": "2026-11-30"
-    },
-    "locationEstimate": {
-      "basis": "estimated by AI",
-      "note": "The event is hosted at the MSU STEM Building in East Lansing, Michigan, which is in the America/Detroit IANA timezone."
+      "note": "The event explicitly states it is held at the MSU STEM Building in East Lansing, Michigan.",
+      "confirmedOn": "2026-12-13"
     }
   },
   {
