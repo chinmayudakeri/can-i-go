@@ -209,5 +209,29 @@
     "textHash": "8905aeafcd6600417ab6bde2f6defce0bdca5e3b1fc775a684b032385844e900",
     "lastFetched": "2026-12-14T03:28:56.679Z",
     "outcome": "rejected"
+  },
+  "page:https://www.hackville.io/": {
+    "textHash": "edc8bb95b40c7682c81716ad5ca4d359cf12c75a73f0de6f21ba370f51457386",
+    "lastFetched": "2026-12-14T03:30:42.789Z",
+    "outcome": "failed",
+    "supplementOf": "real-hack-ville-2027-01-23"
+  },
+  "page:https://www.spartahack.com/#details": {
+    "textHash": "d28e66e24090605231a95873ac8c8c568f9c820ee890f5595291aa95fb7a9157",
+    "lastFetched": "2026-12-14T03:30:52.245Z",
+    "outcome": "failed",
+    "supplementOf": "real-spartahack-12-2027-02-06"
+  },
+  "page:https://makeuoft.ca/": {
+    "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
+    "lastFetched": "2026-12-14T03:31:19.329Z",
+    "outcome": "rejected",
+    "supplementOf": "real-makeuoft-2027-02-13"
+  },
+  "page:https://calgaryhacks.ca/#details": {
+    "textHash": "798efb03624e9c4c8b7d7ce167baae0f74912c857173c8715183f4b850017c61",
+    "lastFetched": "2026-12-14T03:31:27.997Z",
+    "outcome": "failed",
+    "supplementOf": "real-calgaryhacks-2027-02-13"
   }
 }
