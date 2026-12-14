@@ -13,6 +13,9 @@ import { extractSupplement } from "./supplement";
 import { NEEDS_REVIEWER_TIMEZONE } from "./timezoneDraft";
 import type { FieldReport, PendingRecord } from "./types";
 
+/** State key suffix for a listing's own page read again as a details page. */
+export const DETAILS_KEY_SUFFIX = "#details";
+
 export interface IngestOptions {
   adapters: SourceAdapter[];
   provider: ExtractionProvider;
@@ -113,7 +116,11 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
     }
     log(`${adapter.name}: ${docs.length} document(s)`);
 
-    for (const doc of docs) {
+    for (const fetched of docs) {
+      // `--for <id>` on the listing's own page: tracked under its own key, so the page's main record
+      // (approved, re-verified on later runs) is left as it is.
+      const ownPage = options.supplementFor && state[fetched.itemKey]?.listingId === options.supplementFor && !state[fetched.itemKey]?.supplementOf;
+      const doc = ownPage ? { ...fetched, itemKey: `${fetched.itemKey}${DETAILS_KEY_SUFFIX}` } : fetched;
       report.documents++;
       const textHash = hashText(doc.text);
       const prev = state[doc.itemKey];

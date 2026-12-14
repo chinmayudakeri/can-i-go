@@ -358,6 +358,15 @@ Lodging: we do not provide overnight accommodation.`;
     expect(changed.rejected[0].reason).toMatch(/nothing/);
   });
 
+  it("re-reads the listing's own page as a details page without touching its main record", async () => {
+    const listing = await approvedListing();
+    const before = (await store.readState())[makeDoc().itemKey];
+    const report = await runIngest({ adapters: [fakeAdapter([makeDoc()])], provider: good(), store, supplementFor: listing.id, sleep: noSleep });
+    expect(report.skippedUnchanged).toBe(0);
+    expect((await store.readState())[makeDoc().itemKey]).toEqual(before);
+    expect((await store.readState())[`${makeDoc().itemKey}#details`]).toMatchObject({ supplementOf: listing.id });
+  });
+
   it("fails clearly when the listing id doesn't exist", async () => {
     const report = await runIngest({ adapters: [fakeAdapter([faqDoc()])], provider: faqProvider(), store, supplementFor: "real-nope", sleep: noSleep });
     expect(report.failed[0].reason).toMatch(/no reviewed listing/);
