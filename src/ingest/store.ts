@@ -73,6 +73,23 @@ function validateState(raw: unknown, file: string): IngestState {
   return raw as IngestState;
 }
 
+const isPlainObject = (v: unknown) => typeof v === "object" && v !== null && !Array.isArray(v);
+
+/** Shape only: approving re-validates the patched listing as a real listing. */
+function isSupplementPatch(p: unknown): boolean {
+  const s = p as Record<string, unknown>;
+  return (
+    isPlainObject(p) &&
+    typeof s.listingId === "string" &&
+    typeof s.sourceUrl === "string" &&
+    Array.isArray(s.filled) &&
+    s.filled.every((x) => typeof x === "string") &&
+    isPlainObject(s.fill) &&
+    isPlainObject(s.eligibility) &&
+    isPlainObject(s.evidence)
+  );
+}
+
 function validatePending(raw: unknown, file: string): PendingRecord[] {
   if (!Array.isArray(raw)) throw new StoreError(`${file}: expected an array`);
   for (const [i, r] of raw.entries()) {
@@ -83,7 +100,8 @@ function validatePending(raw: unknown, file: string): PendingRecord[] {
       typeof rec.textHash === "string" &&
       typeof rec.fetchedAt === "string" &&
       Array.isArray(rec.fields) &&
-      (rec.updateOf === null || typeof rec.updateOf === "string");
+      (rec.updateOf === null || typeof rec.updateOf === "string") &&
+      (rec.supplement === undefined || isSupplementPatch(rec.supplement));
     if (!ok) throw new StoreError(`${file}[${i}]: malformed pending record`);
   }
   // Validated one by one: two sources may propose the same event (same id) until review merges them.

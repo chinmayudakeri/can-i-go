@@ -1,5 +1,6 @@
 import type { Opportunity } from "@/lib/types";
 import type { Basis } from "./evidence";
+import type { SupplementPatch } from "./supplement";
 import type { NEEDS_REVIEWER_TIMEZONE, TimezoneDraft } from "./timezoneDraft";
 
 export const DERIVED_FROM_LOCATION = "derived from stated location";
@@ -26,6 +27,8 @@ interface PendingBase {
   fields: FieldReport[];
   /** Id of the existing listing this would update, or null if it's new. */
   updateOf: string | null;
+  /** A details page: approving applies only this patch, to the listing as it is then (see supplement.ts). */
+  supplement?: SupplementPatch;
 }
 
 /** An extracted, validated record waiting for human review. */
@@ -43,6 +46,8 @@ export interface ItemState {
   lastFetched: string;
   outcome: ItemOutcome;
   listingId?: string;
+  /** A details page for this listing id: re-read as one on later runs, and never re-verifies the listing's dates. */
+  supplementOf?: string;
 }
 
 export type IngestState = Record<string, ItemState>;
