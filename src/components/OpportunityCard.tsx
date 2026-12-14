@@ -17,6 +17,7 @@ export function OpportunityCard({
   feasibility,
   saved,
   onToggleSave,
+  hasProfile = true,
 }: {
   item: FeedItem;
   now: Date;
@@ -24,6 +25,8 @@ export function OpportunityCard({
   feasibility: OpportunityFeasibility | null | "off";
   saved: boolean;
   onToggleSave: () => string | null;
+  /** Without a profile, "Needs confirmation" would be on every card; the page asks for a profile instead. */
+  hasProfile?: boolean;
 }) {
   const { opportunity: o, eligibility, deadline, costs, relevance } = item;
   const href = `/events/${encodeURIComponent(o.id)}`;
@@ -48,10 +51,12 @@ export function OpportunityCard({
         </p>
       </header>
 
-      <section className="card-row" aria-label="Eligibility">
-        <EligibilityBadge status={eligibility.status} />
-        {flagged.length > 0 && <span className="muted small">{flagged.map((c) => c.label).join(", ")}</span>}
-      </section>
+      {(hasProfile || eligibility.status !== "needs-confirmation") && (
+        <section className="card-row" aria-label="Eligibility">
+          <EligibilityBadge status={eligibility.status} />
+          {flagged.length > 0 && <span className="muted small">{flagged.map((c) => c.label).join(", ")}</span>}
+        </section>
+      )}
 
       <div className="card-facts">
         <DeadlineText deadline={deadline} opportunity={o} now={now} />
