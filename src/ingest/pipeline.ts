@@ -9,6 +9,8 @@ import { ProviderError, type ExtractionProvider } from "./extract/types";
 import { hashText } from "./hash";
 import type { Store } from "./store";
 import { waterlooDate } from "./time";
+import { carryForward } from "./carryForward";
+import { prepareText } from "./extract/prompt";
 import { extractSupplement } from "./supplement";
 import { NEEDS_REVIEWER_TIMEZONE } from "./timezoneDraft";
 import type { FieldReport, PendingRecord } from "./types";
@@ -263,7 +265,10 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
       }
 
       const match = nextListings.find((l) => dedupeKey(l) === dedupeKey(result.opportunity!));
-      const opportunity = match ? { ...result.opportunity, id: match.id } : result.opportunity;
+      // An update keeps the listing's facts whose quotes are still on the page, even if the model skipped them this time.
+      const carry = match ? carryForward(match, { ...result.opportunity, id: match.id }, prepareText(doc.text)) : null;
+      const opportunity = carry ? carry.opportunity : result.opportunity;
+      if (carry?.carried.length) log(`  ${opportunity.name}: kept ${carry.carried.join(", ")} (quotes still on the page)`);
       try {
         parseOpportunities([opportunity], doc.itemKey, { real: true });
       } catch (err) {
