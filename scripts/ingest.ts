@@ -3,6 +3,7 @@
  * npm run ingest -- --url <link>      → one event page you chose
  * npm run ingest -- --url <link> --for <listing id>
  *                                     → a details page (FAQ, apply, info) that fills a reviewed listing's missing fields
+ * npm run ingest -- --recheck         → every page of every upcoming reviewed listing (unchanged pages cost no call)
  * Options: --max-calls N (default 20), --dry-run (write nothing),
  *          --show-rejected (print every field of rejected records with its quote and why it was kept or discarded),
  *          --force (re-extract pages state.json recorded as rejected, even if unchanged; still capped)
@@ -21,6 +22,9 @@ import { checkSitePolicy } from "@/ingest/policy";
 import { formatRejected } from "@/ingest/review";
 import { parseSafeUrl } from "@/ingest/safeUrl";
 import { createStore } from "@/ingest/store";
+import { allSourceUrls } from "@/ingest/dedupe";
+import { waterlooDate } from "@/ingest/time";
+import { localDate } from "@/lib/deadline";
 
 function fail(message: string): never {
   console.error(`✗ ${message}`);
@@ -32,6 +36,7 @@ async function main() {
     options: {
       url: { type: "string", multiple: true },
       for: { type: "string" },
+      recheck: { type: "boolean", default: false },
       "max-calls": { type: "string" },
       "dry-run": { type: "boolean", default: false },
       "show-rejected": { type: "boolean", default: false },
@@ -40,7 +45,7 @@ async function main() {
     },
   });
   if (values.help) {
-    console.log("Usage: npm run ingest [-- --url <link> [--for <listing id>]] [--max-calls N] [--dry-run] [--show-rejected] [--force]");
+    console.log("Usage: npm run ingest [-- --url <link> [--for <listing id>] | --recheck] [--max-calls N] [--dry-run] [--show-rejected] [--force]");
     return;
   }
 
@@ -57,7 +62,23 @@ async function main() {
   const config = await store.readConfig();
   const fetch = createGuardedFetch({ isBlockedHost: (u) => userBlockedReason(u, config) });
   let adapters: SourceAdapter[];
-  if (values.url?.length) {
+  if (values.recheck) {
+    if (values.url?.length || supplementFor !== undefined) fail("--recheck reads the listings' own pages; don't combine it with --url or --for");
+    // Upcoming reviewed listings only: an event that's over doesn't need re-checking.
+    const today = waterlooDate(new Date().toISOString());
+    const urls = [...new Set((await store.readListings()).filter((l) => localDate(l.end, l.timezone) >= today).flatMap(allSourceUrls))];
+    adapters = urls.flatMap((raw) => {
+      const url = parseSafeUrl(raw);
+      const policy = checkSitePolicy(url, "page");
+      const refused = policy.allowed ? userBlockedReason(url, config) : policy.reason;
+      if (refused) {
+        console.log(`  skipped ${url.href}: ${refused}`);
+        return [];
+      }
+      return [new SingleUrlAdapter(url.href, fetch)];
+    });
+    console.log(`Re-checking ${adapters.length} page(s) of upcoming reviewed listings.`);
+  } else if (values.url?.length) {
     adapters = values.url.map((raw) => {
       const url = parseSafeUrl(raw);
       const policy = checkSitePolicy(url, "page");
