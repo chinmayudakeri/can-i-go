@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { OpportunityCard } from "@/components/OpportunityCard";
 import { StateMessage } from "@/components/StateMessage";
 import { useNow } from "@/hooks/useNow";
@@ -282,7 +282,11 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
               hasProfile={profile !== null}
               id="real-listings"
               title="Real listings"
-              note="Checked against each event's own website."
+              note={
+                <>
+                  Checked against each event&apos;s own website. <Link href="/about">How it works</Link>
+                </>
+              }
               items={items.filter((i) => trustOf(i.opportunity).kind === "reviewed")}
               empty={
                 opportunities.some((o) => trustOf(o).kind === "reviewed")
@@ -380,7 +384,7 @@ function FeedSection({
 }: {
   id: string;
   title: string;
-  note: string;
+  note: ReactNode;
   items: FeedItem[];
   empty: string;
   now: Date;
