@@ -78,9 +78,10 @@
     "listingId": "real-spartahack-12-2027-02-06"
   },
   "page:http://makeuoft.ca/": {
-    "textHash": "4726e87f135a2295c8a9fd52068afcfed7fbcb2aa78d657c00371b96dacbc607",
-    "lastFetched": "2026-11-30T19:06:19.368Z",
-    "outcome": "failed"
+    "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
+    "lastFetched": "2026-12-14T02:51:11.254Z",
+    "outcome": "approved",
+    "listingId": "real-makeuoft-2027-02-13"
   },
   "page:https://hackathon.utra.ca/": {
     "textHash": "6919eb8856b923fa2ba77068d6c1cfef6ee7c0eeb98fa5328c62b181a11d20aa",

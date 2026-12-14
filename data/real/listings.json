@@ -1267,5 +1267,100 @@
       "note": "uOttaHack is hosted by the University of Ottawa in Ottawa, Ontario.",
       "confirmedOn": "2026-12-04"
     }
+  },
+  {
+    "name": "MakeUofT 2027",
+    "organizer": "IEEE University of Toronto Student Branch",
+    "type": "hackathon",
+    "description": "No description stated by the source.",
+    "officialUrl": "https://makeuoft.ca/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "University of Toronto",
+      "city": "Toronto",
+      "region": "ON",
+      "country": "Canada"
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": "any",
+      "otherRequirements": [
+        "we require all participants to build some sort of physical device that is at the very least electrically powered or computer programmed."
+      ]
+    },
+    "teamSize": {
+      "min": 3,
+      "max": 4
+    },
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "Hardware"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://makeuoft.ca/",
+    "sourceUrls": [
+      "https://makeuoft.ca/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "teamSize": {
+        "quote": "Feel free to make a team with 3 to 4 members, including yourself.",
+        "sourceUrl": "https://makeuoft.ca/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "MakeUofT is for everyone, from beginners to veterans.",
+        "sourceUrl": "https://makeuoft.ca/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "We're welcoming any students pursuing post-secondary education!",
+        "sourceUrl": "https://makeuoft.ca/",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "MakeUofT is for everyone, from beginners to veterans.",
+        "sourceUrl": "https://makeuoft.ca/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "we require all participants to build some sort of physical device that is at the very least electrically powered or computer programmed.",
+        "sourceUrl": "https://makeuoft.ca/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "February 13 - 14, 2027",
+        "sourceUrl": "https://makeuoft.ca/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "February 13 - 14, 2027",
+        "sourceUrl": "https://makeuoft.ca/",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "MakeUofT is organized by the IEEE University of Toronto Student Branch in Toronto, Ontario."
+    },
+    "id": "real-makeuoft-2027-02-13",
+    "timezone": "America/Toronto",
+    "start": "2027-02-13T00:00:00-05:00",
+    "end": "2027-02-14T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "MakeUofT is organized by the IEEE University of Toronto Student Branch in Toronto, Ontario.",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]
