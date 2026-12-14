@@ -603,7 +603,10 @@
       "experienceLevels": "any",
       "otherRequirements": null
     },
-    "teamSize": null,
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
     "registrationFee": null,
     "travelCostEstimate": null,
     "lodgingSupport": null,
@@ -647,6 +650,11 @@
       },
       "end": {
         "quote": "January 30–31, 2027",
+        "sourceUrl": "https://hackbu.org/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams are up to four people.",
         "sourceUrl": "https://hackbu.org/",
         "basis": "stated"
       }
