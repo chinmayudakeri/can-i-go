@@ -4,20 +4,75 @@
     "kind": "ics",
     "url": "https://uwaterloo.ca/engineering/events/ical",
     "timezone": "America/Toronto",
-    "keywords": ["hackathon", "hack", "hacks", "makeathon", "designathon"]
+    "keywords": [
+      "hackathon",
+      "hack",
+      "hacks",
+      "makeathon",
+      "designathon"
+    ]
   },
   {
     "name": "University of Waterloo Computer Science events",
     "kind": "ics",
     "url": "https://uwaterloo.ca/computer-science/events/ical",
     "timezone": "America/Toronto",
-    "keywords": ["hackathon", "hack", "hacks", "makeathon"]
+    "keywords": [
+      "hackathon",
+      "hack",
+      "hacks",
+      "makeathon"
+    ]
   },
   {
     "name": "University of Toronto Engineering undergraduate events",
     "kind": "ics",
     "url": "https://undergrad.engineering.utoronto.ca/events/?ical=1",
     "timezone": "America/Toronto",
-    "keywords": ["hackathon", "hack", "hacks", "makeathon"]
+    "keywords": [
+      "hackathon",
+      "hack",
+      "hacks",
+      "makeathon"
+    ]
+  },
+  {
+    "name": "University of Waterloo Women in Engineering events",
+    "kind": "ics",
+    "url": "https://uwaterloo.ca/women-in-engineering/events/ical",
+    "timezone": "America/Toronto",
+    "keywords": [
+      "hackathon",
+      "hack",
+      "hacks",
+      "makeathon",
+      "designathon"
+    ]
+  },
+  {
+    "name": "University of Waterloo Electrical and Computer Engineering events",
+    "kind": "ics",
+    "url": "https://uwaterloo.ca/electrical-computer-engineering/events/ical",
+    "timezone": "America/Toronto",
+    "keywords": [
+      "hackathon",
+      "hack",
+      "hacks",
+      "makeathon",
+      "designathon"
+    ]
+  },
+  {
+    "name": "University of Waterloo Systems Design Engineering events",
+    "kind": "ics",
+    "url": "https://uwaterloo.ca/systems-design-engineering/events/ical",
+    "timezone": "America/Toronto",
+    "keywords": [
+      "hackathon",
+      "hack",
+      "hacks",
+      "makeathon",
+      "designathon"
+    ]
   }
 ]
