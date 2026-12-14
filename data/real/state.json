@@ -352,5 +352,11 @@
     "textHash": "6c26133b69fa747cc3dab79aa8d525ad96618f1b0470ac44de433b5afac94058",
     "lastFetched": "2026-12-14T03:47:12.680Z",
     "outcome": "failed"
+  },
+  "page:https://hackatbrown.org/": {
+    "textHash": "d87d8c6dc306b2dd51bf2fd140cb049f65010aa8dc9c0d4dbc9069bb37e82541",
+    "lastFetched": "2026-12-14T03:47:17.669Z",
+    "outcome": "approved",
+    "listingId": "real-hack-brown-2027-02-06"
   }
 }

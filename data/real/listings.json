@@ -2019,5 +2019,109 @@
       "note": "PennApps XXVII is explicitly stated to take place at the University of Pennsylvania in Philadelphia, Pennsylvania.",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "Hack@Brown 2027",
+    "organizer": "Hack@Brown",
+    "type": "hackathon",
+    "description": "Hack@Brown is an overnight hackathon for college students, from Brown and beyond, to spend a weekend learning new skills and building exciting projects.",
+    "officialUrl": "https://hackatbrown.org/",
+    "applyUrl": "https://register.hackatbrown.org/",
+    "format": "in-person",
+    "location": {
+      "venue": "Brown University",
+      "city": "Providence",
+      "region": "RI",
+      "country": "USA"
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "If you’re a recent graduate or PhD student, we’d love to have you as a mentor instead!"
+      ]
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": null,
+    "tags": [
+      "Hardware",
+      "Design"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://hackatbrown.org/",
+    "sourceUrls": [
+      "https://hackatbrown.org/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "teamSize": {
+        "quote": "You’re welcome to have up to four people on a team during the hackathon!",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "we want Hack@Brown to be centered around learning as much as possible.",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "inferred"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "All undergraduate and masters students are welcome.",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "If you’re a recent graduate or PhD student, we’d love to have you as a mentor instead!",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Hack@Brown is completely free",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "Hack@Brown is completely free, including swag, food, networking with sponsors",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Feb 6 - 7 2027",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Feb 6 - 7 2027",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "Hack@Brown is hosted by Brown University, which is located in Providence, Rhode Island."
+    },
+    "id": "real-hack-brown-2027-02-06",
+    "timezone": "America/New_York",
+    "start": "2027-02-06T00:00:00-05:00",
+    "end": "2027-02-07T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "Hack@Brown is hosted by Brown University, which is located in Providence, Rhode Island.",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]
