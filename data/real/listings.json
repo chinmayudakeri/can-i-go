@@ -2123,5 +2123,113 @@
       "note": "Hack@Brown is hosted by Brown University, which is located in Providence, Rhode Island.",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "Hacklytics 2027: Digital Bloom",
+    "organizer": "DS@GT",
+    "type": "hackathon",
+    "description": "Hacklytics 2027 is a free, 36-hour data science and AI hackathon run by DS@GT at Georgia Tech in Atlanta, February 26–28, 2027.",
+    "officialUrl": "https://hacklytics.io/",
+    "applyUrl": "https://datasciencegt.org/hackathons/hacklytics-digital-bloom",
+    "format": "in-person",
+    "location": {
+      "venue": "Klaus Advanced Computing Building",
+      "city": "Atlanta",
+      "region": "GA",
+      "country": "US"
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": "any",
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "18 or older"
+      ]
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": null,
+    "tags": [
+      "Data science",
+      "AI",
+      "Fintech"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://hacklytics.io/",
+    "sourceUrls": [
+      "https://hacklytics.io/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "location": {
+        "quote": "Klaus Advanced Computing Building, 266 Ferst Dr NW, Atlanta, GA, US",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Maximum of four. Solo and smaller teams are fine.",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "A beginner-friendly award",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Any student currently enrolled at a university",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "eligibility.universities": {
+        "quote": "Any student currently enrolled at a university",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Any student currently enrolled at a university who is 18 or older.",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "meals and swag are covered",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "2027-02-26T17:00:00-05:00",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "2027-02-28T16:00:00-05:00",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "Applications close Jan 20, 2027",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hacklytics-digital-bloom-2027-02-26",
+    "timezone": "America/New_York",
+    "start": "2027-02-26T17:00:00-05:00",
+    "end": "2027-02-28T16:00:00-05:00",
+    "applicationDeadline": "2027-01-20T23:59:59-05:00",
+    "exactCutoffUnknown": true,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The event is held at the Klaus Advanced Computing Building in Atlanta, Georgia, which operates in the Eastern Time zone.",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]

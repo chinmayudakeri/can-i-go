@@ -358,5 +358,11 @@
     "lastFetched": "2026-12-14T03:47:17.669Z",
     "outcome": "approved",
     "listingId": "real-hack-brown-2027-02-06"
+  },
+  "page:https://hacklytics.io/": {
+    "textHash": "46a6bd96cdeed26f7b6affec0b6117c49c2d4c547fab2314f8804c0341245505",
+    "lastFetched": "2026-12-14T03:47:39.327Z",
+    "outcome": "approved",
+    "listingId": "real-hacklytics-digital-bloom-2027-02-26"
   }
 }
