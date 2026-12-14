@@ -929,5 +929,91 @@
     "end": "2027-01-17T23:59:59-05:00",
     "applicationDeadline": "2026-12-14T23:59:00-05:00",
     "exactCutoffUnknown": false
+  },
+  {
+    "name": "TechNova 6",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "Our mission is to give women and non-binary students a safe, welcoming place to start, grow and thrive in tech. We bring people together, connect them with mentors and career opportunities, and hand them a weekend to build something of their own.",
+    "officialUrl": "https://itstechnova.org/",
+    "applyUrl": "https://itstechnova.org/signup",
+    "format": "in-person",
+    "location": {
+      "venue": "Pearl Sullivan Engineering Building (PSE) at the University of Waterloo",
+      "city": "Waterloo",
+      "region": "Ontario",
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": [
+        "TechNova is open to women and non-binary students."
+      ]
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": "none",
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://itstechnova.org/",
+    "sourceUrls": [
+      "https://itstechnova.org/"
+    ],
+    "lastVerified": "2026-12-04",
+    "evidence": {
+      "location": {
+        "quote": "takes place in person at the Pearl Sullivan Engineering Building (PSE) at the University of Waterloo. The address is 200 University Avenue West, Waterloo, Ontario N2L 3G1.",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "No experience needed.",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "TechNova is open to women and non-binary students.",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "TechNova is open to women and non-binary students.",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "TechNova does not provide or arrange transportation, so you are responsible for getting to and from the venue in Waterloo, Ontario.",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Jan 22–24, 2027",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Jan 22–24, 2027",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "Hacker applications close on Dec 4, 2026 at 11:59 PM ET.",
+        "sourceUrl": "https://itstechnova.org/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-technova-6-2027-01-22",
+    "timezone": "America/Toronto",
+    "start": "2027-01-22T00:00:00-05:00",
+    "end": "2027-01-24T23:59:59-05:00",
+    "applicationDeadline": "2026-12-04T23:59:00-05:00",
+    "exactCutoffUnknown": false
   }
 ]

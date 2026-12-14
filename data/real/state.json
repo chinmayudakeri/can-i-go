@@ -99,6 +99,12 @@
     "outcome": "approved",
     "listingId": "real-mchacks-14-2027-01-16"
   },
+  "page:https://itstechnova.org/": {
+    "textHash": "a5beb593ab892a74ecb37cf6319b9ed67886b3c563e20fce080b263cfc9704f6",
+    "lastFetched": "2026-12-04T17:33:04.217Z",
+    "outcome": "approved",
+    "listingId": "real-technova-6-2027-01-22"
+  },
   "page:https://genaigenesis.ca/": {
     "textHash": "4b2313db8c12679138aea7c45e476a6392405df3b6480685e749597513bf4935",
     "lastFetched": "2026-12-04T17:35:25.543Z",
