@@ -24,19 +24,37 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      # Without the secret there's nothing to do: skip with a notice instead of failing every week.
+      - name: Check for the API key
+        id: key
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          if [ -z "$GEMINI_API_KEY" ]; then
+            echo "::notice::GEMINI_API_KEY isn't set (Settings → Secrets and variables → Actions), so discovery was skipped."
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+      - if: steps.key.outputs.ready == 'true'
+        uses: actions/checkout@v5
+      - if: steps.key.outputs.ready == 'true'
+        uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
-      - run: npm test
+      - if: steps.key.outputs.ready == 'true'
+        run: npm ci
+      - if: steps.key.outputs.ready == 'true'
+        run: npm test
       - name: Discover and auto-publish
+        if: steps.key.outputs.ready == 'true'
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: npm run discover -- --ingest --auto-publish
-      - uses: peter-evans/create-pull-request@v7
+      - if: steps.key.outputs.ready == 'true'
+        uses: peter-evans/create-pull-request@v7
         with:
           branch: auto/discover
           add-paths: data/real/*.json
