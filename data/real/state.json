@@ -315,6 +315,12 @@
     "outcome": "approved",
     "listingId": "real-treehacks-2027-02-12"
   },
+  "page:https://datahacks.ds3ucsd.com/": {
+    "textHash": "97bb64ef6d7be7b0c4b3034799678c34c9bade5ca55cd170040eb02680714140",
+    "lastFetched": "2026-12-14T03:33:21.607Z",
+    "outcome": "approved",
+    "listingId": "real-datahacks-2027-01-16"
+  },
   "page:https://www.sfhacks.io/": {
     "textHash": "e5c9f3589feff54348fbefb88c5a0e14660f53523e147f78ddd4715fb41045e1",
     "lastFetched": "2026-12-14T03:33:28.116Z",

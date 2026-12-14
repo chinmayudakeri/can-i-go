@@ -1681,5 +1681,68 @@
       "note": "TreeHacks is explicitly stated to be held at Stanford University in Stanford, California.",
       "confirmedOn": "2026-12-13"
     }
+  },
+  {
+    "name": "DataHacks 2027",
+    "organizer": "DS3 at UC San Diego",
+    "type": "hackathon",
+    "description": "No description stated by the source.",
+    "officialUrl": "https://datahacks.ds3ucsd.com/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "University of California San Diego",
+      "city": "La Jolla",
+      "region": "California",
+      "country": "United States"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://datahacks.ds3ucsd.com/",
+    "sourceUrls": [
+      "https://datahacks.ds3ucsd.com/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "start": {
+        "quote": "January 16–17, 2027",
+        "sourceUrl": "https://datahacks.ds3ucsd.com/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "January 16–17, 2027",
+        "sourceUrl": "https://datahacks.ds3ucsd.com/",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "DataHacks 2027 is organized by DS3 at UC San Diego, which is located in La Jolla, California."
+    },
+    "id": "real-datahacks-2027-01-16",
+    "timezone": "America/Los_Angeles",
+    "start": "2027-01-16T00:00:00-08:00",
+    "end": "2027-01-17T23:59:59-08:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "DataHacks 2027 is organized by DS3 at UC San Diego, which is located in La Jolla, California.",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]
