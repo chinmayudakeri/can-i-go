@@ -291,6 +291,13 @@
     "outcome": "rejected",
     "supplementOf": "real-makeuoft-2027-02-13"
   },
+  "page:https://www.hackhive.ca/": {
+    "textHash": "d87ce39ca7c3c007653d0591a830974ac1a13b0c2e013baffc0e17daa2eb3bb2",
+    "lastFetched": "2026-12-14T03:31:23.064Z",
+    "outcome": "approved",
+    "listingId": "real-hackhive-2027-01-29",
+    "supplementOf": "real-hackhive-2027-01-29"
+  },
   "page:https://calgaryhacks.ca/#details": {
     "textHash": "798efb03624e9c4c8b7d7ce167baae0f74912c857173c8715183f4b850017c61",
     "lastFetched": "2026-12-14T03:31:27.997Z",

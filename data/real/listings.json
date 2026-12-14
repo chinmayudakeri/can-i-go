@@ -1417,7 +1417,7 @@
     "type": "hackathon",
     "description": "Ontario Tech’s very own hackathon, the largest in the Durham Region. A weekend to build with people from here and far beyond.",
     "officialUrl": "https://www.hackhive.ca/",
-    "applyUrl": null,
+    "applyUrl": "https://www.hackhive.ca/signup",
     "format": "in-person",
     "location": {
       "venue": "Ontario Tech University",
