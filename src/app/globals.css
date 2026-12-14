@@ -1058,6 +1058,18 @@ li.feas-strong strong {
   .site-header {
     padding: 0.6rem 1rem;
   }
+  /* Phone: the nav gets its own full-width row that never wraps (it scrolls if it must). */
+  .site-header nav {
+    order: 3;
+    width: 100%;
+    flex-wrap: nowrap;
+    gap: 0;
+    overflow-x: auto;
+  }
+  .site-header nav a {
+    padding: 0 0.45rem;
+    white-space: nowrap;
+  }
   .compare th,
   .compare td {
     min-width: 200px;
