@@ -108,6 +108,9 @@ async function run(viewport: (typeof VIEWPORTS)[number]): Promise<void> {
   const context = await browser.newContext({ viewport, acceptDownloads: true, timezoneId: "America/Toronto", colorScheme: "light", reducedMotion: "reduce" });
   // tsx (esbuild keepNames) wraps functions passed to page.evaluate in a __name() helper the page doesn't have.
   await context.addInitScript("globalThis.__name = (f) => f;");
+  // The calendar fixtures are dated Oct–Nov 2026 and imports skip events more than a month old,
+  // so the browser clock starts at a fixed date to keep the checks from expiring.
+  await context.clock.install({ time: new Date("2026-11-01T12:00:00-05:00") });
   const page = await context.newPage();
   page.on("dialog", (d) => d.accept());
   page.on("pageerror", (e) => fail(viewport.name, `page error: ${e.message}`));
