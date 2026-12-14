@@ -53,15 +53,25 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: npm run discover -- --ingest --auto-publish
+      # Re-read reviewed listings: unchanged pages just get a new last-verified date (no AI call);
+      # changed ones come back as pending updates in the pull request.
+      - name: Re-check reviewed listings
+        if: steps.key.outputs.ready == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: npm run ingest -- --recheck --max-calls 10
       - if: steps.key.outputs.ready == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
           branch: auto/discover
           add-paths: data/real/*.json
-          commit-message: "discover: weekly auto-added listings"
-          title: "Weekly discovery: auto-added listings"
+          commit-message: "discover: weekly auto-added listings and re-checks"
+          title: "Weekly discovery and re-checks"
           body: |
             Automated `npm run discover -- --ingest --auto-publish` run (allowlist only, at most 10 calls).
             Auto-added listings appear on the site labelled "Auto-added · not reviewed" once merged.
+            Reviewed listings were re-checked (`npm run ingest -- --recheck`, at most 10 calls): unchanged pages
+            got a new last-verified date; changed ones are pending updates.
             New pending records still need `npm run review`.
           delete-branch: true
