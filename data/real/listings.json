@@ -1925,5 +1925,99 @@
     "end": "2027-01-17T23:59:59-07:00",
     "applicationDeadline": null,
     "exactCutoffUnknown": false
+  },
+  {
+    "name": "PennApps XXVII",
+    "organizer": "University of Pennsylvania",
+    "type": "hackathon",
+    "description": "PennApps, originally the nation's first collegiate hackathon, is a 36 hour hackathon held annually at the University of Pennsylvania.",
+    "officialUrl": "https://pennapps.com/",
+    "applyUrl": "https://pennapps.com/login",
+    "format": "in-person",
+    "location": {
+      "venue": "University of Pennsylvania",
+      "city": "Philadelphia",
+      "region": "Pennsylvania",
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": {
+      "min": 2,
+      "max": 4
+    },
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "AI",
+      "Health tech",
+      "Fintech"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://pennapps.com/",
+    "sourceUrls": [
+      "https://pennapps.com/"
+    ],
+    "lastVerified": "2026-12-13",
+    "evidence": {
+      "location": {
+        "quote": "Join us February 5-7, 2027, at the University of Pennsylvania in Philadelphia, Pennsylvania!",
+        "sourceUrl": "https://pennapps.com/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams will need to be a size of 2-4",
+        "sourceUrl": "https://pennapps.com/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "PennApps will organize beginner-friendly workshops and mentors to help you build something.",
+        "sourceUrl": "https://pennapps.com/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Any high school, undergraduate, or graduate student is eligible to apply.",
+        "sourceUrl": "https://pennapps.com/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "PennApps is fully free to attend",
+        "sourceUrl": "https://pennapps.com/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "February 5-7, 2027",
+        "sourceUrl": "https://pennapps.com/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "February 5-7, 2027",
+        "sourceUrl": "https://pennapps.com/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-pennapps-xxvii-2027-02-05",
+    "timezone": "America/New_York",
+    "start": "2027-02-05T00:00:00-05:00",
+    "end": "2027-02-07T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "PennApps XXVII is explicitly stated to take place at the University of Pennsylvania in Philadelphia, Pennsylvania.",
+      "confirmedOn": "2026-12-13"
+    }
   }
 ]

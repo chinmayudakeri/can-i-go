@@ -337,6 +337,12 @@
     "lastFetched": "2026-12-14T03:35:25.602Z",
     "outcome": "failed"
   },
+  "page:https://pennapps.com/": {
+    "textHash": "a25e64e98fce6d87b14aea20b8d4e9ac39f3e4dc0d8f3cbb71bc468902c6f25e",
+    "lastFetched": "2026-12-14T03:47:00.575Z",
+    "outcome": "approved",
+    "listingId": "real-pennapps-xxvii-2027-02-05"
+  },
   "page:https://mhacks.org/": {
     "textHash": "a61a1cc35c45951971aaf2a95963c61ae4080550fae2ce88f5e01fce1636e330",
     "lastFetched": "2026-12-14T03:47:06.985Z",
