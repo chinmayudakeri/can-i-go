@@ -43,3 +43,38 @@ describe("decodeEntities", () => {
     expect(decodeEntities("&#0; &#xD800; &bogus;")).toBe("  &bogus;");
   });
 });
+
+describe("htmlToText: page summaries", () => {
+  it("keeps the meta description and og:description, each on its own line, once", () => {
+    const html = `<html><head><title>nwHacks 2027</title>
+      <meta name="description" content="Join us on January 16-17, 2027 at the UBC Life Sciences Institute.">
+      <meta property="og:description" content="Join us on January 16-17, 2027 at the UBC Life Sciences Institute.">
+      <meta name="viewport" content="width=device-width"></head><body><div id="root"></div></body></html>`;
+    expect(htmlToText(html)).toBe("nwHacks 2027\n\nJoin us on January 16-17, 2027 at the UBC Life Sciences Institute.");
+  });
+
+  it("turns schema.org events in JSON-LD into one line per fact", () => {
+    const ld = {
+      "@context": "https://schema.org",
+      "@graph": [
+        { "@type": "WebPage", name: "Home" },
+        {
+          "@type": "EducationEvent",
+          name: "Maple Hacks 2027",
+          startDate: "2027-01-15T18:00:00-05:00",
+          endDate: "2027-01-17T15:00:00-05:00",
+          location: { "@type": "Place", name: "Fictional Hall", address: { addressLocality: "Waterloo", addressRegion: "ON" } },
+        },
+      ],
+    };
+    const html = `<head><script type="application/ld+json">${JSON.stringify(ld)}</script></head><body><p>Hi</p></body>`;
+    expect(htmlToText(html)).toBe(
+      "Event: Maple Hacks 2027\nStarts: 2027-01-15T18:00:00-05:00\nEnds: 2027-01-17T15:00:00-05:00\nLocation: Fictional Hall, Waterloo, ON\n\nHi",
+    );
+  });
+
+  it("ignores malformed JSON-LD and non-event types", () => {
+    const html = `<script type="application/ld+json">{not json</script><script type="application/ld+json">{"@type":"Organization","name":"X"}</script><p>Body</p>`;
+    expect(htmlToText(html)).toBe("Body");
+  });
+});
