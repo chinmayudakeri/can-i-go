@@ -894,7 +894,10 @@
       "min": 1,
       "max": 4
     },
-    "registrationFee": null,
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
     "travelCostEstimate": null,
     "lodgingSupport": "full",
     "foodSupport": "full",
@@ -954,6 +957,11 @@
       },
       "applicationDeadline": {
         "quote": "You have until December 14th, 2026 at 11:59pm EST to apply.",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Admission to McHacks is completely free!",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       }

@@ -250,6 +250,13 @@
     "listingId": "real-conuhacks-xi-2027-02-06",
     "supplementOf": "real-conuhacks-xi-2027-02-06"
   },
+  "page:https://mchacks.io/#details": {
+    "textHash": "fd409ec6bff3693e7928afd27219b337b096478f68b0ecbb2c1dddedc19fb248",
+    "lastFetched": "2026-12-14T03:31:00.114Z",
+    "outcome": "approved",
+    "listingId": "real-mchacks-14-2027-01-16",
+    "supplementOf": "real-mchacks-14-2027-01-16"
+  },
   "page:https://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
     "lastFetched": "2026-12-14T03:31:19.329Z",
