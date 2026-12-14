@@ -923,13 +923,15 @@
     "lodgingSupport": "full",
     "foodSupport": "full",
     "travelSupport": "none",
-    "tags": [],
+    "tags": [
+      "Web"
+    ],
     "beginnerFriendly": true,
     "sourceUrl": "https://mchacks.io/",
     "sourceUrls": [
       "https://mchacks.io/"
     ],
-    "lastVerified": "2026-12-04",
+    "lastVerified": "2026-12-13",
     "evidence": {
       "location": {
         "quote": "McHacks 14 will take place on January 16-17, 2027 in-person at McGill University’s downtown campus in Montreal, QC.",
@@ -948,6 +950,11 @@
       },
       "eligibility.studentStatusRequired": {
         "quote": "Any high school, college/CEGEP and university students can join!",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Admission to McHacks is completely free!",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       },
@@ -978,11 +985,6 @@
       },
       "applicationDeadline": {
         "quote": "You have until December 14th, 2026 at 11:59pm EST to apply.",
-        "sourceUrl": "https://mchacks.io/",
-        "basis": "stated"
-      },
-      "registrationFee": {
-        "quote": "Admission to McHacks is completely free!",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       }
