@@ -860,5 +860,11 @@
     "lastFetched": "2026-12-15T00:44:33.262Z",
     "outcome": "failed",
     "supplementOf": "real-cusec-2027-01-07"
+  },
+  "page:https://hackuncp.github.io/": {
+    "textHash": "3d52c55e6772e318c7f93c2a796ff283322ade317622da8fecbc2edf566a58e6",
+    "lastFetched": "2026-12-15T01:03:11.057Z",
+    "outcome": "approved",
+    "listingId": "real-hackuncp-2027-03-20"
   }
 }

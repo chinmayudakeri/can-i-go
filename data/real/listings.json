@@ -3398,5 +3398,87 @@
       "note": "TartanHacks is the official hackathon of Carnegie Mellon University in Pittsburgh, Pennsylvania.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "HackUNCP 2027",
+    "organizer": "AI@UNCP",
+    "type": "hackathon",
+    "description": "HackUNCP is UNC Pembroke's annual 24-hour hackathon, organized by students at AI@UNCP. Over one weekend, students from every major collaborate to learn new skills, build original projects, and present their work to judges.",
+    "officialUrl": "https://hackuncp.github.io/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "UNC Pembroke",
+      "city": "Pembroke",
+      "region": "NC",
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "AI",
+      "Web"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://hackuncp.github.io/",
+    "sourceUrls": [
+      "https://hackuncp.github.io/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "in person at UNC Pembroke in Pembroke, NC, on March 20–21, 2027.",
+        "sourceUrl": "https://hackuncp.github.io/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams can have one to four members.",
+        "sourceUrl": "https://hackuncp.github.io/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "Participants of every skill level are welcome",
+        "sourceUrl": "https://hackuncp.github.io/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "HackUNCP is open to students enrolled at any college or university",
+        "sourceUrl": "https://hackuncp.github.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "March 20–21, 2027",
+        "sourceUrl": "https://hackuncp.github.io/",
+        "basis": "stated",
+        "timeQuote": "Saturday 5 PM to Sunday 5 PM"
+      },
+      "end": {
+        "quote": "March 20–21, 2027",
+        "sourceUrl": "https://hackuncp.github.io/",
+        "basis": "stated",
+        "timeQuote": "Saturday 5 PM to Sunday 5 PM"
+      }
+    },
+    "id": "real-hackuncp-2027-03-20",
+    "timezone": "America/New_York",
+    "start": "2027-03-20T17:00:00-04:00",
+    "end": "2027-03-21T17:00:00-04:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false
   }
 ]
