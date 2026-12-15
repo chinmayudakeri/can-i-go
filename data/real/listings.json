@@ -2597,7 +2597,7 @@
       "country": "US"
     },
     "eligibility": {
-      "studentStatusRequired": true,
+      "studentStatusRequired": null,
       "universities": "any",
       "programs": "any",
       "years": null,
@@ -2655,11 +2655,6 @@
       "end": {
         "quote": "Ends: 2027-02-28",
         "sourceUrl": "https://www.hackher413.com/",
-        "basis": "stated"
-      },
-      "eligibility.studentStatusRequired": {
-        "quote": "open to all students",
-        "sourceUrl": "https://www.hackher413.com/faq",
         "basis": "stated"
       },
       "eligibility.otherRequirements": {
