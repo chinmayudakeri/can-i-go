@@ -170,6 +170,31 @@ export function quoteHasTime(quote: string, hour: number, minute: number): boole
   return new RegExp(`(?<![\\d:])0?${h12}${minutes}\\s*${ampm}\\.?\\s?m\\b`, "i").test(quote);
 }
 
+const MONTH_WORD = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:t(?:ember)?)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)\\.?";
+/** "on January 30, 2027" / "on Saturday, Jan 30th, 2027": one date with its year, after "on". */
+const ON_ONE_DATE = new RegExp(`\\bon\\s+(?:[a-z]+day,?\\s+)?${MONTH_WORD}\\s+\\d{1,2}(?:st|nd|rd|th)?,?\\s+(?:19|20)\\d{2}(?!\\d)`, "gi");
+/** Something after the date that makes it a range or a second day. */
+const RANGE_AFTER = /^\s*(?:[-–—]|to\b|through\b|thru\b|until\b|and\b|&)/i;
+/** Lines about applications or a start, where "on <date>" isn't the whole event. */
+const NOT_THE_EVENT = /\b(?:appl(?:y|ying|ications?)|deadlines?|clos(?:e|es|ing)|due|regist(?:er|ers|ering|ration)|submi(?:t|ts|ssions?)|opens?|starts?|starting|begins?|beginning|kicks? off|announced?)\b/i;
+
+/**
+ * One-day events: the model may leave the end empty (or mark it inferred) when the page gives a single
+ * date. If one line of the page says the event is "on <that date, with year>", with no range after it
+ * and nothing about applications or a start, the end is that same day. Returns that line as the quote.
+ */
+export function findOneDayStatement(text: string, date: string): string | null {
+  for (const raw of text.split(/\r\n|\r|\n/)) {
+    const line = raw.trim();
+    if (!line || line.length > 300 || NOT_THE_EVENT.test(line)) continue;
+    for (const m of line.matchAll(ON_ONE_DATE)) {
+      if (RANGE_AFTER.test(line.slice(m.index + m[0].length))) continue;
+      if (checkDate(date, m[0]).ok) return line;
+    }
+  }
+  return null;
+}
+
 /**
  * Checks a local date or date-time ("2026-11-14" or "2026-11-14T09:00")
  * against its quote. The quote must name the day and month; the year must be

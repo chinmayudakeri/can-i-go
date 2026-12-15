@@ -11,6 +11,7 @@ import {
   checkTimeZone,
   checkUrlInText,
   checkValueInQuote,
+  findOneDayStatement,
   currenciesIn,
   quoteAppearsIn,
   verifyField,
@@ -345,5 +346,22 @@ describe("checkRequirement with a dimension", () => {
     const quote = "Any undergraduate university student age 18 or older from any school or major can attend!";
     expect(opens("universities", quote)).toBe(true);
     expect(opens("programs", quote)).toBe(true);
+  });
+});
+
+describe("findOneDayStatement", () => {
+  it("finds a line that puts the event on one dated day", () => {
+    expect(findOneDayStatement("UTRA Hacks\nA robotics hackathon in Toronto on January 30, 2027.", "2027-01-30")).toBe("A robotics hackathon in Toronto on January 30, 2027.");
+    expect(findOneDayStatement("Hackathon on Saturday, Jan. 30th, 2027.", "2027-01-30")).not.toBeNull();
+  });
+
+  it.each([
+    ["a range", "Join us on Jan 30, 2027 – Jan 31, 2027"],
+    ["another date", "Hack on January 31, 2027!"],
+    ["an application date", "Applications close on January 30, 2027"],
+    ["a start date", "Hacking starts on January 30, 2027"],
+    ["no year", "Hack on January 30!"],
+  ])("ignores %s", (_why, line) => {
+    expect(findOneDayStatement(line, "2027-01-30")).toBeNull();
   });
 });

@@ -10,6 +10,19 @@ const build = (raw: unknown, text = PAGE) => buildOpportunity(raw, text, PAGE_UR
 const report = (r: ReturnType<typeof build>, field: string) => r.fields.find((x) => x.field === field);
 
 describe("buildOpportunity", () => {
+  it("ends a one-day event on its date when a line says it's on that day", () => {
+    const text = PAGE.replace("When: November 14–15, 2026, starting at 9:00 AM ET and ending at 5:00 PM ET.", "Maple Hacks is a robotics hackathon in Waterloo on November 14, 2026.");
+    const raw = goodResponse({ start: f("2026-11-14", "November 14, 2026"), end: f("2026-11-14", "November 14, 2026", "inferred") });
+    const r = build(raw, text);
+    expect(r.rejectReason).toBeNull();
+    expect(r.opportunity).toMatchObject({ start: "2026-11-14T00:00:00-05:00", end: "2026-11-14T23:59:59-05:00" });
+    expect(r.opportunity!.evidence.end).toMatchObject({ quote: "Maple Hacks is a robotics hackathon in Waterloo on November 14, 2026.", basis: "stated" });
+    expect(report(r, "end")).toMatchObject({ status: "kept", reason: expect.stringMatching(/one-day/) });
+    // A bare date isn't enough: it could be the first of several days.
+    const bare = build(raw, PAGE.replace("When: November 14–15, 2026, starting at 9:00 AM ET and ending at 5:00 PM ET.", "November 14, 2026"));
+    expect(bare.rejectReason).toMatch(/end/);
+  });
+
   it("builds a valid real listing from verified fields", () => {
     const { opportunity: o, rejectReason } = build(goodResponse());
     expect(rejectReason).toBeNull();

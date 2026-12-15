@@ -7,6 +7,7 @@ import { listingId } from "../dedupe";
 import {
   checkBoolean,
   checkStudentStatus,
+  findOneDayStatement,
   checkDate,
   checkLocation,
   checkMoney,
@@ -240,7 +241,15 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   // Dates. Start must state its own year; the end may borrow it from the verified start quote;
   // the deadline from the verified start or end quote.
   const startLocal = verifyDate("start", readDateField(out.start), []);
-  const endLocal = verifyDate("end", readDateField(out.end), ["start"]);
+  let endLocal = verifyDate("end", readDateField(out.end), ["start"]);
+  // A one-day event: a page line states the event is "on" the start date, so it also ends that day.
+  const oneDay = !endLocal && startLocal ? findOneDayStatement(text, startLocal.slice(0, 10)) : null;
+  if (oneDay) {
+    endLocal = startLocal!.slice(0, 10);
+    const kept: FieldResult<unknown> = { status: "kept", value: endLocal, quote: oneDay, basis: "stated", note: "one-day event: this line gives the single date" };
+    results.set("end", kept);
+    fields[fields.findIndex((f) => f.field === "end")] = toReport("end", kept);
+  }
   const deadlineLocal = verifyDate("applicationDeadline", readDateField(out.applicationDeadline), ["start", "end"], buildOptions.deadlineLatestBefore ?? endLocal?.slice(0, 10) ?? null);
 
   // Eligibility
