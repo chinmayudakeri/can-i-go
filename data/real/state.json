@@ -450,7 +450,7 @@
   },
   "page:https://hackmerced.com/": {
     "textHash": "a83342f8075959f282c8666d51d7bd374ef4401aaaef4eade8ef2c7d256c8d1f",
-    "lastFetched": "2026-12-14T23:56:39.008Z",
+    "lastFetched": "2026-12-15T06:25:38.889Z",
     "outcome": "failed"
   },
   "page:https://jamhacks.ca/": {
@@ -949,5 +949,30 @@
     "lastFetched": "2026-12-15T06:24:06.861Z",
     "outcome": "approved",
     "listingId": "real-forgehacks-2027-02-26"
+  },
+  "page:https://www.gtec.at/hackathon/2027-spring-school/": {
+    "textHash": "23f4b8e914820cb033acde4e271a4a983594403f1fcade4a32927ccbdc34dd0d",
+    "lastFetched": "2026-12-15T06:24:13.691Z",
+    "outcome": "rejected"
+  },
+  "page:https://hackathon.cornell.edu/": {
+    "textHash": "2b5d30a64b81e53e0564c5ffa955bbf678c61aad12724cd5eb6d9def867cf41b",
+    "lastFetched": "2026-12-15T06:25:14.047Z",
+    "outcome": "failed"
+  },
+  "page:https://www.hackharvard.io/": {
+    "textHash": "7cd57f991e0e45d14d3d42493832f1fc7088fc6eee7f6f7275e8cdaf663a1ce4",
+    "lastFetched": "2026-12-15T06:25:15.760Z",
+    "outcome": "failed"
+  },
+  "page:https://hackmcgill.com/": {
+    "textHash": "ae4b33e6797545dfd6a4c8884b910285e5b06f6bf6a9153810e0dd917e19d92a",
+    "lastFetched": "2026-12-15T06:24:38.318Z",
+    "outcome": "failed"
+  },
+  "page:https://hackaz.io/": {
+    "textHash": "6ecda53d89bbf21d70a7b5f864cbc55f8f67adb314502e11bd984787f9c9db0c",
+    "lastFetched": "2026-12-15T06:25:47.501Z",
+    "outcome": "failed"
   }
 }
