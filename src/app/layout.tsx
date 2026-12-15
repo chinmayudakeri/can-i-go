@@ -10,6 +10,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: { default: "Can I Go?", template: "%s · Can I Go?" },
   description: "Find student events and check whether you can actually go.",
+  openGraph: { siteName: "Can I Go?", type: "website", description: "Find student events and check whether you can actually go." },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
