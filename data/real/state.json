@@ -500,16 +500,66 @@
     "outcome": "approved",
     "listingId": "real-hoya-hacks-2027-01-22"
   },
+  "page:https://hacked.compeclub.com/": {
+    "textHash": "9243990f3008b16a61fa3a5b67c1d4392590a8bd0da1c908b8eb26b5cf128de5",
+    "lastFetched": "2026-12-14T23:59:42.665Z",
+    "outcome": "failed"
+  },
+  "page:https://ctrlhackdel.com/": {
+    "textHash": "8e932cfb4e42bad0fab3a7e7a67d0fa8d60c1b9bc979d259c361dd14791f418d",
+    "lastFetched": "2026-12-14T23:59:46.408Z",
+    "outcome": "failed"
+  },
   "page:https://hackher413.com/": {
     "textHash": "ec7816114a24d35b21b5f2c39fefece17d8f1c1572986f786aee06336152d68d",
     "lastFetched": "2026-12-14T23:59:51.257Z",
     "outcome": "approved",
     "listingId": "real-hack-h-er413-2027-02-27"
   },
+  "page:https://hackcu.org/": {
+    "textHash": "272feec523063be4a0101b5bc8d626b09734efb6e001cde9c3a914dd0d202cdb",
+    "lastFetched": "2026-12-14T23:59:58.842Z",
+    "outcome": "failed"
+  },
+  "page:https://tamuhack.org/": {
+    "textHash": "1df48b8631d6f510ae90cda0c65d7fa4a2171531cae1313153ae387df803ce29",
+    "lastFetched": "2026-12-15T00:00:02.219Z",
+    "outcome": "failed"
+  },
+  "page:https://irvinehacks.com/": {
+    "textHash": "e7830760d3355e6ab14918486e413f8b80302141ac1b72a2cc62de49cff3320f",
+    "lastFetched": "2026-12-15T00:00:11.343Z",
+    "outcome": "failed"
+  },
+  "page:https://vthacks.com/": {
+    "textHash": "6007ed5d3b2f9cadfc823b8352ea3b9a4e6e49f1ba84c542c90ba84347fb2775",
+    "lastFetched": "2026-12-15T00:00:17.163Z",
+    "outcome": "failed"
+  },
   "page:https://hoohacks.io/": {
     "textHash": "c831dfd92894bfe42585ef908814231f2f0311a181972bce6ecd7461ae2fe9dd",
     "lastFetched": "2026-12-15T00:00:20.257Z",
     "outcome": "approved",
     "listingId": "real-hoohacks-2027-03-20"
+  },
+  "page:https://rowdyhacks.org/": {
+    "textHash": "1edb4dbb1f10a16bb9a86f8b1ab6c4ef97d61f81282a2a5bf543e931f592c755",
+    "lastFetched": "2026-12-15T00:00:26.660Z",
+    "outcome": "failed"
+  },
+  "page:https://www.hackthehill.ca/": {
+    "textHash": "5d2494b8bdf81f2c4a5866bec2b0afff628f9a2b7b9c04efbce6821835cfd9e2",
+    "lastFetched": "2026-12-15T00:00:29.787Z",
+    "outcome": "failed"
+  },
+  "page:https://ignitionhacks.org/": {
+    "textHash": "54e2be103fa0cc8ac48788beea710b52827c595c5936d6b1cc31cab08fa26838",
+    "lastFetched": "2026-12-15T00:00:33.142Z",
+    "outcome": "failed"
+  },
+  "page:https://hackuta.org/": {
+    "textHash": "621f873c868444f734be97b65a1243494b7bcfb91b38b772f4496b3c125fe30b",
+    "lastFetched": "2026-12-15T00:00:35.886Z",
+    "outcome": "failed"
   }
 }
