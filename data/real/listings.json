@@ -1175,7 +1175,7 @@
       "country": null
     },
     "eligibility": {
-      "studentStatusRequired": true,
+      "studentStatusRequired": null,
       "universities": null,
       "programs": null,
       "years": null,
@@ -1215,11 +1215,6 @@
       },
       "end": {
         "quote": "March 27–28, 2027",
-        "sourceUrl": "https://www.athackctf.com/",
-        "basis": "stated"
-      },
-      "eligibility.studentStatusRequired": {
-        "quote": "Join hundreds of students",
         "sourceUrl": "https://www.athackctf.com/",
         "basis": "stated"
       }
