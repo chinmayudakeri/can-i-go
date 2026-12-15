@@ -604,7 +604,7 @@
       "country": "USA"
     },
     "eligibility": {
-      "studentStatusRequired": true,
+      "studentStatusRequired": null,
       "universities": null,
       "programs": null,
       "years": null,
@@ -635,11 +635,6 @@
     "evidence": {
       "beginnerFriendly": {
         "quote": "No experience required",
-        "sourceUrl": "https://hackbu.org/",
-        "basis": "stated"
-      },
-      "eligibility.studentStatusRequired": {
-        "quote": "College students",
         "sourceUrl": "https://hackbu.org/",
         "basis": "stated"
       },
