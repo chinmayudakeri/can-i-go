@@ -2170,7 +2170,7 @@
     "sourceUrls": [
       "https://hacklytics.io/"
     ],
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-14",
     "evidence": {
       "location": {
         "quote": "Klaus Advanced Computing Building, 266 Ferst Dr NW, Atlanta, GA, US",
@@ -2188,12 +2188,7 @@
         "basis": "stated"
       },
       "eligibility.studentStatusRequired": {
-        "quote": "Any student currently enrolled at a university",
-        "sourceUrl": "https://hacklytics.io/",
-        "basis": "stated"
-      },
-      "eligibility.universities": {
-        "quote": "Any student currently enrolled at a university",
+        "quote": "Any student currently enrolled at a university who is 18 or older.",
         "sourceUrl": "https://hacklytics.io/",
         "basis": "stated"
       },
@@ -2203,22 +2198,27 @@
         "basis": "stated"
       },
       "foodSupport": {
-        "quote": "meals and swag are covered",
+        "quote": "Meals, snacks and swag during the event are covered.",
         "sourceUrl": "https://hacklytics.io/",
         "basis": "stated"
       },
       "start": {
-        "quote": "2027-02-26T17:00:00-05:00",
+        "quote": "Starts: 2027-02-26T17:00:00-05:00",
         "sourceUrl": "https://hacklytics.io/",
         "basis": "stated"
       },
       "end": {
-        "quote": "2027-02-28T16:00:00-05:00",
+        "quote": "Ends: 2027-02-28T16:00:00-05:00",
         "sourceUrl": "https://hacklytics.io/",
         "basis": "stated"
       },
       "applicationDeadline": {
         "quote": "Applications close Jan 20, 2027",
+        "sourceUrl": "https://hacklytics.io/",
+        "basis": "stated"
+      },
+      "eligibility.universities": {
+        "quote": "Any student currently enrolled at a university",
         "sourceUrl": "https://hacklytics.io/",
         "basis": "stated"
       }
