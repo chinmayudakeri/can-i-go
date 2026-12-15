@@ -2251,7 +2251,7 @@
       "universities": "any",
       "programs": null,
       "years": null,
-      "experienceLevels": null,
+      "experienceLevels": "any",
       "otherRequirements": [
         "18 years of age or older by February 26, 2027"
       ]
@@ -2314,6 +2314,11 @@
       },
       "applicationDeadline": {
         "quote": "Regular: January 29th",
+        "sourceUrl": "https://hackillinois.org/",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "we welcome students of all skill levels!",
         "sourceUrl": "https://hackillinois.org/",
         "basis": "stated"
       }

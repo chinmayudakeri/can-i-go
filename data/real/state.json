@@ -561,5 +561,12 @@
     "textHash": "621f873c868444f734be97b65a1243494b7bcfb91b38b772f4496b3c125fe30b",
     "lastFetched": "2026-12-15T00:00:35.886Z",
     "outcome": "failed"
+  },
+  "page:https://hackillinois.org/#details": {
+    "textHash": "0d2f57086f9e2569f43b6f74c4a5fa5fdbc55f69e455aad1747ea9a277678b0f",
+    "lastFetched": "2026-12-15T00:01:53.523Z",
+    "outcome": "approved",
+    "listingId": "real-hackillinois-2027-02-26",
+    "supplementOf": "real-hackillinois-2027-02-26"
   }
 }
