@@ -5,9 +5,12 @@ import autoListings from "@data/real/auto-listings.json";
 import realListings from "@data/real/listings.json";
 import { CalendarToggle } from "@/components/CalendarToggle";
 import { NavLinks } from "@/components/NavLinks";
+import { siteUrl } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
+  // Absolute link-preview URLs once data/site.json has the site's address.
+  metadataBase: siteUrl() ?? undefined,
   title: { default: "Can I Go?", template: "%s · Can I Go?" },
   description: "Find student events and check whether you can actually go.",
   openGraph: { siteName: "Can I Go?", type: "website", description: "Find student events and check whether you can actually go." },
