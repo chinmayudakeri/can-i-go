@@ -61,6 +61,14 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
         run: npm run ingest -- --recheck --max-calls 10
+      # New FAQ, apply and travel pages linked from listings' own pages: they only fill missing fields,
+      # and every result is a pending record for review.
+      - name: Find details pages
+        if: steps.key.outputs.ready == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+        run: npm run ingest -- --find-details --max-calls 5
       - if: steps.key.outputs.ready == 'true'
         uses: peter-evans/create-pull-request@v7
         with:
@@ -72,6 +80,7 @@ jobs:
             Automated `npm run discover -- --ingest --auto-publish` run (allowlist only, at most 10 calls).
             Auto-added listings appear on the site labelled "Auto-added · not reviewed" once merged.
             Reviewed listings were re-checked (`npm run ingest -- --recheck`, at most 10 calls): unchanged pages
-            got a new last-verified date; changed ones are pending updates.
+            got a new last-verified date; changed ones are pending updates. New details pages linked from listings'
+            own pages were read (`npm run ingest -- --find-details`, at most 5 calls); what they fill is pending too.
             New pending records still need `npm run review`.
           delete-branch: true
