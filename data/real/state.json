@@ -783,5 +783,12 @@
     "textHash": "6fffa9caec8f55b54226c893b79b53d36ddd07c0601baa571d91e4f1214a3cb5",
     "lastFetched": "2026-12-15T00:35:30.210Z",
     "outcome": "failed"
+  },
+  "page:https://www.hackher413.com/apply": {
+    "textHash": "a60b853d069e6b20986da4f04c06d2ee2f4aa7d1191d2a24abf5129892dd049e",
+    "lastFetched": "2026-12-15T00:44:11.563Z",
+    "outcome": "approved",
+    "listingId": "real-hack-h-er413-2027-02-27",
+    "supplementOf": "real-hack-h-er413-2027-02-27"
   }
 }

@@ -2602,7 +2602,9 @@
       "programs": "any",
       "years": null,
       "experienceLevels": null,
-      "otherRequirements": null
+      "otherRequirements": [
+        "Currently enrolled, or graduated within the last 12 months."
+      ]
     },
     "teamSize": null,
     "registrationFee": null,
@@ -2620,7 +2622,8 @@
     "sourceUrl": "https://www.hackher413.com/",
     "sourceUrls": [
       "https://www.hackher413.com/",
-      "https://www.hackher413.com/faq"
+      "https://www.hackher413.com/faq",
+      "https://www.hackher413.com/apply"
     ],
     "lastVerified": "2026-12-14",
     "evidence": {
@@ -2657,6 +2660,11 @@
       "eligibility.studentStatusRequired": {
         "quote": "open to all students",
         "sourceUrl": "https://www.hackher413.com/faq",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "- Currently enrolled, or graduated within the last 12 months.",
+        "sourceUrl": "https://www.hackher413.com/apply",
         "basis": "stated"
       }
     },
