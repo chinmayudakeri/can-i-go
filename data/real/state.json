@@ -64,7 +64,7 @@
   },
   "page:https://ellehacks.com/": {
     "textHash": "c1f75fd2405e4cc63ad3410f4875888003b51d298ef07ed875230794c461d490",
-    "lastFetched": "2026-12-14T03:38:20.146Z",
+    "lastFetched": "2026-12-15T00:07:49.327Z",
     "outcome": "failed"
   },
   "page:https://hackbu.org/": {
@@ -449,8 +449,8 @@
     "outcome": "failed"
   },
   "page:https://jamhacks.ca/": {
-    "textHash": "d81ac0c7919c83a4c0617a9da68e85579619b28f5bdddb78f8c7e0a01e65c3c9",
-    "lastFetched": "2026-12-14T23:56:42.717Z",
+    "textHash": "46db6876ab0ccfade1a34a714104991139e50941231b9c76f218b9f1772982b6",
+    "lastFetched": "2026-12-15T00:07:08.715Z",
     "outcome": "failed"
   },
   "page:https://geesehacks.com/": {
@@ -599,6 +599,16 @@
     "outcome": "approved",
     "listingId": "real-hoohacks-2027-03-20",
     "supplementOf": "real-hoohacks-2027-03-20"
+  },
+  "page:https://hackthenorth.com/": {
+    "textHash": "7383411a13ff7900b536b7a307e7d784a6010f120842dbe7394864776875d5dc",
+    "lastFetched": "2026-12-15T00:06:55.795Z",
+    "outcome": "failed"
+  },
+  "page:https://cxc.uwdatascience.ca/": {
+    "textHash": "5f60dc5b9a82b80663e41c07feb6025f192a42b5558ab9e99c98bf2b625e68bc",
+    "lastFetched": "2026-12-15T00:07:04.650Z",
+    "outcome": "failed"
   },
   "page:https://sric.utoronto.ca/hacking-higher-ed/": {
     "textHash": "84dd368dab9346163703e5725396607c5cb714e18c08876e5f21479d03d1db60",
