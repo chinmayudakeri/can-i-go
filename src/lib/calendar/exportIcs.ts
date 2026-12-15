@@ -1,5 +1,6 @@
 import { eventHoursUnknown } from "../feasibility/attendance";
 import { trustOf } from "../format";
+import { CRLF, basicDate, escapeText, fold, utc } from "../icsText";
 import type { Opportunity } from "../types";
 import { localDateOfMs, nextDate } from "../zonedTime";
 
@@ -10,41 +11,6 @@ import { localDateOfMs, nextDate } from "../zonedTime";
  * is known, an all-day entry when only the date is. Deadlines are marked
  * transparent because they aren't time you're busy.
  */
-
-const CRLF = "\r\n";
-
-function escapeText(value: string): string {
-  return value.replace(/\\/g, "\\\\").replace(/;/g, "\;").replace(/,/g, "\\,").replace(/\r\n|\r|\n/g, "\\n");
-}
-
-/** Folds a content line at 75 octets without splitting a UTF-8 character. */
-function fold(line: string): string {
-  const encoder = new TextEncoder();
-  const out: string[] = [];
-  let current = "";
-  let bytes = 0;
-  for (const ch of line) {
-    const size = encoder.encode(ch).length;
-    const limit = out.length === 0 ? 75 : 74; // continuation lines start with a space
-    if (bytes + size > limit) {
-      out.push(current);
-      current = "";
-      bytes = 0;
-    }
-    current += ch;
-    bytes += size;
-  }
-  out.push(current);
-  return out.join(`${CRLF} `);
-}
-
-function utc(ms: number): string {
-  return new Date(ms).toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, "");
-}
-
-function basicDate(date: string): string {
-  return date.replace(/-/g, "");
-}
 
 function placeText(o: Opportunity): string | null {
   if (o.format === "online") return "Online";
