@@ -704,6 +704,16 @@ main {
   margin-bottom: 0.8rem;
 }
 
+.month-group + .month-group {
+  margin-top: 1.4rem;
+}
+
+.month-heading {
+  font-size: 1rem;
+  color: var(--muted);
+  margin: 0 0 0.6rem;
+}
+
 /* Profile */
 .profile-form {
   max-width: 640px;

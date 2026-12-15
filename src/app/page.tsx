@@ -11,7 +11,7 @@ import { useProfile } from "@/hooks/useProfile";
 import { useStudentContext, type StudentContextState } from "@/hooks/useStudentContext";
 import { feasibilityForAll } from "@/lib/feasibility/forOpportunity";
 import { ELIGIBILITY_LABELS } from "@/lib/eligibility";
-import { DEFAULT_FILTERS, closingSoon, getFeed, getFilterOptions, type FeedFilters, type FeedItem, type SortKey } from "@/lib/feed";
+import { DEFAULT_FILTERS, closingSoon, getFeed, getFilterOptions, groupByStartMonth, type FeedFilters, type FeedItem, type SortKey } from "@/lib/feed";
 import { parseFeedParams, toFeedParams } from "@/lib/feedParams";
 import { TYPE_LABELS, trustOf } from "@/lib/format";
 import type { Opportunity, StudentProfile } from "@/lib/types";
@@ -280,6 +280,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
           <>
             <FeedSection
               hasProfile={profile !== null}
+              byMonth={sort === "start"}
               id="real-listings"
               title="Real listings"
               note={
@@ -300,6 +301,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
             {opportunities.some((o) => trustOf(o).kind === "auto") && (
               <FeedSection
                 hasProfile={profile !== null}
+                byMonth={sort === "start"}
                 id="auto-listings"
                 title="Auto-added (not reviewed)"
                 note="Found automatically, not reviewed yet. Check the official page."
@@ -312,6 +314,7 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
             )}
             <FeedSection
               hasProfile={profile !== null}
+              byMonth={sort === "start"}
               id="demo-listings"
               title="Demo (fictional)"
               note="Made-up events for trying the app."
@@ -381,6 +384,7 @@ function FeedSection({
   student,
   shortlist,
   hasProfile,
+  byMonth = false,
 }: {
   id: string;
   title: string;
@@ -391,6 +395,8 @@ function FeedSection({
   student: StudentContextState;
   shortlist: ShortlistProps;
   hasProfile: boolean;
+  /** Sorted by start date: a heading for each month. */
+  byMonth?: boolean;
 }) {
   const checks = useMemo(
     () => feasibilityForAll(items.map((i) => i.opportunity), student.status === "ready" ? student.ctx : null, now),
@@ -407,19 +413,24 @@ function FeedSection({
       {items.length === 0 ? (
         <p className="muted">{empty}</p>
       ) : (
-        <div className="cards">
-          {items.map((item) => (
-            <OpportunityCard
-              key={item.opportunity.id}
-              item={item}
-              now={now}
-              feasibility={showFeasibility ? (checks.get(item.opportunity.id) ?? null) : "off"}
-              hasProfile={hasProfile}
-              saved={shortlist.isSaved(item.opportunity.id)}
-              onToggleSave={() => shortlist.toggle(item.opportunity.id)}
-            />
-          ))}
-        </div>
+        (byMonth ? groupByStartMonth(items) : [{ month: "all", label: null, items }]).map((group) => (
+          <div key={group.month} className="month-group">
+            {group.label && <h3 className="month-heading">{group.label}</h3>}
+            <div className="cards">
+              {group.items.map((item) => (
+                <OpportunityCard
+                  key={item.opportunity.id}
+                  item={item}
+                  now={now}
+                  feasibility={showFeasibility ? (checks.get(item.opportunity.id) ?? null) : "off"}
+                  hasProfile={hasProfile}
+                  saved={shortlist.isSaved(item.opportunity.id)}
+                  onToggleSave={() => shortlist.toggle(item.opportunity.id)}
+                />
+              ))}
+            </div>
+          </div>
+        ))
       )}
     </section>
   );
