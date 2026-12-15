@@ -534,6 +534,9 @@ export interface LocationValue {
  * states it; it is never derived from the city or province.
  */
 const INSTITUTION = /\b(?:university|college|institute|campus|school|polytechnic|centre|center|hall|building)\b/i;
+/** "UCLA", "UBC", "MIT": a school's initials, not a city. */
+const ACRONYM = /^[A-Z]{3,6}$/;
+const CITY_ACRONYMS = /^(?:NYC|DC)$/;
 /** Real cities named after their campus. */
 const CAMPUS_CITIES = /^(?:state college|college park|college station|university park|university city)$/i;
 
@@ -543,7 +546,8 @@ export function checkLocation(value: Partial<LocationValue>, quote: string): Che
   const proposed = (v: unknown) => typeof v === "string" && v.trim() !== "";
   const result: LocationValue = { venue: part(value.venue), city: part(value.city), region: part(value.region), country: part(value.country) };
   // "Purdue University" proposed as the city is a venue: keep it there (or drop it if a venue is already given).
-  const institutionAsCity = result.city !== null && INSTITUTION.test(result.city) && !CAMPUS_CITIES.test(result.city);
+  const institutionAsCity =
+    result.city !== null && ((INSTITUTION.test(result.city) && !CAMPUS_CITIES.test(result.city)) || (ACRONYM.test(result.city) && !CITY_ACRONYMS.test(result.city)));
   if (institutionAsCity) {
     result.venue ??= result.city;
     result.city = null;
