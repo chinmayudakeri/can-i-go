@@ -46,7 +46,7 @@ Open http://localhost:3000. Start at **Profile**, fill in a few fields and save.
 | `npm run ingest`    | Fetch configured feeds and extract events into `data/real/pending.json` |
 | `npm run ingest -- --url <link>` | Extract one event page you choose |
 | `npm run review`    | Approve or reject pending events in the terminal |
-| `npm run ui-check`  | After `npm run build`: drive the built app in headless Chrome at 1280px and 390px, with the switch off and on, checking layout, labels, keyboard focus and the main flows; screenshots go to `.ui-check/` |
+| `npm run ui-check`  | After `npm run build`: drive the built app in headless Chrome at 1280px and 390px, with the switch off and on, checking layout, labels, keyboard focus, axe WCAG A/AA rules (including contrast) and the main flows; screenshots go to `.ui-check/` |
 
 With the Vitest extension installed, you can also run or debug single tests from the **Testing** sidebar (the flask icon).
 
@@ -260,7 +260,7 @@ Calendar checks are optional. A switch in the header (**Use my calendar**, a key
 - **Touch and layout.** Touch targets of at least 44px, with no horizontal scrolling at phone width.
 - **Labels.** Every control has a label. Results and errors are announced with `role="status"` and `role="alert"`.
 
-`npm run ui-check` checks layout, labels, keyboard focus and the main flows in a real browser.
+`npm run ui-check` checks layout, labels, keyboard focus, axe WCAG A/AA rules and the main flows in a real browser.
 
 ### Privacy
 
