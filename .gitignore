@@ -14,4 +14,6 @@ data/real/*.tmp
 .ui-check/
 *.ics
 !src/lib/calendar/fixtures/*.ics
+# The /events.ics route's folder (code, not a calendar file).
+!src/app/events.ics/
 .ui-check/
