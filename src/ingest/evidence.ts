@@ -243,6 +243,14 @@ export function checkDate(
   if (m[4] === undefined) return { ok: true, value: date };
   const [hour, minute] = [Number(m[4]), Number(m[5])];
   if (quoteHasTime(quote, hour, minute)) return { ok: true, value: `${date}T${m[4]}:${m[5]}` };
+  // A time quote that's an exact instant ("Starts: 2027-02-13T14:00:00.000Z") is UTC, never local digits:
+  // the time comes from converting it in the event's zone, on the date the date quote verified.
+  const timeInstants = timeQuote ? [...timeQuote.matchAll(ISO_INSTANT)] : [];
+  if (timeInstants.length) {
+    const converted = zone ? checkInstant(date, timeInstants, zone) : null;
+    if (converted?.ok && converted.value.length > date.length) return { ok: true, value: converted.value, note: `time from the separate time quote, ${converted.note}` };
+    return { ok: true, value: date, note: "the time quote gives an exact UTC time that isn't on this date in the event's zone (or the zone isn't known); kept the date only" };
+  }
   if (timeQuote && quoteHasTime(timeQuote, hour, minute)) return { ok: true, value: `${date}T${m[4]}:${m[5]}`, note: "time from the separate time quote" };
   return { ok: true, value: date, note: `time ${m[4]}:${m[5]} is not in the quote${timeQuote ? " or the time quote" : ""}; kept the date only` };
 }

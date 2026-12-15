@@ -211,7 +211,7 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
       report.timeQuote = timeQuote;
       if (!verifiedTimeQuote) report.reason = [report.reason, "time quote is not verbatim in one line of the page text"].filter(Boolean).join("; ");
     }
-    if (report.status === "kept" && report.reason === "time from the separate time quote" && verifiedTimeQuote) timeQuotesUsed.set(field, verifiedTimeQuote);
+    if (report.status === "kept" && report.reason?.startsWith("time from the separate time quote") && verifiedTimeQuote) timeQuotesUsed.set(field, verifiedTimeQuote);
     return local;
   }
 

@@ -402,6 +402,15 @@ describe("checkDate with an exact UTC instant", () => {
     expect(checkDate("2027-02-13", "Ends: 2027-02-14T03:00:00Z", [], null, null, "America/Toronto")).toMatchObject({ ok: true, value: "2027-02-13T22:00" });
   });
 
+  it("converts an instant in the separate time quote too, never reading its digits as local (CalgaryHacks re-read)", () => {
+    const dateQuote = "CalgaryHacks 2027 runs February 13 to 14, 2027.";
+    expect(checkDate("2027-02-13T14:00", dateQuote, [], quote, null, "America/Toronto")).toMatchObject({ ok: true, value: "2027-02-13T09:00" });
+    expect(checkDate("2027-02-14T22:00", dateQuote, [], "Ends: 2027-02-14T22:00:00.000Z", null, "America/Toronto")).toMatchObject({ ok: true, value: "2027-02-14T17:00" });
+    // No zone, or the instant is on another local day: keep only the date.
+    expect(checkDate("2027-02-13T14:00", dateQuote, [], quote)).toMatchObject({ ok: true, value: "2027-02-13" });
+    expect(checkDate("2027-02-14T03:00", dateQuote, [], "Ends: 2027-02-14T03:00:00Z", null, "America/Toronto")).toMatchObject({ ok: true, value: "2027-02-14" });
+  });
+
   it("without a zone keeps only a date that's the same across the Americas and Europe", () => {
     expect(checkDate("2027-02-13T14:00", quote)).toMatchObject({ ok: true, value: "2027-02-13" });
     expect(checkDate("2027-02-14", "Ends: 2027-02-14T22:00:00.000Z").ok).toBe(false);
