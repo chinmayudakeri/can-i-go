@@ -61,7 +61,7 @@ describe("exportShortlistIcs", () => {
 
   it("escapes text and folds long lines at 75 octets", () => {
     const text = exportShortlistIcs([makeOpportunity({ name: "Hack; the, North\\ — a very long name that keeps going well past the line limit é" })], NOW);
-    expect(text).toContain("Hack\; the\\, North\\\\");
+    expect(text).toContain("Hack\\; the\\, North\\\\");
     for (const line of text.split("\r\n")) expect(new TextEncoder().encode(line).length).toBeLessThanOrEqual(75);
     expect(reparse(text).events[1].title).toBe("[DEMO] Hack; the, North\\ — a very long name that keeps going well past the line limit é");
   });
