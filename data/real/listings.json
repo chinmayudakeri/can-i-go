@@ -1836,25 +1836,25 @@
     "sourceUrls": [
       "https://www.syntaxhacks.org/"
     ],
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-14",
     "evidence": {
       "eligibility.studentStatusRequired": {
-        "quote": "for high school and college students",
+        "quote": "hackathon for high school and college students.",
         "sourceUrl": "https://www.syntaxhacks.org/",
         "basis": "stated"
       },
       "registrationFee": {
-        "quote": "SyntaxHacks 2026 is a free, fully online hackathon",
+        "quote": "SyntaxHacks 2026 is a free",
         "sourceUrl": "https://www.syntaxhacks.org/",
         "basis": "stated"
       },
       "start": {
-        "quote": "Dec 14, 2026 – Jan 17, 2027",
+        "quote": "Starts: 2026-12-14T00:00:00-05:00",
         "sourceUrl": "https://www.syntaxhacks.org/",
         "basis": "stated"
       },
       "end": {
-        "quote": "Dec 14, 2026 – Jan 17, 2027",
+        "quote": "Ends: 2027-01-17T17:00:00-05:00",
         "sourceUrl": "https://www.syntaxhacks.org/",
         "basis": "stated"
       }
@@ -1862,13 +1862,13 @@
     "id": "real-syntaxhacks-2026-12-14",
     "timezone": "America/New_York",
     "start": "2026-12-14T00:00:00-05:00",
-    "end": "2027-01-17T23:59:59-05:00",
+    "end": "2027-01-17T17:00:00-05:00",
     "applicationDeadline": null,
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "The event is fully online and uses an offset of -05:00, which corresponds to Eastern Standard Time (America/New_York).",
-      "confirmedOn": "2026-12-13"
+      "note": "The event schedule uses an offset of UTC-05:00, which corresponds to the Eastern Time zone typically represented by America/New_York.",
+      "confirmedOn": "2026-12-14"
     }
   },
   {
