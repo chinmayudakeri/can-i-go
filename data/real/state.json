@@ -965,8 +965,8 @@
     "outcome": "failed"
   },
   "page:https://hackmcgill.com/": {
-    "textHash": "ae4b33e6797545dfd6a4c8884b910285e5b06f6bf6a9153810e0dd917e19d92a",
-    "lastFetched": "2026-12-15T06:24:38.318Z",
+    "textHash": "149a0228a61debae314641a40c036742551bf34628a558a5fc5043dae290d071",
+    "lastFetched": "2026-12-15T06:51:11.085Z",
     "outcome": "failed"
   },
   "page:https://hackaz.io/": {
@@ -1019,5 +1019,10 @@
     "lastFetched": "2026-12-15T06:45:29.532Z",
     "outcome": "approved",
     "listingId": "real-hackusu-2027-02-19"
+  },
+  "page:https://pickhacks.io/": {
+    "textHash": "c6a30b73673d4aaed5cf103efec766d3b445319d1fbadef952f05d7fa67ae7f1",
+    "lastFetched": "2026-12-15T06:51:18.066Z",
+    "outcome": "failed"
   }
 }
