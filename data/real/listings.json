@@ -324,13 +324,8 @@
     "sourceUrls": [
       "https://hackcanada.org/"
     ],
-    "lastVerified": "2026-12-14",
+    "lastVerified": "2026-12-15",
     "evidence": {
-      "location": {
-        "quote": "January 8-10, 2027 | Myhal Centre @Uoft | In-person event",
-        "sourceUrl": "https://hackcanada.org/",
-        "basis": "stated"
-      },
       "teamSize": {
         "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
         "sourceUrl": "https://hackcanada.org/",
@@ -353,11 +348,6 @@
       },
       "eligibility.experienceLevels": {
         "quote": "First-time hackers are very welcome — no experience needed.",
-        "sourceUrl": "https://hackcanada.org/",
-        "basis": "stated"
-      },
-      "eligibility.otherRequirements": {
-        "quote": "Any student in high school or university.",
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       },
@@ -391,7 +381,17 @@
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       },
+      "location": {
+        "quote": "January 8-10, 2027 | Myhal Centre @Uoft | In-person event",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
       "eligibility.years": {
+        "quote": "Any student in high school or university.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
         "quote": "Any student in high school or university.",
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
