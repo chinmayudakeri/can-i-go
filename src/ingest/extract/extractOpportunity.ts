@@ -246,10 +246,10 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   // Eligibility
   const eligibility: EligibilityRequirements = {
     studentStatusRequired: verify<boolean>("eligibility.studentStatusRequired", readField(eligibilityRaw.studentStatusRequired), checkStudentStatus),
-    universities: verify<string[] | "any">("eligibility.universities", readRequirement(eligibilityRaw.universities), checkRequirement(null)),
+    universities: verify<string[] | "any">("eligibility.universities", readRequirement(eligibilityRaw.universities), checkRequirement(null, "universities")),
     programs: verify("eligibility.programs", readRequirement(eligibilityRaw.programs), checkPrograms),
-    years: verify("eligibility.years", readRequirement(eligibilityRaw.years), checkRequirement(STUDY_YEARS)),
-    experienceLevels: verify("eligibility.experienceLevels", readRequirement(eligibilityRaw.experienceLevels), checkRequirement(EXPERIENCE_LEVELS)),
+    years: verify("eligibility.years", readRequirement(eligibilityRaw.years), checkRequirement(STUDY_YEARS, "years")),
+    experienceLevels: verify("eligibility.experienceLevels", readRequirement(eligibilityRaw.experienceLevels), checkRequirement(EXPERIENCE_LEVELS, "experienceLevels")),
     otherRequirements: verify<string[]>("eligibility.otherRequirements", readField(eligibilityRaw.otherRequirements), checkOtherRequirements(text)),
   };
   for (const key of Object.keys(eligibility) as (keyof EligibilityRequirements)[]) keepEvidence(`eligibility.${key}`);

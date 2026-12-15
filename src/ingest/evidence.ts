@@ -332,11 +332,41 @@ export function checkStudentStatus(value: boolean, quote: string): Check<boolean
 const OPEN_TO_ALL =
   /\b(?:open to (?:all|any|everyone|anyone)|all (?:students|levels|skill levels|years|programs|majors|disciplines|universities|schools|backgrounds|experience levels)|any (?:student|program|major|year|university|school|level|discipline|background|experience level)|anyone|everyone|regardless of|no (?:prior )?experience (?:is )?(?:required|needed|necessary))\b/i;
 
-/** A requirement list (`"any"` or values from `allowed`). Program names must match PROGRAMS exactly. */
-export function checkRequirement<T extends string>(allowed: readonly T[] | null) {
+/** What an "open to all" quote can be about. A quote naming only other dimensions can't open this one. */
+const DIMENSIONS = {
+  universities: /\b(?:universities|schools|colleges|institutions|any (?:university|school|college|institution)|from (?:anywhere|all over|around the world|across))\b/i,
+  programs: /\b(?:programs?|majors?|disciplines?|faculty|faculties|fields?|backgrounds?)\b/i,
+  years: /\b(?:years?|year of study)\b/i,
+  experienceLevels: /\b(?:experience|skill|levels?|beginners?|first[- ]time|veterans?)\b/i,
+} as const;
+export type RequirementDimension = keyof typeof DIMENSIONS;
+
+/**
+ * Each "open to all" phrase in the quote, with the dimensions it's about: the phrase plus the next
+ * three words. "open to any major" is about programs; "Everyone is welcome" about nothing in particular ([]).
+ */
+function openings(quote: string): RequirementDimension[][] {
+  const all = new RegExp(OPEN_TO_ALL.source, "gi");
+  return [...quote.matchAll(all)].map((m) => {
+    const window = quote.slice(m.index, m.index + m[0].length) + " " + quote.slice(m.index + m[0].length).split(/\s+/).slice(0, 4).join(" ");
+    return (Object.keys(DIMENSIONS) as RequirementDimension[]).filter((d) => DIMENSIONS[d].test(window));
+  });
+}
+
+/**
+ * A requirement list (`"any"` or values from `allowed`). Program names must match PROGRAMS exactly.
+ * With a `dimension`, "any" also needs the quote to be about it, or about nothing in particular:
+ * "open to any major" opens programs, not universities.
+ */
+export function checkRequirement<T extends string>(allowed: readonly T[] | null, dimension?: RequirementDimension) {
   return (value: T[] | "any", quote = ""): Check<T[] | "any"> => {
     if (value === "any") {
-      return OPEN_TO_ALL.test(quote) ? { ok: true, value } : { ok: false, reason: "quote does not explicitly say it is open to everyone" };
+      const opens = openings(quote);
+      if (opens.length === 0) return { ok: false, reason: "quote does not explicitly say it is open to everyone" };
+      if (dimension && !opens.some((dims) => dims.length === 0 || dims.includes(dimension))) {
+        return { ok: false, reason: `quote opens ${[...new Set(opens.flat())].join(", ")}, not ${dimension}` };
+      }
+      return { ok: true, value };
     }
     if (!Array.isArray(value) || value.length === 0 || !value.every((v) => typeof v === "string" && v.trim())) {
       return { ok: false, reason: 'must be "any" or a non-empty list' };
@@ -349,7 +379,7 @@ export function checkRequirement<T extends string>(allowed: readonly T[] | null)
   };
 }
 
-export const checkPrograms = checkRequirement(PROGRAMS);
+export const checkPrograms = checkRequirement(PROGRAMS, "programs");
 
 export function checkTimeZone(value: string): Check<string> {
   return isValidTimeZone(value) ? { ok: true, value } : { ok: false, reason: `"${String(value)}" is not an IANA timezone` };

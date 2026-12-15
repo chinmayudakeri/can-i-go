@@ -4,6 +4,7 @@ import {
   checkLocation,
   checkMoney,
   checkPrograms,
+  checkRequirement,
   checkStudentStatus,
   checkSupport,
   checkTeamSize,
@@ -305,5 +306,29 @@ describe("checkStudentStatus", () => {
   it("needs wording that opens the event beyond students for false", () => {
     expect(checkStudentStatus(false, "Everyone is welcome, regardless of their background or skill level.").ok).toBe(true);
     expect(checkStudentStatus(false, "Students from all programs are welcome.").ok).toBe(false);
+  });
+});
+
+describe("checkRequirement with a dimension", () => {
+  const opens = (dimension: "universities" | "programs" | "years" | "experienceLevels", quote: string) => checkRequirement(null, dimension)("any", quote).ok;
+
+  it("doesn't let an opening about one dimension open another", () => {
+    expect(opens("programs", "free for every student, open to any major.")).toBe(true);
+    expect(opens("universities", "free for every student, open to any major.")).toBe(false);
+    expect(opens("years", "we welcome students of all skill levels!")).toBe(false);
+    expect(opens("experienceLevels", "we welcome students of all skill levels!")).toBe(true);
+  });
+
+  it("lets a general opening cover every dimension", () => {
+    for (const d of ["universities", "programs", "years"] as const) {
+      expect(opens(d, "TreeHacks applications are open to any enrolled college student (undergrad or grad) from all over the world.")).toBe(true);
+      expect(opens(d, "Everyone is welcome, regardless of their background or skill level.")).toBe(true);
+    }
+  });
+
+  it("reads each opening on its own", () => {
+    const quote = "Any undergraduate university student age 18 or older from any school or major can attend!";
+    expect(opens("universities", quote)).toBe(true);
+    expect(opens("programs", quote)).toBe(true);
   });
 });
