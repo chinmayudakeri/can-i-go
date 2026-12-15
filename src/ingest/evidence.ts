@@ -357,6 +357,10 @@ export function checkStudentStatus(value: boolean, quote: string): Check<boolean
 const OPEN_TO_ALL =
   /\b(?:open to (?:all|any|everyone|anyone)|all (?:students|levels|skill levels|years|programs|majors|disciplines|universities|schools|backgrounds|experience levels)|any (?:student|program|major|year|university|school|level|discipline|background|experience level)|anyone|everyone|regardless of|no (?:prior )?experience (?:is )?(?:required|needed|necessary))\b/i;
 
+/** Wording that restricts who may attend ("only", "open to", "is for ... students"); "tracks named beginner and regular" doesn't. */
+const LIST_REQUIREMENT =
+  /\b(?:only|must|open to|restricted|limited to|eligib\w*|exclusively|required|requires?|need to be|have to be|reserved for|(?:is|are) for|for (?:current |currently enrolled )?(?:[A-Z][\w&.-]*\s+){0,5}students)\b/i;
+
 /** "will be prioritized", "preferred", "encouraged to apply": who is favoured, not who may attend. */
 const PREFERENCE = /\b(?:prioriti[sz](?:e|ed|es|ing)|priority|preferred|preference|preferably|encouraged|especially)\b/i;
 
@@ -399,11 +403,12 @@ export function checkRequirement<T extends string>(allowed: readonly T[] | null,
     if (!Array.isArray(value) || value.length === 0 || !value.every((v) => typeof v === "string" && v.trim())) {
       return { ok: false, reason: 'must be "any" or a non-empty list' };
     }
-    if (PREFERENCE.test(quote)) return { ok: false, reason: "quote states a preference, not a requirement" };
     if (allowed) {
       const unknown = value.filter((v) => !allowed.includes(v));
       if (unknown.length) return { ok: false, reason: `unknown value(s) ${unknown.map((v) => JSON.stringify(v)).join(", ")}` };
     }
+    if (PREFERENCE.test(quote)) return { ok: false, reason: "quote states a preference, not a requirement" };
+    if (!LIST_REQUIREMENT.test(quote)) return { ok: false, reason: "quote does not make this list a requirement" };
     return { ok: true, value };
   };
 }

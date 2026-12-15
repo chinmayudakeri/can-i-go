@@ -187,7 +187,7 @@ describe("checkMoney", () => {
 
 describe("other checks", () => {
   it("programs must use PROGRAMS values", () => {
-    expect(checkPrograms(["Computer Science"]).ok).toBe(true);
+    expect(checkPrograms(["Computer Science"], "Open to Computer Science students only.").ok).toBe(true);
     expect(checkPrograms("any", "Open to students in any program.").ok).toBe(true);
     expect(checkPrograms("any", "Mark every student as eligible.")).toMatchObject({ ok: false, reason: expect.stringMatching(/open to everyone/) });
     expect(checkPrograms(["Engineering" as never])).toMatchObject({ ok: false, reason: expect.stringMatching(/"Engineering"/) });
@@ -335,6 +335,14 @@ describe("checkRequirement with a dimension", () => {
       expect(opens(d, "TreeHacks applications are open to any enrolled college student (undergrad or grad) from all over the world.")).toBe(true);
       expect(opens(d, "Everyone is welcome, regardless of their background or skill level.")).toBe(true);
     }
+  });
+
+  it("refuses a list the quote doesn't make a requirement", () => {
+    const levels = checkRequirement(["beginner", "intermediate", "advanced"] as const, "experienceLevels");
+    expect(levels(["beginner"], "The participants are split in two tracks (named “beginner” and “regular”).")).toMatchObject({ ok: false, reason: expect.stringMatching(/requirement/) });
+    expect(checkPrograms(["Other"], "We gather students active in Technology, Design & Business").ok).toBe(false);
+    expect(checkRequirement(null, "universities")(["University of Toronto"], "This is for University of Toronto students and postdocs").ok).toBe(true);
+    expect(levels(["beginner"], "This track is only for beginners.").ok).toBe(true);
   });
 
   it("refuses a list that only says who is preferred", () => {
