@@ -6,6 +6,7 @@ import type { CallBudget } from "../budget";
 import { listingId } from "../dedupe";
 import {
   checkBoolean,
+  checkStudentStatus,
   checkDate,
   checkLocation,
   checkMoney,
@@ -244,7 +245,7 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
 
   // Eligibility
   const eligibility: EligibilityRequirements = {
-    studentStatusRequired: verify<boolean>("eligibility.studentStatusRequired", readField(eligibilityRaw.studentStatusRequired), checkBoolean),
+    studentStatusRequired: verify<boolean>("eligibility.studentStatusRequired", readField(eligibilityRaw.studentStatusRequired), checkStudentStatus),
     universities: verify<string[] | "any">("eligibility.universities", readRequirement(eligibilityRaw.universities), checkRequirement(null)),
     programs: verify("eligibility.programs", readRequirement(eligibilityRaw.programs), checkPrograms),
     years: verify("eligibility.years", readRequirement(eligibilityRaw.years), checkRequirement(STUDY_YEARS)),

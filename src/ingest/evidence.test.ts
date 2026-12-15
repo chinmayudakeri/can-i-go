@@ -4,6 +4,7 @@ import {
   checkLocation,
   checkMoney,
   checkPrograms,
+  checkStudentStatus,
   checkSupport,
   checkTeamSize,
   checkTimeZone,
@@ -279,5 +280,30 @@ describe("checkLocation", () => {
       reason: "neither the venue nor the city appears in the quote",
     });
     expect(checkLocation({ venue: null, city: "Rome", region: null, country: null }, "Our Chromebook lab").ok).toBe(false);
+  });
+});
+
+describe("checkStudentStatus", () => {
+  it.each([
+    "Hack Western applications are open to post-secondary students from across the world.",
+    "Any student in high school or university.",
+    "you can only participate if you have not yet graduated from university but are studying as a student.",
+    "for high school and college students",
+    "All undergraduate and masters students are welcome.",
+    "Yes, you must be a current university student.",
+  ])("accepts a requirement: %j", (quote) => {
+    expect(checkStudentStatus(true, quote)).toEqual({ ok: true, value: true });
+  });
+
+  it.each(["Over one weekend, college students work in teams", "Join hundreds of students", "A free, in-person weekend for student builders", "Hack(H)er413 is a collegiate hackathon", "free for every student"])(
+    "refuses a description of who comes: %j",
+    (quote) => {
+      expect(checkStudentStatus(true, quote).ok).toBe(false);
+    },
+  );
+
+  it("needs wording that opens the event beyond students for false", () => {
+    expect(checkStudentStatus(false, "Everyone is welcome, regardless of their background or skill level.").ok).toBe(true);
+    expect(checkStudentStatus(false, "Students from all programs are welcome.").ok).toBe(false);
   });
 });

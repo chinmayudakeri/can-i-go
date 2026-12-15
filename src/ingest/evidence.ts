@@ -302,6 +302,28 @@ export function checkBoolean(value: boolean): Check<boolean> {
   return typeof value === "boolean" ? { ok: true, value } : { ok: false, reason: "must be true or false" };
 }
 
+const STUDENT_WORD = /\b(?:students?|enrolled|enrollment|enrolment)\b/i;
+/** Wording that makes student status a condition of attending, not a description of who usually comes. */
+const STUDENT_REQUIREMENT =
+  /\b(?:must|only|open to|eligible|eligibility|required|requires?|need to be|have to be|currently|current|enrolled|welcomed?|can (?:join|apply|attend|participate)|may (?:join|apply|attend|participate)|any|all|if you (?:are|will be)|who are)\b|\bfor (?:(?:high school|college|university|undergraduate|graduate|post-?secondary|and|or),?\s+)+students\b/i;
+const NOT_STUDENTS_ONLY =
+  /\b(?:everyone|anyone|open to the public|non-?students?|regardless|professionals?|not (?:need|have|required)|(?:don['’]t|do not) (?:need|have) to be|no student)\b/i;
+
+/**
+ * Student status: `true` needs a quote that makes it a condition ("open to all current students",
+ * "you must be enrolled"); "college students work in teams" only describes who comes. `false` needs
+ * wording that opens it beyond students ("everyone is welcome").
+ */
+export function checkStudentStatus(value: boolean, quote: string): Check<boolean> {
+  if (typeof value !== "boolean") return { ok: false, reason: "must be true or false" };
+  if (value) {
+    if (!STUDENT_WORD.test(quote) || !STUDENT_REQUIREMENT.test(quote)) return { ok: false, reason: "quote does not make being a student a requirement" };
+  } else if (!NOT_STUDENTS_ONLY.test(quote)) {
+    return { ok: false, reason: "quote does not say non-students can attend" };
+  }
+  return { ok: true, value };
+}
+
 /**
  * Wording that explicitly opens a requirement to everyone. An "any" claim
  * needs one of these in its quote: a stated but unrelated sentence (or an
