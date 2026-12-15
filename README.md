@@ -84,7 +84,7 @@ src/ingest/             Stage 2 pipeline. Node-only, never imported by the app
 scripts/                ingest and review CLIs
 src/hooks/              React hooks for loading data and profile
 src/components/         UI pieces (cards, badges, cost list…)
-src/app/                Pages: / (Discover), /events/[id], /shortlist, /calendar, /profile, /privacy, /about (How it works)
+src/app/                Pages: / (Discover), /events/[id], /shortlist, /calendar, /profile, /privacy, /about (How it works); /events.ics (calendar feed)
 ```
 
 ### Rules the app follows
@@ -94,7 +94,7 @@ src/app/                Pages: / (Discover), /events/[id], /shortlist, /calendar
 - **Costs:** each line is listed separately (registration, travel, and lodging for multi-day in-person events). A **Total** appears only when every line is known. Otherwise the card shows "Known so far: $X. Not included: …".
 - **Currency:** amounts are in CAD. Amounts in different currencies are never added together or compared with your budget, and any non-CAD amount is shown with its prefix (e.g. `US$25`).
 - **Programs:** the profile uses a fixed dropdown (`PROGRAMS` in `src/lib/types.ts`), and event requirements must use the same values, so matching is exact. `Other` against a restricted list is *Needs confirmation*. Source data with an unknown program value is rejected by `validate.ts`.
-- **Deadlines:** when only the date is known (`exactCutoffUnknown`), the deadline is stored as the end of that day. It shows as "may already be closed" during its last 24 hours. Discover hides closed and past events by default (a passed deadline, or an event that has ended even if it never published a deadline), and a **Closing soon** line names the shown real events whose applications close within a week. Sorted by start date, events sit under a heading for the month they start.
+- **Deadlines:** when only the date is known (`exactCutoffUnknown`), the deadline is stored as the end of that day. It shows as "may already be closed" during its last 24 hours. Discover hides closed and past events by default (a passed deadline, or an event that has ended even if it never published a deadline), and a **Closing soon** line names the shown real events whose applications close within a week. Sorted by start date, events sit under a heading for the month they start. The **Calendar feed (.ics)** link (`/events.ics`) is a subscribable calendar of every reviewed listing that hasn't ended, plus its application deadline while open, built from public listing data at deploy time and refreshed daily (`src/lib/eventFeed.ts`; entries are free time, and it imports none of the browser-only calendar code).
 - **Relevance:** reasons for and against come from interests, beginner support, format preference, travel, and budget. Sorting by relevance uses *reasons for minus reasons against*, and both counts are shown on the card. Travel time between cities isn't estimated yet, and the app says so instead of guessing.
 
 ## Stage 2: real listings
