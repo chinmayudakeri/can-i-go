@@ -3056,10 +3056,11 @@
     "foodSupport": null,
     "travelSupport": null,
     "tags": [],
-    "beginnerFriendly": null,
+    "beginnerFriendly": true,
     "sourceUrl": "https://www.cusec.net/",
     "sourceUrls": [
-      "https://www.cusec.net/"
+      "https://www.cusec.net/",
+      "https://2027.cusec.net/"
     ],
     "lastVerified": "2026-12-14",
     "evidence": {
@@ -3076,6 +3077,11 @@
       "end": {
         "quote": "CUSEC 2027 — January 7–9, Montréal",
         "sourceUrl": "https://www.cusec.net/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "First-years are welcome",
+        "sourceUrl": "https://2027.cusec.net/",
         "basis": "stated"
       }
     },
