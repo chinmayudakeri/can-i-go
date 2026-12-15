@@ -158,6 +158,9 @@ export function htmlToText(html: string, baseUrl?: string): string {
     const raw = href ? decodeEntities(href[1] ?? href[2] ?? href[3] ?? "").trim() : "";
     try {
       const url = new URL(raw, baseUrl);
+      // Cloudflare's email protection re-scrambles this fragment on every request: without dropping it,
+      // the page text (and its hash) would change each time and every re-read would cost an AI call.
+      if (url.pathname === "/cdn-cgi/l/email-protection") url.hash = "";
       if ((url.protocol === "http:" || url.protocol === "https:") && !seen.has(url.href)) {
         seen.add(url.href);
         links.push(label ? `- ${label}: ${url.href}` : `- ${url.href}`);

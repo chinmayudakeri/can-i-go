@@ -27,6 +27,14 @@ describe("htmlToText", () => {
     expect(text).not.toContain("javascript:");
   });
 
+  it("drops Cloudflare's per-request email-protection fragment so the text is stable between reads", () => {
+    const page = (hex: string) => `<p>Contact <a href="/cdn-cgi/l/email-protection#${hex}">email us</a></p>`;
+    const a = htmlToText(page("741e01101311341c15"), "https://hack.example/");
+    expect(a).toBe(htmlToText(page("244e51404341644c45"), "https://hack.example/"));
+    expect(a).toContain("- email us: https://hack.example/cdn-cgi/l/email-protection");
+    expect(htmlToText(`<a href="/faq#apply">FAQ</a>`, "https://hack.example/")).toContain("https://hack.example/faq#apply");
+  });
+
   it("removes zero-width and bidi control characters", () => {
     expect(htmlToText("<p>Dead​line: Nov‮ 1</p>")).toBe("Deadline: Nov 1");
   });
