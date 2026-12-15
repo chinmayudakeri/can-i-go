@@ -148,6 +148,9 @@ async function run(viewport: (typeof VIEWPORTS)[number]): Promise<void> {
   if (await page.getByLabel(/Usual travel time/).count()) fail(`${viewport.name} off profile`, "travel settings shown while off");
   await visit("/events/demo-lakeshore-hacks", "off detail");
   await expectAbsent(page, `${viewport.name} off detail`, /Can you attend\?|attendance feasibility/i);
+  // One event as a calendar file, even with the switch off: it uses no calendar data.
+  const [oneIcs] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /as a calendar file/ }).click()]);
+  if (oneIcs.suggestedFilename() !== "demo-lakeshore-hacks.ics") fail(`${viewport.name} off detail`, `unexpected download ${oneIcs.suggestedFilename()}`);
   await shot("off-detail");
 
   // 2. Switch on with the keyboard.
