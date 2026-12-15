@@ -259,6 +259,8 @@ describe("checkLocation", () => {
       value: { venue: "Purdue University", city: null },
       note: expect.stringContaining("names an institution"),
     });
+    expect(checkLocation({ venue: null, city: "College Park", region: "MD", country: null }, "College Park, MD")).toMatchObject({ value: { city: "College Park" } });
+    expect(checkLocation({ venue: null, city: "State College", region: "PA", country: null }, "State College, PA")).toMatchObject({ value: { city: "State College" } });
     const both = checkLocation({ venue: "Fictional Hall", city: "Maple College", region: null, country: null }, "Fictional Hall, Maple College");
     expect(both).toMatchObject({ ok: true, value: { venue: "Fictional Hall", city: null } });
   });
