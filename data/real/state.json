@@ -1006,6 +1006,16 @@
     "outcome": "failed",
     "supplementOf": "real-iquhack-2027-01-29"
   },
+  "page:https://minnehack.io/": {
+    "textHash": "4eaa56e3b59360edef2e3c443cb779c9a339545d26cca57cbb06271940cb99d0",
+    "lastFetched": "2026-12-15T06:32:38.546Z",
+    "outcome": "failed"
+  },
+  "page:https://scarlethacks.com/": {
+    "textHash": "011b7241ec1d5f4504860f83468a96b5dbabe049d7581e7e292a36a070f67295",
+    "lastFetched": "2026-12-15T06:32:47.460Z",
+    "outcome": "failed"
+  },
   "page:https://hackusu.com/": {
     "textHash": "4a20af977c54e73b26cb1ca314a4cd7d387e118b078b3c6749767b59bf84f1c9",
     "lastFetched": "2026-12-15T06:33:14.485Z",
