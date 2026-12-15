@@ -155,6 +155,9 @@ export function rejectPending(data: ReviewData, index: number): ReviewData {
         textHash: record.textHash,
         lastFetched: record.fetchedAt,
         outcome: "rejected",
+        // A rejected update to a reviewed listing's own page: the page still belongs to that listing
+        // (for `--for` and later re-checks). Its lastVerified isn't bumped while the outcome is rejected.
+        ...(!record.supplement && record.updateOf && data.listings.some((l) => l.id === record.updateOf) ? { listingId: record.updateOf } : {}),
         ...(record.supplement ? { supplementOf: record.supplement.listingId } : {}),
       },
     },

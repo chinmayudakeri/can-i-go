@@ -36,6 +36,15 @@ describe("approvePending / rejectPending", () => {
     expect(result.listings).toEqual([]);
     expect(result.state[`page:${PAGE_URL}`]).toMatchObject({ outcome: "rejected", textHash: hashText(PAGE) });
   });
+
+  it("rejecting an update keeps the page tied to its listing", () => {
+    const listing = extracted.opportunity!;
+    const result = rejectPending({ pending: [record({ updateOf: listing.id })], listings: [listing], state: {} }, 0);
+    expect(result.listings).toEqual([listing]);
+    expect(result.state[`page:${PAGE_URL}`]).toEqual({ textHash: hashText(PAGE), lastFetched: expect.any(String), outcome: "rejected", listingId: listing.id });
+    // An update to a listing that's gone isn't tied to anything.
+    expect(rejectPending({ pending: [record({ updateOf: listing.id })], listings: [], state: {} }, 0).state[`page:${PAGE_URL}`]).not.toHaveProperty("listingId");
+  });
 });
 
 describe("terminal output", () => {
