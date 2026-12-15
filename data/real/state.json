@@ -673,5 +673,12 @@
     "outcome": "approved",
     "listingId": "real-utra-hacks-2027-01-30",
     "supplementOf": "real-utra-hacks-2027-01-30"
+  },
+  "page:https://datahacks.ds3ucsd.com/#details": {
+    "textHash": "1f02b1e964fe5dfacc8bf49a3d4abbebaba7c3f1e08852dd0a0b573fb4e028aa",
+    "lastFetched": "2026-12-15T00:19:59.678Z",
+    "outcome": "approved",
+    "listingId": "real-datahacks-2027-01-16",
+    "supplementOf": "real-datahacks-2027-01-16"
   }
 }
