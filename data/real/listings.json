@@ -2701,7 +2701,10 @@
       "otherRequirements": null
     },
     "teamSize": null,
-    "registrationFee": null,
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
     "travelCostEstimate": null,
     "lodgingSupport": null,
     "foodSupport": null,
@@ -2731,6 +2734,11 @@
       },
       "end": {
         "quote": "March 20 to 21, 2027",
+        "sourceUrl": "https://hoohacks.io/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "free for every student",
         "sourceUrl": "https://hoohacks.io/",
         "basis": "stated"
       }

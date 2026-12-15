@@ -568,5 +568,12 @@
     "outcome": "approved",
     "listingId": "real-hackillinois-2027-02-26",
     "supplementOf": "real-hackillinois-2027-02-26"
+  },
+  "page:https://hoohacks.io/#details": {
+    "textHash": "c831dfd92894bfe42585ef908814231f2f0311a181972bce6ecd7461ae2fe9dd",
+    "lastFetched": "2026-12-15T00:02:22.366Z",
+    "outcome": "approved",
+    "listingId": "real-hoohacks-2027-03-20",
+    "supplementOf": "real-hoohacks-2027-03-20"
   }
 }
