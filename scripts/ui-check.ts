@@ -233,6 +233,12 @@ async function run(viewport: (typeof VIEWPORTS)[number]): Promise<void> {
   // How it works: static, reachable from the Privacy page.
   await visit("/about", "about");
   await expectText(page, `${viewport.name} about`, "Unknown means unknown");
+  // The calendar feed it links to is a real .ics file.
+  const feed = await fetch(`${BASE}/events.ics`);
+  const feedText = await feed.text();
+  if (!feed.ok || !feed.headers.get("content-type")?.startsWith("text/calendar") || !feedText.startsWith("BEGIN:VCALENDAR")) {
+    fail(`${viewport.name} feed`, `/events.ics isn't a calendar file (HTTP ${feed.status})`);
+  }
 
   // 9. Privacy: switch state, export and delete everything.
   await visit("/privacy", "privacy");
