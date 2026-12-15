@@ -296,7 +296,7 @@
   },
   "page:https://www.hackhive.ca/": {
     "textHash": "09179eb503690268de7973f053731848472b6127d013093d3169b63d31f81f5d",
-    "lastFetched": "2026-12-15T00:18:20.414Z",
+    "lastFetched": "2026-12-15T00:19:12.167Z",
     "outcome": "failed",
     "supplementOf": "real-hackhive-2027-01-29"
   },
@@ -321,7 +321,8 @@
   "page:https://datahacks.ds3ucsd.com/": {
     "textHash": "1f02b1e964fe5dfacc8bf49a3d4abbebaba7c3f1e08852dd0a0b573fb4e028aa",
     "lastFetched": "2026-12-15T00:18:26.884Z",
-    "outcome": "rejected"
+    "outcome": "rejected",
+    "listingId": "real-datahacks-2027-01-16"
   },
   "page:https://www.sfhacks.io/": {
     "textHash": "d9598c4c397a4cc2f926d6213ba72bb1fd73aa4151dd57b9466c7d74cee4f069",
