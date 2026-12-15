@@ -890,11 +890,41 @@
     "outcome": "approved",
     "listingId": "real-kent-hack-enough-2027-03-06"
   },
+  "page:https://cmd-f.nwplus.io/": {
+    "textHash": "0932d292b4810216415676c83b73bcaf3093607aeba90a65f87149577621ee74",
+    "lastFetched": "2026-12-15T06:20:48.598Z",
+    "outcome": "failed"
+  },
+  "page:https://hackduke.org/": {
+    "textHash": "f1bced01ec84ceb627f4cb634e6a0dd459875425560beb81de24835341e5f6f0",
+    "lastFetched": "2026-12-15T06:21:23.367Z",
+    "outcome": "failed"
+  },
+  "page:https://www.madhacks.io/": {
+    "textHash": "0a73572788984b385d221b27db4649d8381a0e99194258d77b21d063c94feae9",
+    "lastFetched": "2026-12-15T06:21:29.227Z",
+    "outcome": "failed"
+  },
   "page:https://hack.caltech.edu/": {
     "textHash": "60a1f6b7204fc1648a151531752b96199e4dfad92ecdd9691a0f3c59d24de09a",
     "lastFetched": "2026-12-15T06:22:20.986Z",
     "outcome": "approved",
     "listingId": "real-hacktech-2027-02-26"
+  },
+  "page:https://iquhack.mit.edu/": {
+    "textHash": "9d721cb6e74c189e1e43f7190d96e1f9cde43d99091fe951e4216e05f9e13206",
+    "lastFetched": "2026-12-15T06:22:30.744Z",
+    "outcome": "failed"
+  },
+  "page:https://beaverhacks.org/": {
+    "textHash": "a799e45416862981a97f3e19f1a8d15aeeefc6c9e8a0c51804934432d808d22c",
+    "lastFetched": "2026-12-15T06:22:36.533Z",
+    "outcome": "failed"
+  },
+  "page:https://www.eng.ufl.edu/undergraduate/news-events/events/winghacks-hackathon-2027/": {
+    "textHash": "dc762a6ea4f156b3ddc8b22851688c6a178e30ad24519bbb98b5ff38ec1c3268",
+    "lastFetched": "2026-12-15T06:22:44.956Z",
+    "outcome": "failed"
   },
   "page:https://www.duq.edu/research/centers-and-institutes/grefenstette-center/hacking4humanity.php": {
     "textHash": "9d665ef80095f89b2bc7d70a289446eb1b5870af0b4ffb6237442bae0750b361",
