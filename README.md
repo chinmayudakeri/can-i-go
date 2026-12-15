@@ -1,5 +1,7 @@
 # Can I Go?
 
+[![CI](https://github.com/chinmayudakeri/can-i-go/actions/workflows/ci.yml/badge.svg)](https://github.com/chinmayudakeri/can-i-go/actions/workflows/ci.yml)
+
 Find student opportunities (hackathons, conferences, workshops…) and check whether you can actually go: eligibility, deadlines, costs and fit, each explained in plain language.
 
 **Stage 1** runs entirely in the browser on fictional demo data.
