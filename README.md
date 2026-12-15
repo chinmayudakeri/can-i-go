@@ -15,6 +15,10 @@ Find student opportunities (hackathons, conferences, workshops…) and check whe
   <img src="docs/event.png" alt="Event page: when and where with the quoted source, and the application deadline" width="49%">
 </p>
 
+## Deploying
+
+It's a standard Next.js app (`npm run build`, then `npm start`, or any Next.js host such as Vercel). No environment variables are needed for the site itself. Once you know its address, put it in `data/site.json` (`"url": "https://…"`): that turns on `sitemap.xml` and absolute link-preview URLs, and `robots.txt` points to the sitemap. The weekly discovery workflow needs the `GEMINI_API_KEY` repository secret (Settings → Secrets and variables → Actions); without it, that workflow skips with a notice.
+
 ## Requirements
 
 - [Node.js](https://nodejs.org/) 20.12 or newer (`node -v` to check)
