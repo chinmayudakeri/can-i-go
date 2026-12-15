@@ -3544,5 +3544,80 @@
       "note": "VandyHacks is hosted by Vanderbilt University in Nashville, Tennessee, which observes the Central Time zone.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "2027 Wharton Hack-AI-thon",
+    "organizer": "Wharton AI & Analytics Initiative",
+    "type": "hackathon",
+    "description": "The Wharton Hack-AI-thon is a dynamic, co-curricular program where students come together to explore the power of artificial intelligence through hands-on innovation.",
+    "officialUrl": "https://ai-analytics.wharton.upenn.edu/for-students/wharton-hack-ai-thon/",
+    "applyUrl": null,
+    "format": "hybrid",
+    "location": {
+      "venue": "The Wharton School, University of Pennsylvania",
+      "city": "Philadelphia",
+      "region": "PA",
+      "country": "USA"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": "any",
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "AI"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://ai-analytics.wharton.upenn.edu/for-students/wharton-hack-ai-thon/",
+    "sourceUrls": [
+      "https://ai-analytics.wharton.upenn.edu/for-students/wharton-hack-ai-thon/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "beginnerFriendly": {
+        "quote": "This groundbreaking event welcomes students of all skill levels to explore and innovate with AI.",
+        "sourceUrl": "https://ai-analytics.wharton.upenn.edu/for-students/wharton-hack-ai-thon/",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "This groundbreaking event welcomes students of all skill levels to explore and innovate with AI.",
+        "sourceUrl": "https://ai-analytics.wharton.upenn.edu/for-students/wharton-hack-ai-thon/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "March 29–April 2, 2027",
+        "sourceUrl": "https://ai-analytics.wharton.upenn.edu/for-students/wharton-hack-ai-thon/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "March 29–April 2, 2027",
+        "sourceUrl": "https://ai-analytics.wharton.upenn.edu/for-students/wharton-hack-ai-thon/",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The Wharton Hack-AI-thon is hosted by The Wharton School at the University of Pennsylvania, which is located in Philadelphia, Pennsylvania."
+    },
+    "id": "real-wharton-hack-ai-thon-2027-03-29",
+    "timezone": "America/New_York",
+    "start": "2027-03-29T00:00:00-04:00",
+    "end": "2027-04-02T23:59:59-04:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The Wharton Hack-AI-thon is hosted by The Wharton School at the University of Pennsylvania, which is located in Philadelphia, Pennsylvania.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]

@@ -872,5 +872,11 @@
     "lastFetched": "2026-12-15T01:03:18.733Z",
     "outcome": "approved",
     "listingId": "real-vandyhacks-xiii-2027-04-09"
+  },
+  "page:https://ai-analytics.wharton.upenn.edu/for-students/wharton-hack-ai-thon/": {
+    "textHash": "489d81a987f2176e16eaaca1759e37905751a02ac3622d1a139a4cd14e99173c",
+    "lastFetched": "2026-12-15T01:03:36.933Z",
+    "outcome": "approved",
+    "listingId": "real-wharton-hack-ai-thon-2027-03-29"
   }
 }
