@@ -680,5 +680,12 @@
     "outcome": "approved",
     "listingId": "real-datahacks-2027-01-16",
     "supplementOf": "real-datahacks-2027-01-16"
+  },
+  "page:https://calgaryhacks.ca/faq": {
+    "textHash": "29d55229a0205b8ca560e1167b156edf8b55d3f0b6ee95a6b6c40502a04e4a0d",
+    "lastFetched": "2026-12-15T00:20:52.209Z",
+    "outcome": "approved",
+    "listingId": "real-calgaryhacks-2027-02-13",
+    "supplementOf": "real-calgaryhacks-2027-02-13"
   }
 }

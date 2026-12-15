@@ -1536,19 +1536,28 @@
       "programs": null,
       "years": null,
       "experienceLevels": null,
-      "otherRequirements": null
+      "otherRequirements": [
+        "Anyone aged 14 or older."
+      ]
     },
-    "teamSize": null,
-    "registrationFee": null,
+    "teamSize": {
+      "min": 1,
+      "max": 5
+    },
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
     "travelCostEstimate": null,
     "lodgingSupport": null,
-    "foodSupport": null,
+    "foodSupport": "full",
     "travelSupport": null,
     "tags": [],
     "beginnerFriendly": true,
     "sourceUrl": "https://calgaryhacks.ca/",
     "sourceUrls": [
-      "https://calgaryhacks.ca/"
+      "https://calgaryhacks.ca/",
+      "https://calgaryhacks.ca/faq"
     ],
     "lastVerified": "2026-12-13",
     "evidence": {
@@ -1575,6 +1584,26 @@
       "applicationDeadline": {
         "quote": "Closes Friday, February 5, 2027 at 11:59 p.m.",
         "sourceUrl": "https://calgaryhacks.ca/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Registering is free.",
+        "sourceUrl": "https://calgaryhacks.ca/faq",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "Meals during the event are included for every checked-in hacker.",
+        "sourceUrl": "https://calgaryhacks.ca/faq",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "alone or in a team of up to five",
+        "sourceUrl": "https://calgaryhacks.ca/faq",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Anyone aged 14 or older.",
+        "sourceUrl": "https://calgaryhacks.ca/faq",
         "basis": "stated"
       }
     },
