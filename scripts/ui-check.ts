@@ -13,6 +13,7 @@ import path from "node:path";
 import { chromium, type Page } from "playwright-core";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
+const AXE_SOURCE = readFileSync(path.join(ROOT, "node_modules/axe-core/axe.min.js"), "utf8");
 const PORT = Number(process.env.UI_CHECK_PORT ?? 3123);
 const BASE = `http://localhost:${PORT}`;
 const OUT = path.join(ROOT, ".ui-check");
@@ -66,6 +67,15 @@ async function checkPage(page: Page, where: string): Promise<void> {
       .map((el) => `${el.tagName.toLowerCase()} "${(el.textContent ?? "").trim().slice(0, 40)}" (${Math.round(el.getBoundingClientRect().height)}px)`),
   );
   for (const t of smallTargets) fail(where, `touch target under 44px: ${t}`);
+
+  // axe-core: WCAG A/AA rules, run in the page. Colour contrast included (the UI is always dark).
+  await page.addScriptTag({ content: AXE_SOURCE });
+  const violations = await page.evaluate(async () => {
+    const axe = (window as unknown as { axe: { run: (ctx: Document, opts: object) => Promise<{ violations: { id: string; help: string; nodes: { target: string[] }[] }[] }> } }).axe;
+    const result = await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] } });
+    return result.violations.map((v) => `${v.id}: ${v.help} (${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join(", ")}${v.nodes.length > 3 ? `, +${v.nodes.length - 3} more` : ""})`);
+  });
+  for (const v of violations) fail(where, `axe ${v}`);
 }
 
 /** Tabs through the start of the page: skip link first, every stop visibly focused. */
