@@ -2,6 +2,7 @@ import dns from "node:dns";
 import http from "node:http";
 import https from "node:https";
 import net from "node:net";
+import { TRUSTED_CA } from "./trustedCa";
 
 /**
  * Network safety for ingestion. Node-only: never import this from the frontend.
@@ -197,7 +198,7 @@ export function createNodeTransport(resolve?: Resolver): Transport {
       const mod = url.protocol === "https:" ? https : http;
       const req = mod.request(
         url,
-        { method: "GET", headers, lookup: lookup as unknown as net.LookupFunction, agent: false },
+        { method: "GET", headers, lookup: lookup as unknown as net.LookupFunction, agent: false, ...(url.protocol === "https:" ? { ca: [...TRUSTED_CA] } : {}) },
         (res) => {
           const chunks: Buffer[] = [];
           let size = 0;
