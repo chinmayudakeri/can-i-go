@@ -1087,7 +1087,7 @@
       "country": "Canada"
     },
     "eligibility": {
-      "studentStatusRequired": true,
+      "studentStatusRequired": null,
       "universities": null,
       "programs": null,
       "years": null,
@@ -1124,11 +1124,6 @@
       },
       "beginnerFriendly": {
         "quote": "First-timers are a huge part of the field.",
-        "sourceUrl": "https://infrahacks.org/",
-        "basis": "stated"
-      },
-      "eligibility.studentStatusRequired": {
-        "quote": "A free, in-person weekend for student builders",
         "sourceUrl": "https://infrahacks.org/",
         "basis": "stated"
       },
