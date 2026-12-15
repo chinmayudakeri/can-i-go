@@ -39,6 +39,17 @@ export function carryForward(listing: Opportunity, update: Opportunity, pageText
     next.evidence[field] = listing.evidence[field];
     carried.push(field);
   }
+  // A stated location is never replaced by an AI estimate, or by nothing, while its quote is still on the
+  // page. Only in the same zone, so the update's dates (computed in its zone) stay right.
+  const estimatedOrMissing = update.location === null || update.locationEstimate !== undefined;
+  if (estimatedOrMissing && listing.location !== null && !listing.locationEstimate && update.timezone === listing.timezone && stillStated("location")) {
+    next.location = listing.location;
+    next.evidence.location = listing.evidence.location;
+    delete next.locationEstimate;
+    if (listing.timezoneConfirmation) next.timezoneConfirmation = listing.timezoneConfirmation;
+    else delete next.timezoneConfirmation;
+    carried.push("location");
+  }
   for (const key of ELIGIBILITY) {
     const field = `eligibility.${key}` as const;
     if (update.eligibility[key] !== null || listing.eligibility[key] === null || !stillStated(field)) continue;

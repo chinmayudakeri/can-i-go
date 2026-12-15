@@ -32,6 +32,26 @@ describe("carryForward", () => {
     expect(o.evidence.registrationFee).toEqual(listing.evidence.registrationFee);
   });
 
+  it("keeps a stated location over an AI estimate (or none) while its quote is on the page, in the same zone", () => {
+    const guessed = {
+      ...lossy,
+      location: { venue: null, city: "Kitchener", region: "ON", country: "Canada" },
+      locationEstimate: { basis: "estimated by AI" as const, note: "x" },
+      timezoneConfirmation: { basis: "estimated by AI" as const, note: "x", confirmedOn: "2026-11-01" },
+      evidence: { ...lossy.evidence, location: undefined },
+    };
+    const { opportunity: o, carried } = carryForward(listing, guessed, PAGE);
+    expect(carried).toContain("location");
+    expect(o.location).toEqual(listing.location);
+    expect(o.evidence.location).toEqual(listing.evidence.location);
+    expect(o.locationEstimate).toBeUndefined();
+    expect(o.timezoneConfirmation).toBeUndefined();
+    expect(carryForward(listing, { ...guessed, location: null }, PAGE).opportunity.location).toEqual(listing.location);
+    expect(carryForward(listing, guessed, PAGE.replace("Where: Fictional Hall, Waterloo, ON", "")).opportunity.location).toEqual(guessed.location);
+    expect(carryForward(listing, { ...guessed, timezone: "America/Vancouver" }, PAGE).carried).not.toContain("location");
+    expect(carryForward(listing, lossy, PAGE).carried).not.toContain("location");
+  });
+
   it("drops facts the page no longer states", () => {
     const changed = PAGE.replace("Registration fee: none, participation is free.", "Registration details coming soon.").replace("All meals are provided.", "");
     const { opportunity: o, carried } = carryForward(listing, lossy, changed);
