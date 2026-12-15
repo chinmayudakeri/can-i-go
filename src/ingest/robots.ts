@@ -99,6 +99,7 @@ function describeFailure(err: unknown): string | null {
   const codes = [(err as { code?: unknown })?.code, (err as { cause?: { code?: unknown } })?.cause?.code];
   if (codes.some((c) => c === "ENOTFOUND" || c === "EAI_AGAIN")) return "the domain doesn't resolve";
   if (codes.some((c) => c === "ECONNREFUSED")) return "connection refused";
+  if (codes.some((c) => c === "ECONNRESET" || c === "EPIPE")) return "connection reset";
   if (codes.some((c) => c === "ETIMEDOUT" || c === "ABORT_ERR") || /timed? ?out/i.test(String((err as Error)?.message))) return "timed out";
   if (codes.some((c) => typeof c === "string" && /CERT|SSL|TLS/.test(c))) return "TLS certificate problem";
   return null;

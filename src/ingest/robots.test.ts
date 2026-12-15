@@ -77,6 +77,7 @@ describe("RobotsChecker", () => {
     expect(await reason(() => Promise.reject(dns))).toMatch(/could not be read \(the domain doesn't resolve\), so we treat/);
     expect(await reason(() => Promise.reject(dns))).not.toContain("<script>");
     expect(await reason(async () => ({ status: 503, text: "" }))).toContain("(HTTP 503)");
+    expect(await reason(() => Promise.reject(Object.assign(new Error("socket hang up"), { code: "ECONNRESET" })))).toContain("(connection reset)");
     expect(await reason(() => Promise.reject(new Error("weird")))).toMatch(/robots\.txt could not be read, so we treat/);
   });
 });
