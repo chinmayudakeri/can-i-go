@@ -2724,5 +2724,109 @@
       "note": "HooHacks is hosted by the University of Virginia located in Charlottesville, Virginia.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "Hacking Higher Ed",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "In partnership with Cohere, The Schwartz Reisman Innovation Campus and University of Toronto Entrepreneurship are bringing University of Toronto students together for a full-day hackathon focused on developing innovative, responsible applications of AI that support how students learn, engage with their education, and prepare for their future careers. We’re looking for human-centred solutions, where AI enhances human judgement, creativity, and connection.",
+    "officialUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+    "applyUrl": "https://ute.acceleratorapp.co/apply/program/hacking-higher-ed:-cohere-x-u-of-t",
+    "format": "in-person",
+    "location": {
+      "venue": "Schwartz Reisman Innovation Campus",
+      "city": "Toronto",
+      "region": "ON",
+      "country": "Canada"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": [
+        "University of Toronto"
+      ],
+      "programs": null,
+      "years": null,
+      "experienceLevels": "any",
+      "otherRequirements": [
+        "Teams consist of 3-5 students, with at least 1 student proficient in coding."
+      ]
+    },
+    "teamSize": {
+      "min": 3,
+      "max": 5
+    },
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "AI"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+    "sourceUrls": [
+      "https://sric.utoronto.ca/hacking-higher-ed/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "teamSize": {
+        "quote": "Teams consist of 3-5 students",
+        "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "All students are welcome to apply.",
+        "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+        "basis": "inferred"
+      },
+      "eligibility.universities": {
+        "quote": "This is for University of Toronto students and postdocs",
+        "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "All students are welcome to apply.",
+        "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "Teams consist of 3-5 students, with at least 1 student proficient in coding.",
+        "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "January 30, 2027",
+        "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+        "basis": "stated",
+        "timeQuote": "9:00am–8:00pm"
+      },
+      "end": {
+        "quote": "January 30, 2027",
+        "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+        "basis": "stated",
+        "timeQuote": "9:00am–8:00pm"
+      },
+      "applicationDeadline": {
+        "quote": "Friday January 22nd, 2027, 5:00 PM",
+        "sourceUrl": "https://sric.utoronto.ca/hacking-higher-ed/",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The event is hosted at the Schwartz Reisman Innovation Campus, which is located in Toronto, Ontario."
+    },
+    "id": "real-hacking-higher-ed-2027-01-30",
+    "timezone": "America/Toronto",
+    "start": "2027-01-30T09:00:00-05:00",
+    "end": "2027-01-30T20:00:00-05:00",
+    "applicationDeadline": "2027-01-22T17:00:00-05:00",
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The event is hosted at the Schwartz Reisman Innovation Campus, which is located in Toronto, Ontario.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]

@@ -599,5 +599,11 @@
     "outcome": "approved",
     "listingId": "real-hoohacks-2027-03-20",
     "supplementOf": "real-hoohacks-2027-03-20"
+  },
+  "page:https://sric.utoronto.ca/hacking-higher-ed/": {
+    "textHash": "84dd368dab9346163703e5725396607c5cb714e18c08876e5f21479d03d1db60",
+    "lastFetched": "2026-12-15T00:07:40.203Z",
+    "outcome": "approved",
+    "listingId": "real-hacking-higher-ed-2027-01-30"
   }
 }
