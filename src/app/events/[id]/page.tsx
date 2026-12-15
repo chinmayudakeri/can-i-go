@@ -6,6 +6,7 @@ import { useMemo } from "react";
 import { CostList } from "@/components/CostList";
 import { DatasetLabel } from "@/components/DatasetLabel";
 import { DeadlineText } from "@/components/DeadlineText";
+import { downloadFile } from "@/components/download";
 import { EligibilityBadge } from "@/components/EligibilityBadge";
 import { EvidenceNote } from "@/components/EvidenceNote";
 import { FeasibilityPanel } from "@/components/FeasibilityPanel";
@@ -18,6 +19,7 @@ import { useNow } from "@/hooks/useNow";
 import { useOpportunities } from "@/hooks/useOpportunities";
 import { useProfile } from "@/hooks/useProfile";
 import { useStudentContext } from "@/hooks/useStudentContext";
+import { exportShortlistIcs } from "@/lib/calendar/exportIcs";
 import { eventHoursUnknown } from "@/lib/feasibility/attendance";
 import { feasibilityFor } from "@/lib/feasibility/forOpportunity";
 import { buildFeedItem } from "@/lib/feed";
@@ -147,6 +149,14 @@ function EventDetail({
             saved={shortlist.isSaved(o.id)}
             onToggle={() => (shortlist.isSaved(o.id) ? shortlist.remove(o.id) : shortlist.add(o.id))}
           />
+          <button
+            type="button"
+            className="secondary"
+            aria-label={`Download ${o.name} as a calendar file (.ics)`}
+            onClick={() => downloadFile(`${o.id}.ics`, exportShortlistIcs([o], new Date(), o.name), "text/calendar")}
+          >
+            Download .ics
+          </button>
         </div>
       </header>
 
