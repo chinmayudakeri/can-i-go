@@ -784,11 +784,77 @@
     "lastFetched": "2026-12-15T00:35:30.210Z",
     "outcome": "failed"
   },
+  "page:https://hackbu.org/application": {
+    "textHash": "642145799f97564a3131ef6f644a4610cdbfc0c57be97e4ea6931e1e23af8987",
+    "lastFetched": "2026-12-15T00:43:30.415Z",
+    "outcome": "failed",
+    "supplementOf": "real-hackbu-2027-01-30"
+  },
+  "page:https://www.spartahack.com/policies": {
+    "textHash": "df2177b84e99c7f91d626e0347daa49aaddf2d2503bddbfce1410a48826d2a6a",
+    "lastFetched": "2026-12-15T00:43:33.743Z",
+    "outcome": "failed",
+    "supplementOf": "real-spartahack-12-2027-02-06"
+  },
+  "page:https://infrahacks.org/ExecApplication.html": {
+    "textHash": "3e753f7906c608952c722e6a431f4ccc973bc5356c694f9b09f0a6ea5061c1be",
+    "lastFetched": "2026-12-15T00:43:40.491Z",
+    "outcome": "rejected",
+    "supplementOf": "real-infrahacks-2027-03-20"
+  },
+  "page:https://www.uottawa.ca/about-us/faculty-and-staff": {
+    "textHash": "3a62d58ec11afecb2d8d813e2e41b5969ef110dca3751f010af1403661a516d4",
+    "lastFetched": "2026-12-15T00:43:50.822Z",
+    "outcome": "failed",
+    "supplementOf": "real-uottahack-hackathon-2027-01-15"
+  },
+  "page:https://www.uottawa.ca/about-us/": {
+    "textHash": "06e1f3cc10f74ce736f7bef326acd0b1d3b4d11e0bb61db0028e71bbe62c19a9",
+    "lastFetched": "2026-12-15T00:43:53.968Z",
+    "outcome": "failed",
+    "supplementOf": "real-uottahack-hackathon-2027-01-15"
+  },
+  "page:https://www.uottawa.ca/about-us/media/experts-database": {
+    "textHash": "f454e3404368aa060594118c1f3e26989b797f6724e7c7d9581827db84e3ef11",
+    "lastFetched": "2026-12-15T00:43:56.989Z",
+    "outcome": "failed",
+    "supplementOf": "real-uottahack-hackathon-2027-01-15"
+  },
+  "page:https://calgaryhacks.ca/register": {
+    "textHash": "357431aa6e086a42a1ab6e52c6676780408be75b3fc4c24c3197c352921dc14e",
+    "lastFetched": "2026-12-15T00:44:07.409Z",
+    "outcome": "failed",
+    "supplementOf": "real-calgaryhacks-2027-02-13"
+  },
   "page:https://www.hackher413.com/apply": {
     "textHash": "a60b853d069e6b20986da4f04c06d2ee2f4aa7d1191d2a24abf5129892dd049e",
     "lastFetched": "2026-12-15T00:44:11.563Z",
     "outcome": "approved",
     "listingId": "real-hack-h-er413-2027-02-27",
     "supplementOf": "real-hack-h-er413-2027-02-27"
+  },
+  "page:https://sric.utoronto.ca/our-community-members/rules-and-regulations/": {
+    "textHash": "58f8a1d80483eb7bbc334c391d2574a38e23bef1d5e7673e576992ca63a731b3",
+    "lastFetched": "2026-12-15T00:44:17.758Z",
+    "outcome": "failed",
+    "supplementOf": "real-hacking-higher-ed-2027-01-30"
+  },
+  "page:https://sric.utoronto.ca/about-us/": {
+    "textHash": "04379516d5697742fe944715c34af001ea3453ed753c3f47c8f37314a69f1280",
+    "lastFetched": "2026-12-15T00:44:23.950Z",
+    "outcome": "rejected",
+    "supplementOf": "real-hacking-higher-ed-2027-01-30"
+  },
+  "page:https://sric.utoronto.ca/about-us/founding-donors/": {
+    "textHash": "7d29f231d0abda85502487d03c5073701c1c2bba37d3977375df7ce074e3d980",
+    "lastFetched": "2026-12-15T00:44:27.615Z",
+    "outcome": "failed",
+    "supplementOf": "real-hacking-higher-ed-2027-01-30"
+  },
+  "page:https://www.cusec.net/participant-schools": {
+    "textHash": "883790114094d42e96eb027871214bb3c5d49a358a205810fbf5fb70c7bbcda2",
+    "lastFetched": "2026-12-15T00:44:33.262Z",
+    "outcome": "failed",
+    "supplementOf": "real-cusec-2027-01-07"
   }
 }
