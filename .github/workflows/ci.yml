@@ -1,4 +1,4 @@
-# Typecheck, tests and a production build on every push and pull request.
+# Typecheck, tests, a production build and the headless UI check on every push and pull request.
 # Needs no secrets: tests use a mock extraction provider and never call the AI.
 name: CI
 
@@ -28,3 +28,11 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # The UI check drives the runner's installed Google Chrome (playwright-core downloads no browser).
+      - run: npm run ui-check
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ui-check-screenshots
+          path: .ui-check/
+          if-no-files-found: ignore
