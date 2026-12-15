@@ -52,7 +52,7 @@ Open http://localhost:3000. Start at **Profile**, fill in a few fields and save.
 | `npm run ingest`    | Fetch configured feeds and extract events into `data/real/pending.json` |
 | `npm run ingest -- --url <link>` | Extract one event page you choose |
 | `npm run review`    | Approve or reject pending events in the terminal |
-| `npm run audit`     | Re-run today's evidence checks over the quotes stored with reviewed listings (no fetching, no AI); a test runs the same audit, so a rule that gets stricter fails CI until the data is fixed |
+| `npm run audit`     | Re-run today's evidence checks over the quotes stored with reviewed listings (no fetching, no AI) and flag the same event listed twice; a test runs the same audit, so a rule that gets stricter fails CI until the data is fixed |
 | `npm run ui-check`  | After `npm run build`: drive the built app in headless Chrome at 1280px and 390px, with the switch off and on, checking layout, labels, keyboard focus, axe WCAG A/AA rules (including contrast) and the main flows; screenshots go to `.ui-check/` |
 
 With the Vitest extension installed, you can also run or debug single tests from the **Testing** sidebar (the flask icon).
