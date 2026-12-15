@@ -3026,5 +3026,69 @@
     "end": "2027-01-30T23:59:59-05:00",
     "applicationDeadline": null,
     "exactCutoffUnknown": false
+  },
+  {
+    "name": "CUSEC 2027",
+    "organizer": "CUSEC",
+    "type": "conference",
+    "description": "The Canadian University Software Engineering Conference is referred to by many as the gathering of the future of Software Engineering. Students who are passionate about Software Engineering, from across Canada and diverse concentrations, gather under one roof for three full days to learn from the world's most famous and sought after software engineering speakers, researchers and professionals.",
+    "officialUrl": "https://www.cusec.net/",
+    "applyUrl": "https://2027.cusec.net/",
+    "format": "in-person",
+    "location": {
+      "venue": null,
+      "city": "Montréal",
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://www.cusec.net/",
+    "sourceUrls": [
+      "https://www.cusec.net/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "CUSEC 2027 — January 7–9, Montréal",
+        "sourceUrl": "https://www.cusec.net/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "CUSEC 2027 — January 7–9, Montréal",
+        "sourceUrl": "https://www.cusec.net/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "CUSEC 2027 — January 7–9, Montréal",
+        "sourceUrl": "https://www.cusec.net/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-cusec-2027-01-07",
+    "timezone": "America/Toronto",
+    "start": "2027-01-07T00:00:00-05:00",
+    "end": "2027-01-09T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The event explicitly states it is taking place in Montréal, which follows the Eastern Time timezone.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]

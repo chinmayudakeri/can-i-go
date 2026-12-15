@@ -730,5 +730,11 @@
     "textHash": "c4f65d2b2b018bd21ecb252b55ad80fd1d8fc0a7aee3f3e3fc7b12ae8fb6b700",
     "lastFetched": "2026-12-15T00:25:38.016Z",
     "outcome": "failed"
+  },
+  "page:https://cusec.net/": {
+    "textHash": "3fc49420309e234aef5f91bff4130039f78c5bc45c73a1bbdb6dffdf1ae4328d",
+    "lastFetched": "2026-12-15T00:29:00.855Z",
+    "outcome": "approved",
+    "listingId": "real-cusec-2027-01-07"
   }
 }
