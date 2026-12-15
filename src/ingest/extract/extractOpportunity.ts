@@ -213,7 +213,17 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   }
 
   // Descriptive fields
-  const name = verify<string>("name", readField(out.name), checkValueInQuote);
+  let name = verify<string>("name", readField(out.name), checkValueInQuote);
+  // The name is its own evidence: if the model's quote failed (say, it spans two lines) but the proposed
+  // name is verbatim within one line of the page, that fragment is the quote. Only for the name, which
+  // decides nothing; dates, deadline, eligibility and cost keep the strict rule.
+  const proposedName = readField(out.name)?.value;
+  if (name === null && typeof proposedName === "string" && proposedName.trim() && quoteAppearsIn(proposedName, text)) {
+    const kept: FieldResult<unknown> = { status: "kept", value: proposedName.trim(), quote: proposedName.trim(), basis: "stated", note: "the name itself is on the page; the model's quote wasn't" };
+    results.set("name", kept);
+    fields[fields.findIndex((f) => f.field === "name")] = toReport("name", kept);
+    name = proposedName.trim();
+  }
   const organizer = verify<string>("organizer", readField(out.organizer), checkValueInQuote);
   const description = verify<string>("description", readField(out.description), (_v, quote) => ({ ok: true, value: quote.trim().slice(0, 600) }));
   const type = verify<OpportunityType>("type", readField(out.type), checkOneOf(OPPORTUNITY_TYPES));

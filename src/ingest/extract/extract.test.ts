@@ -10,6 +10,14 @@ const build = (raw: unknown, text = PAGE) => buildOpportunity(raw, text, PAGE_UR
 const report = (r: ReturnType<typeof build>, field: string) => r.fields.find((x) => x.field === field);
 
 describe("buildOpportunity", () => {
+  it("keeps a name that's on the page even if the model's quote for it spans two lines", () => {
+    const r = build(goodResponse({ name: f("Maple Hacks 2026", "Hello\nMaple Hacks 2026") }));
+    expect(r.rejectReason).toBeNull();
+    expect(report(r, "name")).toMatchObject({ status: "kept", quote: "Maple Hacks 2026", reason: expect.stringMatching(/name itself/) });
+    // A name that isn't on the page still fails.
+    expect(build(goodResponse({ name: f("Oak Hacks 2026", "Hello\nOak Hacks 2026") })).rejectReason).toMatch(/name/);
+  });
+
   it("ends a one-day event on its date when a line says it's on that day", () => {
     const text = PAGE.replace("When: November 14–15, 2026, starting at 9:00 AM ET and ending at 5:00 PM ET.", "Maple Hacks is a robotics hackathon in Waterloo on November 14, 2026.");
     const raw = goodResponse({ start: f("2026-11-14", "November 14, 2026"), end: f("2026-11-14", "November 14, 2026", "inferred") });
