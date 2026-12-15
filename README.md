@@ -119,7 +119,7 @@ npm run ingest -- --force              # re-extract pages recorded as rejected, 
 npm run review                         # approve (a), reject (r), skip (s), quit (q)
 ```
 
-`npm run review` shows each field next to the quote that supports it, plus everything that was discarded and why. For a record flagged *needs reviewer timezone*, approving asks for the IANA zone and how you verified it; a bad zone or empty note keeps you on that record. Approved events go to `data/real/listings.json` and appear in the app under **Real listings**, with their source and last-verified date. A listing not checked against its website for more than two weeks says so on its event page (run `npm run ingest -- --recheck` to refresh them). Demo events stay in their own **Demo (fictional)** section, labelled DEMO.
+`npm run review` shows each field next to the quote that supports it, plus everything that was discarded and why. For an update to a reviewed listing it also lists each change with the old and new value. For a record flagged *needs reviewer timezone*, approving asks for the IANA zone and how you verified it; a bad zone or empty note keeps you on that record. Approved events go to `data/real/listings.json` and appear in the app under **Real listings**, with their source and last-verified date. A listing not checked against its website for more than two weeks says so on its event page (run `npm run ingest -- --recheck` to refresh them). Demo events stay in their own **Demo (fictional)** section, labelled DEMO.
 
 ### Details pages
 
