@@ -106,8 +106,8 @@ export default function PrivacyPage() {
           <li>Feasibility results. They are worked out in your browser each time you open a page.</li>
         </ul>
         <p className="small muted">
-          We never ask for citizenship, residency or age. Downloads (your .ics shortlist, your data export) are made in the
-          browser and saved straight to your device.
+          We never ask for citizenship, residency or age. Downloads (your .ics shortlist, an event&apos;s .ics, your data
+          export) are made in the browser and saved straight to your device.
         </p>
       </section>
 
