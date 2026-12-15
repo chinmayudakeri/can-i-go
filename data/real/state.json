@@ -768,5 +768,20 @@
     "textHash": "c9190f77ce0dc9de2add63effa0f51ca7123acd889b4d5dcb93929ea70a038aa",
     "lastFetched": "2026-12-15T00:30:33.789Z",
     "outcome": "failed"
+  },
+  "page:https://brickhack.io/": {
+    "textHash": "be06fb5ede42689440e9bfa7445c8931aa5f0b9a66ebb1c9a47a75b8829c3c71",
+    "lastFetched": "2026-12-15T00:35:15.103Z",
+    "outcome": "failed"
+  },
+  "page:https://hackny.org/": {
+    "textHash": "e78c5dc8aaaf45d5168f58d9bcb9ac20f4f09ed0d8fb9397060cb615428e0677",
+    "lastFetched": "2026-12-15T00:35:20.576Z",
+    "outcome": "failed"
+  },
+  "page:https://www.hackdearborn.org/": {
+    "textHash": "6fffa9caec8f55b54226c893b79b53d36ddd07c0601baa571d91e4f1214a3cb5",
+    "lastFetched": "2026-12-15T00:35:30.210Z",
+    "outcome": "failed"
   }
 }
