@@ -731,10 +731,25 @@
     "lastFetched": "2026-12-15T00:25:38.016Z",
     "outcome": "failed"
   },
+  "page:https://deerhacks.ca/": {
+    "textHash": "78b282f02e637cadf96cc4c50c553a2661f8d8cde07213f9490e3d6e610b58b1",
+    "lastFetched": "2026-12-15T00:28:56.378Z",
+    "outcome": "failed"
+  },
   "page:https://cusec.net/": {
     "textHash": "3fc49420309e234aef5f91bff4130039f78c5bc45c73a1bbdb6dffdf1ae4328d",
     "lastFetched": "2026-12-15T00:29:00.855Z",
     "outcome": "approved",
     "listingId": "real-cusec-2027-01-07"
+  },
+  "page:https://csgames.org/": {
+    "textHash": "3097a42f7296b75386b7662901b5e3d48738989928a85d0e4548b4f05a5e54f2",
+    "lastFetched": "2026-12-15T00:29:10.313Z",
+    "outcome": "failed"
+  },
+  "page:https://www.cutc.ca/": {
+    "textHash": "11bac8c0ead744107f5f7f19fcedeb34e0184ec085c9dd2eab95de767050955e",
+    "lastFetched": "2026-12-15T00:29:13.920Z",
+    "outcome": "failed"
   }
 }
