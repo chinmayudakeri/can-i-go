@@ -47,6 +47,15 @@ export default function AboutPage() {
         </p>
       </section>
 
+      <section className="panel" aria-labelledby="feed-heading">
+        <h2 id="feed-heading">Calendar feed</h2>
+        <p>
+          The <a href="/events.ics">calendar feed (.ics)</a> lists every real listing that hasn&apos;t ended, with its
+          application deadline while it&apos;s open. Subscribe to its link in your calendar app (in Google Calendar: Other
+          calendars, then From URL) and new listings appear by themselves. Its entries are marked as free time, since
+          following an event isn&apos;t a plan to go.
+        </p>
+      </section>
       <section className="panel" aria-labelledby="data-heading">
         <h2 id="data-heading">Your data</h2>
         <p>
