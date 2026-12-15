@@ -326,16 +326,6 @@
     ],
     "lastVerified": "2026-12-15",
     "evidence": {
-      "location": {
-        "quote": "January 8-10, 2027 | Myhal Centre @Uoft | In-person event",
-        "sourceUrl": "https://hackcanada.org/",
-        "basis": "stated"
-      },
-      "teamSize": {
-        "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
-        "sourceUrl": "https://hackcanada.org/",
-        "basis": "stated"
-      },
       "beginnerFriendly": {
         "quote": "First-time hackers are very welcome — no experience needed.",
         "sourceUrl": "https://hackcanada.org/",
@@ -383,6 +373,16 @@
       },
       "registrationFee": {
         "quote": "Hack Canada is free, including meals, swag and workshops for every attendee.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
+      "location": {
+        "quote": "January 8-10, 2027 | Myhal Centre @Uoft | In-person event",
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       },
@@ -892,7 +892,9 @@
     "lodgingSupport": "full",
     "foodSupport": "full",
     "travelSupport": "none",
-    "tags": [],
+    "tags": [
+      "Web"
+    ],
     "beginnerFriendly": true,
     "sourceUrl": "https://mchacks.io/",
     "sourceUrls": [
@@ -901,17 +903,27 @@
     "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
-        "quote": "in-person at McGill University’s downtown campus in Montreal, QC.",
+        "quote": "McHacks 14 will take place on January 16-17, 2027 in-person at McGill University’s downtown campus in Montreal, QC.",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams can have up to 4 people.",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       },
       "beginnerFriendly": {
-        "quote": "McHacks is a great place to try your first hackathon.",
+        "quote": "Whether you're writing your first line of code, designing a prototype, or exploring machine learning, there's room to learn and experiment.",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       },
       "eligibility.studentStatusRequired": {
         "quote": "Any high school, college/CEGEP and university students can join!",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Admission to McHacks is completely free!",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       },
@@ -942,16 +954,6 @@
       },
       "applicationDeadline": {
         "quote": "You have until December 14th, 2026 at 11:59pm EST to apply.",
-        "sourceUrl": "https://mchacks.io/",
-        "basis": "stated"
-      },
-      "registrationFee": {
-        "quote": "Admission to McHacks is completely free!",
-        "sourceUrl": "https://mchacks.io/",
-        "basis": "stated"
-      },
-      "teamSize": {
-        "quote": "Teams can have up to 4 people.",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       }
@@ -2884,20 +2886,20 @@
         "sourceUrl": "https://www.sfhacks.io/",
         "basis": "stated"
       },
-      "beginnerFriendly": {
-        "quote": "Can I participate with no prior hacking experience?",
-        "sourceUrl": "https://www.sfhacks.io/",
-        "basis": "inferred"
-      },
       "start": {
-        "quote": "SF Hacks 2027 — February 19–21 at San Francisco State University.",
+        "quote": "February 19–21, 2027",
         "sourceUrl": "https://www.sfhacks.io/",
         "basis": "stated"
       },
       "end": {
-        "quote": "SF Hacks 2027 — February 19–21 at San Francisco State University.",
+        "quote": "February 19–21, 2027",
         "sourceUrl": "https://www.sfhacks.io/",
         "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "Can I participate with no prior hacking experience?",
+        "sourceUrl": "https://www.sfhacks.io/",
+        "basis": "inferred"
       }
     },
     "id": "real-sf-hacks-2027-02-19",
