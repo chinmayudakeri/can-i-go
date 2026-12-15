@@ -2872,25 +2872,30 @@
     "foodSupport": null,
     "travelSupport": null,
     "tags": [],
-    "beginnerFriendly": null,
+    "beginnerFriendly": true,
     "sourceUrl": "https://www.sfhacks.io/",
     "sourceUrls": [
       "https://www.sfhacks.io/"
     ],
-    "lastVerified": "2026-12-14",
+    "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
         "quote": "February 19–21 at San Francisco State University.",
         "sourceUrl": "https://www.sfhacks.io/",
         "basis": "stated"
       },
+      "beginnerFriendly": {
+        "quote": "Can I participate with no prior hacking experience?",
+        "sourceUrl": "https://www.sfhacks.io/",
+        "basis": "inferred"
+      },
       "start": {
-        "quote": "February 19–21, 2027",
+        "quote": "SF Hacks 2027 — February 19–21 at San Francisco State University.",
         "sourceUrl": "https://www.sfhacks.io/",
         "basis": "stated"
       },
       "end": {
-        "quote": "February 19–21, 2027",
+        "quote": "SF Hacks 2027 — February 19–21 at San Francisco State University.",
         "sourceUrl": "https://www.sfhacks.io/",
         "basis": "stated"
       }
@@ -2904,7 +2909,7 @@
     "timezoneConfirmation": {
       "basis": "estimated by AI",
       "note": "SF Hacks is hosted by San Francisco State University in San Francisco, California.",
-      "confirmedOn": "2026-12-14"
+      "confirmedOn": "2026-12-15"
     }
   },
   {

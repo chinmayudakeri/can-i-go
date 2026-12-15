@@ -325,9 +325,9 @@
     "listingId": "real-datahacks-2027-01-16"
   },
   "page:https://www.sfhacks.io/": {
-    "textHash": "de179b678ac241071b5ac59e373de535d4dfbbab3e7597b4a5e7a865c0682806",
-    "lastFetched": "2026-12-15T00:26:16.491Z",
-    "outcome": "rejected",
+    "textHash": "02fdf69cadc08bd773b693a69d59311b7def62ec453dcb89d63f33084fe97210",
+    "lastFetched": "2026-12-15T06:44:49.867Z",
+    "outcome": "approved",
     "listingId": "real-sf-hacks-2027-02-19"
   },
   "page:https://hacksaigon.org/": {
