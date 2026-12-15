@@ -700,7 +700,7 @@
       "country": "USA"
     },
     "eligibility": {
-      "studentStatusRequired": true,
+      "studentStatusRequired": null,
       "universities": null,
       "programs": null,
       "years": null,
@@ -728,11 +728,6 @@
     "evidence": {
       "beginnerFriendly": {
         "quote": "SpartaHack welcomes first-time hackers, designers, builders, storytellers, and experienced developers.",
-        "sourceUrl": "https://www.spartahack.com/",
-        "basis": "stated"
-      },
-      "eligibility.studentStatusRequired": {
-        "quote": "SpartaHack brings students together",
         "sourceUrl": "https://www.spartahack.com/",
         "basis": "stated"
       },
