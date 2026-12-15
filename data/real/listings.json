@@ -1189,7 +1189,7 @@
       "https://www.athackctf.com/",
       "https://www.athackctf.com/partials/rules_en"
     ],
-    "lastVerified": "2026-12-14",
+    "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
         "quote": "Concordia University's downtown Montréal campus",
@@ -1230,8 +1230,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "@HACK is held annually at Concordia University in Montréal, which is in the Eastern Time zone.",
-      "confirmedOn": "2026-12-14"
+      "note": "@HACK is held at Concordia University in Montréal, which operates in the America/Toronto timezone.",
+      "confirmedOn": "2026-12-15"
     }
   },
   {
