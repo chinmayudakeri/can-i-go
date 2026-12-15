@@ -252,7 +252,7 @@ Calendar checks are optional. A switch in the header (**Use my calendar**, a key
   - application status (considering, applied, accepted, waitlisted, rejected, attended), private notes, and a per-event travel time that overrides your profile default;
   - clashes between shortlisted events.
 
-  **Download .ics** exports your shortlist. Attendance becomes timed events (one per session when a schedule is published, all-day when hours aren't published). Each application deadline is a separate entry: at its exact time, or all day when only the date is known. Demo events are prefixed `[DEMO]`. Each event page has its own **Download .ics** for just that event, with or without Use my calendar.
+  **Download .ics** exports your shortlist. Attendance becomes timed events (one per session when a schedule is published, all-day when hours aren't published). Each application deadline is a separate entry: at its exact time, or all day when only the date is known. Demo events are prefixed `[DEMO]`. Each event page has its own **Download .ics** for just that event, with or without Use my calendar, and an **Add to Google Calendar** link (a plain link: nothing is sent until you click it).
 - **Privacy** (`/privacy`). Lists exactly what is stored (each localStorage key and its current size), what is never sent anywhere, and what goes to the AI provider: only public event page text, during ingestion run by the developer, never a student's calendar. **Export my data** downloads everything as one JSON file, and **Delete my data** removes all of it.
 
 ### Accessibility and design
