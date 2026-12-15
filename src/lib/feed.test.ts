@@ -195,6 +195,22 @@ describe("getFilterOptions", () => {
   });
 });
 
+describe("cities spelled with and without accents", () => {
+  const montreal = (id: string, city: string) => makeOpportunity({ id, location: { venue: null, city, region: "QC", country: null } });
+  const opps = [montreal("a", "Montréal"), montreal("b", "Montreal"), montreal("c", "montreal")];
+
+  it("are one filter option, spelled the most common way", () => {
+    expect(getFilterOptions([...opps, montreal("d", "Montreal")]).cities).toEqual(["Montreal"]);
+    // A tie goes to the accented spelling.
+    expect(getFilterOptions(opps.slice(0, 2)).cities).toEqual(["Montréal"]);
+  });
+
+  it("all match the city filter", () => {
+    const items = opps.map((o) => buildFeedItem(o, null, NOW));
+    expect(filterFeed(items, { ...DEFAULT_FILTERS, deadline: "all", location: "city:Montréal" }).map((i) => i.opportunity.id)).toEqual(["a", "b", "c"]);
+  });
+});
+
 describe("closingSoon", () => {
   const real = (o: Opportunity): Opportunity => ({ ...o, dataset: "real" });
   const at = (now: Date) => OPPS.map((o) => buildFeedItem(real(o), profile, now));

@@ -72,8 +72,13 @@ function matchesLocation(opp: Opportunity, location: LocationFilter): boolean {
   if (location === "any") return true;
   if (location === "online") return opp.format !== "in-person";
   if (location === "in-person") return opp.format !== "online";
-  const city = location.slice("city:".length);
-  return opp.format !== "online" && opp.location?.city === city;
+  const city = cityKey(location.slice("city:".length));
+  return opp.format !== "online" && opp.location?.city != null && cityKey(opp.location.city) === city;
+}
+
+/** "Montréal" and "Montreal" are one city in the filter: compared without accents, case or extra spaces. */
+export function cityKey(city: string): string {
+  return city.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
 }
 
 export function filterFeed(items: FeedItem[], f: FeedFilters): FeedItem[] {
@@ -172,11 +177,24 @@ export function getFeed(
 }
 
 /** Options for the filter dropdowns, derived from the data so they never go stale. */
+/** One entry per city, spelled the way most listings spell it (ties: the accented form, then alphabetical). */
+function uniqueCities(cities: string[]): string[] {
+  const groups = new Map<string, Map<string, number>>();
+  for (const c of cities) {
+    const spellings = groups.get(cityKey(c)) ?? new Map<string, number>();
+    spellings.set(c, (spellings.get(c) ?? 0) + 1);
+    groups.set(cityKey(c), spellings);
+  }
+  return [...groups.values()]
+    .map((spellings) => [...spellings].sort((a, b) => b[1] - a[1] || b[0].normalize("NFD").length - a[0].normalize("NFD").length || a[0].localeCompare(b[0]))[0][0])
+    .sort((a, b) => a.localeCompare(b));
+}
+
 export function getFilterOptions(opportunities: Opportunity[]) {
   const unique = (xs: string[]) => [...new Set(xs)].sort((a, b) => a.localeCompare(b));
   return {
     types: unique(opportunities.map((o) => o.type)) as OpportunityType[],
     topics: unique(opportunities.flatMap((o) => o.tags)),
-    cities: unique(opportunities.flatMap((o) => (o.format !== "online" && o.location?.city ? [o.location.city] : []))),
+    cities: uniqueCities(opportunities.flatMap((o) => (o.format !== "online" && o.location?.city ? [o.location.city] : []))),
   };
 }
