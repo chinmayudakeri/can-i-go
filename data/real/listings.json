@@ -1175,14 +1175,17 @@
       "country": null
     },
     "eligibility": {
-      "studentStatusRequired": null,
+      "studentStatusRequired": true,
       "universities": null,
       "programs": null,
       "years": null,
       "experienceLevels": null,
       "otherRequirements": null
     },
-    "teamSize": null,
+    "teamSize": {
+      "min": 2,
+      "max": 4
+    },
     "registrationFee": null,
     "travelCostEstimate": null,
     "lodgingSupport": null,
@@ -1194,7 +1197,8 @@
     "beginnerFriendly": true,
     "sourceUrl": "https://www.athackctf.com/",
     "sourceUrls": [
-      "https://www.athackctf.com/"
+      "https://www.athackctf.com/",
+      "https://www.athackctf.com/partials/rules_en"
     ],
     "lastVerified": "2026-12-13",
     "evidence": {
@@ -1216,6 +1220,16 @@
       "end": {
         "quote": "March 27–28, 2027",
         "sourceUrl": "https://www.athackctf.com/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams are composed of 2 - 4 members; each member must be an eligible registrant",
+        "sourceUrl": "https://www.athackctf.com/partials/rules_en",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Registration is open to Canadian post-secondary students (including abroad) or international students in a Canadian post-secondary school.",
+        "sourceUrl": "https://www.athackctf.com/partials/rules_en",
         "basis": "stated"
       }
     },

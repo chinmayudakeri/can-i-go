@@ -700,5 +700,12 @@
     "lastFetched": "2026-12-15T00:21:09.580Z",
     "outcome": "rejected",
     "supplementOf": "real-hack-h-er413-2027-02-27"
+  },
+  "page:https://www.athackctf.com/partials/rules_en.html": {
+    "textHash": "c4f65d2b2b018bd21ecb252b55ad80fd1d8fc0a7aee3f3e3fc7b12ae8fb6b700",
+    "lastFetched": "2026-12-15T00:21:15.221Z",
+    "outcome": "approved",
+    "listingId": "real-hack-2027-03-27",
+    "supplementOf": "real-hack-2027-03-27"
   }
 }
