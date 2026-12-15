@@ -866,5 +866,11 @@
     "lastFetched": "2026-12-15T01:03:11.057Z",
     "outcome": "approved",
     "listingId": "real-hackuncp-2027-03-20"
+  },
+  "page:https://vandyhacks.org/": {
+    "textHash": "cbc39218aa498d2a56f7ab177d895a32c1bd8f96f4ee8433664d1858de9f495b",
+    "lastFetched": "2026-12-15T01:03:18.733Z",
+    "outcome": "approved",
+    "listingId": "real-vandyhacks-xiii-2027-04-09"
   }
 }
