@@ -17,7 +17,7 @@
   },
   "page:https://uofthacks.com/": {
     "textHash": "4119a036d9f2545cbed8a06ebab321602ae40e2c9ea4f5d90a1700c58f8ba3b1",
-    "lastFetched": "2026-12-14T03:36:40.094Z",
+    "lastFetched": "2026-12-15T00:15:02.871Z",
     "outcome": "failed"
   },
   "page:https://www.ticketfi.com/event/7209/technovation-waterloo-mini-hackathon-2026": {
@@ -64,7 +64,7 @@
   },
   "page:https://ellehacks.com/": {
     "textHash": "c1f75fd2405e4cc63ad3410f4875888003b51d298ef07ed875230794c461d490",
-    "lastFetched": "2026-12-15T00:07:49.327Z",
+    "lastFetched": "2026-12-15T00:15:03.235Z",
     "outcome": "failed"
   },
   "page:https://hackbu.org/": {
@@ -116,7 +116,7 @@
   },
   "page:https://genaigenesis.ca/": {
     "textHash": "88f902d33f0393c3ae3b0f428a9e4faf1e7d9545e670eb681af5bd607c894305",
-    "lastFetched": "2026-12-14T03:38:20.456Z",
+    "lastFetched": "2026-12-15T00:15:03.430Z",
     "outcome": "failed"
   },
   "page:https://www.athackctf.com/": {
@@ -139,17 +139,17 @@
   },
   "page:https://qhacks.io/": {
     "textHash": "bf267667866ae6d3b0ceb594965158db85100d4391ff6b42b3bb7dd9502be316",
-    "lastFetched": "2026-12-14T03:38:32.415Z",
+    "lastFetched": "2026-12-15T00:15:03.642Z",
     "outcome": "failed"
   },
   "page:https://wichacks.io/": {
     "textHash": "475c8bf9504ca8656834141a2416b5fc2fc257a28ea8519c8af1e4102f9466b0",
-    "lastFetched": "2026-12-14T03:38:34.246Z",
+    "lastFetched": "2026-12-15T00:15:03.938Z",
     "outcome": "failed"
   },
   "page:https://devfe.st/": {
     "textHash": "9bed389d77e09116d78b672fcc961e92d513844d872b4f0530883c207fc0d876",
-    "lastFetched": "2026-12-14T03:38:34.717Z",
+    "lastFetched": "2026-12-15T00:15:04.536Z",
     "outcome": "failed"
   },
   "page:https://hackbu.org/about": {
@@ -178,7 +178,7 @@
   },
   "page:https://www.bearhacks.com/": {
     "textHash": "0338cacc73f7f59000d32b834b7f635945c17ee69c27037a449d072b2305b4e6",
-    "lastFetched": "2026-12-14T03:38:29.514Z",
+    "lastFetched": "2026-12-15T00:15:04.973Z",
     "outcome": "failed"
   },
   "page:https://cuhacking.ca/": {
@@ -198,8 +198,8 @@
     "outcome": "rejected"
   },
   "page:https://tartanhacks.com/": {
-    "textHash": "10269d1e0cd1dbe90febdd1dc9bc76c46b7fe1282bb227755176a647215a61b7",
-    "lastFetched": "2026-12-14T03:36:36.528Z",
+    "textHash": "9e560af0f19de8727f625940395c68bf6981847722cfdc13dda24a05f158f7e7",
+    "lastFetched": "2026-12-15T00:15:05.260Z",
     "outcome": "failed"
   },
   "page:https://guides.library.cmu.edu/hackathon": {
@@ -334,8 +334,8 @@
     "outcome": "failed"
   },
   "page:https://uottahack.ca/": {
-    "textHash": "c1b9a4b75d44bb715e62106d35da853b7c1dd948d932e47784e9ea7a5a895abb",
-    "lastFetched": "2026-12-14T03:35:25.602Z",
+    "textHash": "87f3d8791445580171c45e4641d14e0fbc57ad4ba1b8977fb75665caca3a0a31",
+    "lastFetched": "2026-12-15T00:15:16.303Z",
     "outcome": "failed"
   },
   "page:https://pennapps.com/": {
@@ -345,13 +345,13 @@
     "listingId": "real-pennapps-xxvii-2027-02-05"
   },
   "page:https://mhacks.org/": {
-    "textHash": "a61a1cc35c45951971aaf2a95963c61ae4080550fae2ce88f5e01fce1636e330",
-    "lastFetched": "2026-12-14T03:47:06.985Z",
+    "textHash": "2fa6b3a50b99114775b5a69cc8e6069bcaf01c13638f8b00b8107fa0ba0342eb",
+    "lastFetched": "2026-12-15T00:15:22.162Z",
     "outcome": "failed"
   },
   "page:https://hackru.org/": {
     "textHash": "6c26133b69fa747cc3dab79aa8d525ad96618f1b0470ac44de433b5afac94058",
-    "lastFetched": "2026-12-14T03:47:12.680Z",
+    "lastFetched": "2026-12-15T00:15:26.254Z",
     "outcome": "failed"
   },
   "page:https://hackatbrown.org/": {
@@ -616,5 +616,15 @@
     "lastFetched": "2026-12-15T00:07:40.203Z",
     "outcome": "approved",
     "listingId": "real-hacking-higher-ed-2027-01-30"
+  },
+  "page:https://starterhacks.ca/": {
+    "textHash": "daf1f9d1af9f93789b8e21c19b89aa181e41c56265bf5bc3ef0a5c6a5b7462c6",
+    "lastFetched": "2026-12-15T00:13:13.125Z",
+    "outcome": "failed"
+  },
+  "page:https://www.qwerhacks.com/": {
+    "textHash": "c4f17846805e34a1176c084e651d5b11dcdb8a3065323ed913370164d1b615fb",
+    "lastFetched": "2026-12-15T00:13:16.322Z",
+    "outcome": "failed"
   }
 }
