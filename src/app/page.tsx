@@ -9,6 +9,7 @@ import { useNow } from "@/hooks/useNow";
 import { useOpportunities } from "@/hooks/useOpportunities";
 import { useProfile } from "@/hooks/useProfile";
 import { useStudentContext, type StudentContextState } from "@/hooks/useStudentContext";
+import { FEED_PATH } from "@/lib/eventFeed";
 import { feasibilityForAll } from "@/lib/feasibility/forOpportunity";
 import { ELIGIBILITY_LABELS } from "@/lib/eligibility";
 import { DEFAULT_FILTERS, closingSoon, getFeed, getFilterOptions, groupByStartMonth, type FeedFilters, type FeedItem, type SortKey } from "@/lib/feed";
@@ -285,7 +286,11 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
               title="Real listings"
               note={
                 <>
-                  Checked against each event&apos;s own website. <Link href="/about">How it works</Link>
+                  Checked against each event&apos;s own website. <Link href="/about">How it works</Link> ·{" "}
+                  {/* A plain link: it's a file for calendar apps, not a page. */}
+                  <a href={FEED_PATH} aria-label="Calendar feed of all real listings (.ics): subscribe to its link in your calendar app">
+                    Calendar feed (.ics)
+                  </a>
                 </>
               }
               items={items.filter((i) => trustOf(i.opportunity).kind === "reviewed")}
