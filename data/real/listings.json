@@ -3619,5 +3619,86 @@
       "note": "The Wharton Hack-AI-thon is hosted by The Wharton School at the University of Pennsylvania, which is located in Philadelphia, Pennsylvania.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "Kent Hack Enough 2027",
+    "organizer": "HacKSU",
+    "type": "hackathon",
+    "description": "Kent Hack Enough storms the gates this year with our theme: Hack the Kingdom. Sharpen your swords, marshal your code, and rule the kingdom!",
+    "officialUrl": "https://khe.io/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "Crawford Hall, Kent State University",
+      "city": "Kent",
+      "region": "OH",
+      "country": "United States"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://khe.io/",
+    "sourceUrls": [
+      "https://khe.io/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "teamSize": {
+        "quote": "Hard limit of 4 participants per team, but you could compete with 1, 2, or 3 members as well!",
+        "sourceUrl": "https://khe.io/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "Whether you're completely new to tech & design or a seasoned veteran",
+        "sourceUrl": "https://khe.io/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "Meals included.",
+        "sourceUrl": "https://khe.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "March 6-7, 2027",
+        "sourceUrl": "https://khe.io/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "March 6-7, 2027",
+        "sourceUrl": "https://khe.io/",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "Kent Hack Enough is hosted at Kent State University in Kent, Ohio, which operates in the Eastern Time Zone."
+    },
+    "id": "real-kent-hack-enough-2027-03-06",
+    "timezone": "America/New_York",
+    "start": "2027-03-06T00:00:00-05:00",
+    "end": "2027-03-07T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "Kent Hack Enough is hosted at Kent State University in Kent, Ohio, which operates in the Eastern Time Zone.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]
