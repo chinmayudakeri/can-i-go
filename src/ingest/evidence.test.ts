@@ -251,6 +251,16 @@ describe("one contiguous fragment", () => {
 describe("checkLocation", () => {
   const q = "Where: Fictional Hall, Waterloo, ON";
 
+  it("moves an institution proposed as the city to the venue", () => {
+    expect(checkLocation({ venue: null, city: "Purdue University", region: null, country: null }, "Purdue University’s flagship hackathon")).toMatchObject({
+      ok: true,
+      value: { venue: "Purdue University", city: null },
+      note: expect.stringContaining("names an institution"),
+    });
+    const both = checkLocation({ venue: "Fictional Hall", city: "Maple College", region: null, country: null }, "Fictional Hall, Maple College");
+    expect(both).toMatchObject({ ok: true, value: { venue: "Fictional Hall", city: null } });
+  });
+
   it("keeps parts that appear in the quote; country stays null unless stated", () => {
     expect(checkLocation({ venue: "Fictional Hall", city: "Waterloo", region: "ON", country: "Canada" }, q)).toEqual({
       ok: true,

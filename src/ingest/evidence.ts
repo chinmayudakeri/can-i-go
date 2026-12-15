@@ -452,15 +452,24 @@ export interface LocationValue {
  * venue or the city must be among them. Country is null unless the quote
  * states it; it is never derived from the city or province.
  */
+const INSTITUTION = /\b(?:university|college|institute|campus|school|polytechnic|centre|center|hall|building)\b/i;
+
 export function checkLocation(value: Partial<LocationValue>, quote: string): Check<LocationValue> {
   if (!value || typeof value !== "object") return { ok: false, reason: "location must be an object" };
   const part = (v: unknown) => (typeof v === "string" && v.trim() && inQuote(v, quote) ? normalizeForMatch(v) : null);
   const proposed = (v: unknown) => typeof v === "string" && v.trim() !== "";
   const result: LocationValue = { venue: part(value.venue), city: part(value.city), region: part(value.region), country: part(value.country) };
+  // "Purdue University" proposed as the city is a venue: keep it there (or drop it if a venue is already given).
+  const institutionAsCity = result.city !== null && INSTITUTION.test(result.city);
+  if (institutionAsCity) {
+    result.venue ??= result.city;
+    result.city = null;
+  }
   if (!result.venue && !result.city) return { ok: false, reason: "neither the venue nor the city appears in the quote" };
   const dropped = (["venue", "city", "region", "country"] as const).filter((k) => proposed(value[k]) && !result[k]);
   const notes = [
     dropped.length ? `${dropped.join(", ")} not in the quote, so set to null` : "",
+    institutionAsCity ? "the proposed city names an institution, not a city" : "",
     result.country ? "" : "Country not stated",
   ].filter(Boolean);
   return { ok: true, value: result, ...(notes.length ? { note: notes.join("; ") } : {}) };
