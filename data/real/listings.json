@@ -1161,7 +1161,7 @@
     "format": "in-person",
     "location": {
       "venue": "Concordia University",
-      "city": "Montreal",
+      "city": "Montréal",
       "region": null,
       "country": null
     },
@@ -1191,17 +1191,12 @@
       "https://www.athackctf.com/",
       "https://www.athackctf.com/partials/rules_en"
     ],
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-14",
     "evidence": {
       "location": {
-        "quote": "Concordia University, Montreal",
+        "quote": "Concordia University's downtown Montréal campus",
         "sourceUrl": "https://www.athackctf.com/",
         "basis": "stated"
-      },
-      "beginnerFriendly": {
-        "quote": "Explore CTF fundamentals with a recorded @HACK workshop and practice challenges.",
-        "sourceUrl": "https://www.athackctf.com/",
-        "basis": "inferred"
       },
       "start": {
         "quote": "March 27–28, 2027",
@@ -1212,6 +1207,11 @@
         "quote": "March 27–28, 2027",
         "sourceUrl": "https://www.athackctf.com/",
         "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "Explore CTF fundamentals with a recorded @HACK workshop and practice challenges.",
+        "sourceUrl": "https://www.athackctf.com/",
+        "basis": "inferred"
       },
       "teamSize": {
         "quote": "Teams are composed of 2 - 4 members; each member must be an eligible registrant",
@@ -1232,8 +1232,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "@HACK is held annually at Concordia University in Montreal, Quebec.",
-      "confirmedOn": "2026-12-13"
+      "note": "@HACK is held annually at Concordia University in Montréal, which is in the Eastern Time zone.",
+      "confirmedOn": "2026-12-14"
     }
   },
   {

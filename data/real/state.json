@@ -121,8 +121,8 @@
     "outcome": "failed"
   },
   "page:https://www.athackctf.com/": {
-    "textHash": "4671e900464b565bb7188a54b43b4271544d94a3c306d31ba3356fb54544ea58",
-    "lastFetched": "2026-12-14T03:42:11.183Z",
+    "textHash": "f4f78cdcbed4444d7104aa3205d0608721094e6f21056eb26b3d5bc670245d91",
+    "lastFetched": "2026-12-15T00:25:28.103Z",
     "outcome": "approved",
     "listingId": "real-hack-2027-03-27"
   },
