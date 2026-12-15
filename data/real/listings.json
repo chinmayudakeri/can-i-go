@@ -2583,5 +2583,94 @@
       "note": "Hoya Hacks is organized by and hosted at Georgetown University, which is located in Washington, D.C.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "Hack(H)er413",
+    "organizer": "College of Information & Computer Sciences, UMass Amherst",
+    "type": "hackathon",
+    "description": "Hack(H)er413 is a collegiate hackathon at UMass Amherst open to all students - with a mission to create a welcoming space for women and gender minorities to innovate, learn, and feel safe while doing so.",
+    "officialUrl": "https://www.hackher413.com/",
+    "applyUrl": "https://www.hackher413.com/apply",
+    "format": "in-person",
+    "location": {
+      "venue": "Computer Science Building, University of Massachusetts Amherst",
+      "city": "Amherst",
+      "region": "MA",
+      "country": "US"
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": "any",
+      "programs": "any",
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "Web",
+      "AI",
+      "Hardware",
+      "Design"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://www.hackher413.com/",
+    "sourceUrls": [
+      "https://www.hackher413.com/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "Computer Science Building, University of Massachusetts Amherst, Amherst, MA, US",
+        "sourceUrl": "https://www.hackher413.com/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "beginners welcome",
+        "sourceUrl": "https://www.hackher413.com/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "Hack(H)er413 is a collegiate hackathon",
+        "sourceUrl": "https://www.hackher413.com/",
+        "basis": "stated"
+      },
+      "eligibility.universities": {
+        "quote": "Hack(H)er413 is a collegiate hackathon at UMass Amherst open to all students",
+        "sourceUrl": "https://www.hackher413.com/",
+        "basis": "stated"
+      },
+      "eligibility.programs": {
+        "quote": "Hack(H)er413 is open to all.",
+        "sourceUrl": "https://www.hackher413.com/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Starts: 2027-02-27",
+        "sourceUrl": "https://www.hackher413.com/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Ends: 2027-02-28",
+        "sourceUrl": "https://www.hackher413.com/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hack-h-er413-2027-02-27",
+    "timezone": "America/New_York",
+    "start": "2027-02-27T00:00:00-05:00",
+    "end": "2027-02-28T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The event is explicitly stated to take place at the University of Massachusetts Amherst in Amherst, Massachusetts.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]
