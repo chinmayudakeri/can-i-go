@@ -2579,7 +2579,7 @@
       "country": "US"
     },
     "eligibility": {
-      "studentStatusRequired": true,
+      "studentStatusRequired": null,
       "universities": "any",
       "programs": "any",
       "years": null,
@@ -2612,11 +2612,6 @@
       },
       "beginnerFriendly": {
         "quote": "beginners welcome",
-        "sourceUrl": "https://www.hackher413.com/",
-        "basis": "stated"
-      },
-      "eligibility.studentStatusRequired": {
-        "quote": "Hack(H)er413 is a collegiate hackathon",
         "sourceUrl": "https://www.hackher413.com/",
         "basis": "stated"
       },
