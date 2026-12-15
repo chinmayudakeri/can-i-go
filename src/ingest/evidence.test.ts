@@ -373,3 +373,24 @@ describe("findOneDayStatement", () => {
     expect(findOneDayStatement(line, "2027-01-30")).toBeNull();
   });
 });
+
+describe("checkDate with an exact UTC instant", () => {
+  const quote = "Starts: 2027-02-13T14:00:00.000Z";
+
+  it("converts the instant with the event's zone instead of reading its digits as local time", () => {
+    expect(checkDate("2027-02-13T14:00", quote, [], null, null, "America/Toronto")).toMatchObject({ ok: true, value: "2027-02-13T09:00" });
+    expect(checkDate("2027-02-13", quote, [], null, null, "America/Toronto")).toMatchObject({ ok: true, value: "2027-02-13T09:00" });
+    expect(checkDate("2027-02-13T09:00", "Starts: 2027-02-13T09:00:00-05:00", [], null, null, "America/Toronto")).toMatchObject({ ok: true, value: "2027-02-13T09:00" });
+  });
+
+  it("refuses a date the instant isn't on locally", () => {
+    // 03:00 UTC on the 14th is still the 13th in Toronto.
+    expect(checkDate("2027-02-14", "Ends: 2027-02-14T03:00:00Z", [], null, null, "America/Toronto").ok).toBe(false);
+    expect(checkDate("2027-02-13", "Ends: 2027-02-14T03:00:00Z", [], null, null, "America/Toronto")).toMatchObject({ ok: true, value: "2027-02-13T22:00" });
+  });
+
+  it("without a zone keeps only a date that's the same across the Americas and Europe", () => {
+    expect(checkDate("2027-02-13T14:00", quote)).toMatchObject({ ok: true, value: "2027-02-13" });
+    expect(checkDate("2027-02-14", "Ends: 2027-02-14T22:00:00.000Z").ok).toBe(false);
+  });
+});

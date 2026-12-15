@@ -181,6 +181,8 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
     return r.status === "kept" ? (r.value as T) : null;
   }
   const timeQuotesUsed = new Map<string, string>();
+  /** The derived zone, once known: an exact UTC instant in a date quote is converted with it. */
+  let zoneForDates: string | null = null;
   const keepEvidence = (field: EvidenceField) => {
     const r = results.get(field);
     if (r?.status !== "kept") return;
@@ -196,7 +198,7 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
     const timeQuote = raw?.timeQuote ?? null;
     const verifiedTimeQuote = timeQuote && quoteAppearsIn(timeQuote, text) ? timeQuote : null;
     const yearContext = [...yearFrom.flatMap(keptQuote), ...(field === "applicationDeadline" ? (buildOptions.deadlineYearQuotes ?? []) : [])];
-    const local = verify<string>(field, raw, (v, q) => checkDate(v, q, yearContext, verifiedTimeQuote, latestBefore));
+    const local = verify<string>(field, raw, (v, q) => checkDate(v, q, yearContext, verifiedTimeQuote, latestBefore, zoneForDates));
     const report = fields[fields.length - 1];
     if (timeQuote) {
       report.timeQuote = timeQuote;
@@ -230,6 +232,7 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
         ? deriveTimeZone(locationValue)
         : { timezone: null, reason: "the location was not verified" };
   const timezone = derivation.timezone;
+  zoneForDates = timezone;
   fields.push(
     derivation.timezone !== null
       ? { field: "timezone", status: "kept", value: derivation.timezone, quote: keptQuote("location")[0] ?? null, basis: DERIVED_FROM_LOCATION, reason: derivation.via }

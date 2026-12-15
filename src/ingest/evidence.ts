@@ -1,6 +1,7 @@
 import { DEFAULT_CURRENCY } from "@/lib/profileStorage";
 import { PROGRAMS, type Money } from "@/lib/types";
 import { isValidCurrency, isValidTimeZone } from "@/lib/validate";
+import { localDateOfMs, localTimeOfMs } from "@/lib/zonedTime";
 import { UnsafeUrlError, parseSafeUrl } from "./safeUrl";
 
 /**
@@ -210,11 +211,20 @@ export function findOneDayStatement(text: string, date: string): string | null {
  * dates state that year or the next one ("Applications close December 14" for a January 2027 event is
  * December 14, 2026). Decided here in code, never by the model.
  */
-export function checkDate(value: string, quote: string, yearContext: string[] = [], timeQuote: string | null = null, latestBefore: string | null = null): Check<string> {
+export function checkDate(
+  value: string,
+  quote: string,
+  yearContext: string[] = [],
+  timeQuote: string | null = null,
+  latestBefore: string | null = null,
+  zone: string | null = null,
+): Check<string> {
   const m = LOCAL_DATE_TIME.exec(value);
   if (!m) return { ok: false, reason: `"${value}" is not a date (expected YYYY-MM-DD or YYYY-MM-DDTHH:mm)` };
   const [year, month, day] = [Number(m[1]), Number(m[2]), Number(m[3])];
   const date = `${m[1]}-${m[2]}-${m[3]}`;
+  const instants = [...quote.matchAll(ISO_INSTANT)];
+  if (instants.length) return checkInstant(date, instants, zone);
 
   const isoInQuote = quote.includes(date);
   const hasMonthAndDay =
@@ -235,6 +245,35 @@ export function checkDate(value: string, quote: string, yearContext: string[] = 
   if (quoteHasTime(quote, hour, minute)) return { ok: true, value: `${date}T${m[4]}:${m[5]}` };
   if (timeQuote && quoteHasTime(timeQuote, hour, minute)) return { ok: true, value: `${date}T${m[4]}:${m[5]}`, note: "time from the separate time quote" };
   return { ok: true, value: date, note: `time ${m[4]}:${m[5]} is not in the quote${timeQuote ? " or the time quote" : ""}; kept the date only` };
+}
+
+/** An exact instant: ISO date-time with "Z" or an offset (structured data, `toISOString()` output). */
+const ISO_INSTANT = /\b(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:?\d{2})(?![\d:])/g;
+
+/**
+ * A quote that gives an exact instant ("2027-02-13T14:00:00.000Z") states UTC (or its own offset), not
+ * the event's wall-clock time, so its digits can't be read as local time. With the event's zone known,
+ * the instant is converted in code and the local date (and time) come from that. Without a zone, only
+ * the date is kept, and only when it's the same date across the Americas and Europe (10:00–14:59 UTC).
+ */
+function checkInstant(date: string, instants: RegExpMatchArray[], zone: string | null): Check<string> {
+  for (const [, wall, offset] of instants) {
+    const ms = Date.parse(`${wall}${offset.length === 5 ? `${offset.slice(0, 3)}:${offset.slice(3)}` : offset}`);
+    if (Number.isNaN(ms)) continue;
+    if (zone) {
+      const local = `${localDateOfMs(ms, zone)}T${localTimeOfMs(ms, zone).slice(0, 5)}`;
+      if (local.slice(0, 10) === date) return { ok: true, value: local, note: `converted from ${wall}${offset} to ${zone}` };
+      continue;
+    }
+    const utcHour = new Date(ms).getUTCHours();
+    if (new Date(ms).toISOString().slice(0, 10) === date && utcHour >= 10 && utcHour < 15) {
+      return { ok: true, value: date, note: "the quote gives an exact UTC time and the timezone isn't known yet; kept the date only" };
+    }
+  }
+  return {
+    ok: false,
+    reason: zone ? `the quote's exact time isn't on ${date} in ${zone}` : `the quote gives an exact UTC time; its local date depends on the timezone`,
+  };
 }
 
 /** True when `date` (YYYY-MM-DD) is on or before `limit` and the same day a year later is after it. */
