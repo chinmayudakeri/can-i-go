@@ -2035,7 +2035,7 @@
     "location": {
       "venue": "Brown University",
       "city": "Providence",
-      "region": "RI",
+      "region": "Rhode Island",
       "country": "USA"
     },
     "eligibility": {
@@ -2045,7 +2045,7 @@
       "years": null,
       "experienceLevels": null,
       "otherRequirements": [
-        "If you’re a recent graduate or PhD student, we’d love to have you as a mentor instead!"
+        "All undergraduate and masters students are welcome."
       ]
     },
     "teamSize": {
@@ -2061,7 +2061,6 @@
     "foodSupport": "full",
     "travelSupport": null,
     "tags": [
-      "Hardware",
       "Design"
     ],
     "beginnerFriendly": true,
@@ -2069,13 +2068,8 @@
     "sourceUrls": [
       "https://hackatbrown.org/"
     ],
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-14",
     "evidence": {
-      "teamSize": {
-        "quote": "You’re welcome to have up to four people on a team during the hackathon!",
-        "sourceUrl": "https://hackatbrown.org/",
-        "basis": "stated"
-      },
       "beginnerFriendly": {
         "quote": "we want Hack@Brown to be centered around learning as much as possible.",
         "sourceUrl": "https://hackatbrown.org/",
@@ -2087,12 +2081,12 @@
         "basis": "stated"
       },
       "eligibility.otherRequirements": {
-        "quote": "If you’re a recent graduate or PhD student, we’d love to have you as a mentor instead!",
+        "quote": "All undergraduate and masters students are welcome.",
         "sourceUrl": "https://hackatbrown.org/",
         "basis": "stated"
       },
       "registrationFee": {
-        "quote": "Hack@Brown is completely free",
+        "quote": "Hack@Brown is completely free, including swag, food, networking with sponsors, amazing talks with tech leads, and overall an unforgettable experience!",
         "sourceUrl": "https://hackatbrown.org/",
         "basis": "stated"
       },
@@ -2110,11 +2104,16 @@
         "quote": "Feb 6 - 7 2027",
         "sourceUrl": "https://hackatbrown.org/",
         "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "You’re welcome to have up to four people on a team during the hackathon!",
+        "sourceUrl": "https://hackatbrown.org/",
+        "basis": "stated"
       }
     },
     "locationEstimate": {
       "basis": "estimated by AI",
-      "note": "Hack@Brown is hosted by Brown University, which is located in Providence, Rhode Island."
+      "note": "Hack@Brown is a student hackathon organized by and held at Brown University in Providence, Rhode Island."
     },
     "id": "real-hack-brown-2027-02-06",
     "timezone": "America/New_York",
@@ -2124,8 +2123,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "Hack@Brown is hosted by Brown University, which is located in Providence, Rhode Island.",
-      "confirmedOn": "2026-12-13"
+      "note": "Hack@Brown is a student hackathon organized by and held at Brown University in Providence, Rhode Island.",
+      "confirmedOn": "2026-12-14"
     }
   },
   {
