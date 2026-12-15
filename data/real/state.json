@@ -943,5 +943,11 @@
     "lastFetched": "2026-12-15T06:23:12.610Z",
     "outcome": "approved",
     "listingId": "real-14th-annual-international-hackathon-for-social-good-2027-04-22"
+  },
+  "page:https://forgehacks.ubcbiztech.com/": {
+    "textHash": "cb5ecf6a6e9b5b508a32a2ec9b1f0e559e7c02c9e246fc85089d31859168ff04",
+    "lastFetched": "2026-12-15T06:24:06.861Z",
+    "outcome": "approved",
+    "listingId": "real-forgehacks-2027-02-26"
   }
 }
