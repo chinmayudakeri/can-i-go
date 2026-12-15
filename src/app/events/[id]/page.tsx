@@ -20,6 +20,7 @@ import { useOpportunities } from "@/hooks/useOpportunities";
 import { useProfile } from "@/hooks/useProfile";
 import { useStudentContext } from "@/hooks/useStudentContext";
 import { exportShortlistIcs } from "@/lib/calendar/exportIcs";
+import { googleCalendarUrl } from "@/lib/eventFeed";
 import { eventHoursUnknown } from "@/lib/feasibility/attendance";
 import { feasibilityFor } from "@/lib/feasibility/forOpportunity";
 import { buildFeedItem } from "@/lib/feed";
@@ -157,6 +158,9 @@ function EventDetail({
           >
             Download .ics
           </button>
+          <a href={googleCalendarUrl(o)} target="_blank" rel="noreferrer">
+            Add to Google Calendar
+          </a>
         </div>
       </header>
 
