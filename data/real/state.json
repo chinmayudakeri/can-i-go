@@ -87,8 +87,9 @@
   },
   "page:https://hackathon.utra.ca/": {
     "textHash": "3d4da3482ecc119801d462de4d351e02c7caa8fac98375e5c1bcf5441128a5e8",
-    "lastFetched": "2026-12-14T03:38:24.931Z",
-    "outcome": "failed"
+    "lastFetched": "2026-12-15T00:17:41.048Z",
+    "outcome": "approved",
+    "listingId": "real-utra-hacks-2027-01-30"
   },
   "page:https://www.conuhacks.io/": {
     "textHash": "fcde12b5eb16595b0eb89071d4d9fcf5ea64fa0d2400a51d4f06dd93541ac614",

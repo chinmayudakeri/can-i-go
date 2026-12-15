@@ -2892,5 +2892,115 @@
       "note": "SF Hacks is hosted by San Francisco State University in San Francisco, California.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "UTRA Hacks 2027",
+    "organizer": "University of Toronto Robotics Association",
+    "type": "hackathon",
+    "description": "UTRA Hacks is a hands-on robotics hackathon hosted by the University of Toronto Robotics Association. Come with an idea, curiosity, or no robotics experience at all.",
+    "officialUrl": "https://hackathon.utra.ca/index.html",
+    "applyUrl": "https://events.mlh.com/events/15856-utra-hack-days-2027",
+    "format": "in-person",
+    "location": {
+      "venue": "University of Toronto",
+      "city": "Toronto",
+      "region": "Ontario",
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": "any",
+      "otherRequirements": [
+        "UTRA Hacks is open only to students currently enrolled in university or high school."
+      ]
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": "none",
+    "tags": [
+      "Hardware",
+      "Robotics"
+    ],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://hackathon.utra.ca/index.html",
+    "sourceUrls": [
+      "https://hackathon.utra.ca/index.html"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "University of Toronto, Toronto, Ontario",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams can have up to 4 people.",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "a beginner-friendly robotics hackathon",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "UTRA Hacks is open only to students currently enrolled in university or high school.",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "UTRA Hacks welcomes hackers of all experience levels.",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "UTRA Hacks is open only to students currently enrolled in university or high school.",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "UTRA Hacks is completely free to attend!",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "We provide meals, swag, workshops, and all the resources you need to build your project at no cost.",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "please note that UTRA Hacks does not provide travel reimbursements.",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "January 30, 2027",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "January 30, 2027",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      }
+    },
+    "id": "real-utra-hacks-2027-01-30",
+    "timezone": "America/Toronto",
+    "start": "2027-01-30T00:00:00-05:00",
+    "end": "2027-01-30T23:59:59-05:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false
   }
 ]
