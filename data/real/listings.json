@@ -326,6 +326,11 @@
     ],
     "lastVerified": "2026-12-15",
     "evidence": {
+      "location": {
+        "quote": "January 8-10, 2027 | Myhal Centre @Uoft | In-person event",
+        "sourceUrl": "https://hackcanada.org/",
+        "basis": "stated"
+      },
       "teamSize": {
         "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
         "sourceUrl": "https://hackcanada.org/",
@@ -381,11 +386,6 @@
         "sourceUrl": "https://hackcanada.org/",
         "basis": "stated"
       },
-      "location": {
-        "quote": "January 8-10, 2027 | Myhal Centre @Uoft | In-person event",
-        "sourceUrl": "https://hackcanada.org/",
-        "basis": "stated"
-      },
       "eligibility.years": {
         "quote": "Any student in high school or university.",
         "sourceUrl": "https://hackcanada.org/",
@@ -405,8 +405,8 @@
     "exactCutoffUnknown": true,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "The page states the event takes place at the Myhal Centre at the University of Toronto in Toronto, Ontario.",
-      "confirmedOn": "2026-12-14"
+      "note": "The page states the event is held at the Myhal Centre @Uoft, which is located at the University of Toronto in Toronto, Ontario.",
+      "confirmedOn": "2026-12-15"
     }
   },
   {
@@ -1223,7 +1223,7 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "@HACK is held at Concordia University in Montréal, which operates in the America/Toronto timezone.",
+      "note": "@HACK is held at Concordia University in Montréal, which operates on Eastern Time.",
       "confirmedOn": "2026-12-15"
     }
   },
@@ -3366,7 +3366,7 @@
     "sourceUrls": [
       "https://tartanhacks.com/"
     ],
-    "lastVerified": "2026-12-14",
+    "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
         "quote": "The largest hackathon in Pittsburgh",
@@ -3392,8 +3392,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "TartanHacks is the official hackathon of Carnegie Mellon University in Pittsburgh, Pennsylvania.",
-      "confirmedOn": "2026-12-14"
+      "note": "TartanHacks is hosted by ScottyLabs at Carnegie Mellon University in Pittsburgh, Pennsylvania.",
+      "confirmedOn": "2026-12-15"
     }
   },
   {
