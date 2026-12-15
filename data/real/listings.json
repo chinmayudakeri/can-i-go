@@ -508,12 +508,12 @@
     }
   },
   {
-    "name": "hack{ville} 2027",
-    "organizer": "Hackville",
+    "name": "Hackville",
+    "organizer": "Sheridan College",
     "type": "hackathon",
-    "description": "We gather students active in Technology, Design & Business across the GTA to solve real-world problems through building innovative solutions.",
+    "description": "Join Hackville, Canada's first college-run hackathon happening January 23-24, 2027. Connect with students in Tech, Design & Business across the GTA to solve real-world problems and build innovative solutions.",
     "officialUrl": "https://www.hackville.io/",
-    "applyUrl": "https://apply.hackville.io/",
+    "applyUrl": null,
     "format": "in-person",
     "location": {
       "venue": "Sheridan Trafalgar Campus",
@@ -527,9 +527,7 @@
       "programs": null,
       "years": null,
       "experienceLevels": null,
-      "otherRequirements": [
-        "active in Technology, Design & Business across the GTA"
-      ]
+      "otherRequirements": null
     },
     "teamSize": null,
     "registrationFee": null,
@@ -545,25 +543,20 @@
     "sourceUrls": [
       "https://www.hackville.io/"
     ],
-    "lastVerified": "2026-11-30",
+    "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
         "quote": "Sheridan Trafalgar Campus",
         "sourceUrl": "https://www.hackville.io/",
         "basis": "stated"
       },
-      "eligibility.otherRequirements": {
-        "quote": "We gather students active in Technology, Design & Business across the GTA",
-        "sourceUrl": "https://www.hackville.io/",
-        "basis": "stated"
-      },
       "start": {
-        "quote": "From January 23 to 24, 2027.",
+        "quote": "January 23-24, 2027",
         "sourceUrl": "https://www.hackville.io/",
         "basis": "stated"
       },
       "end": {
-        "quote": "From January 23 to 24, 2027.",
+        "quote": "January 23-24, 2027",
         "sourceUrl": "https://www.hackville.io/",
         "basis": "stated"
       }
@@ -575,9 +568,9 @@
     "applicationDeadline": null,
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
-      "basis": "estimated by AI",
-      "note": "Hackville is held at Sheridan College's Trafalgar Campus in Oakville, Ontario, which is in the Eastern Time zone.",
-      "confirmedOn": "2026-11-30"
+      "basis": "confirmed by reviewer",
+      "note": "Page says Sheridan Trafalgar Campus (Oakville, Ontario): https://www.sheridancollege.ca/about/locations/trafalgar-campus",
+      "confirmedOn": "2026-12-15"
     }
   },
   {
