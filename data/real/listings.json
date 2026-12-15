@@ -317,16 +317,14 @@
     "travelSupport": "partial",
     "tags": [
       "Web",
-      "Hardware",
-      "Game dev",
-      "AI"
+      "Hardware"
     ],
     "beginnerFriendly": true,
     "sourceUrl": "https://hackcanada.org/",
     "sourceUrls": [
       "https://hackcanada.org/"
     ],
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-14",
     "evidence": {
       "location": {
         "quote": "January 8-10, 2027 | Myhal Centre @Uoft | In-person event",
@@ -407,8 +405,8 @@
     "exactCutoffUnknown": true,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "The page explicitly states the event is at the Myhal Centre at the University of Toronto in Toronto, Ontario.",
-      "confirmedOn": "2026-12-13"
+      "note": "The page states the event takes place at the Myhal Centre at the University of Toronto in Toronto, Ontario.",
+      "confirmedOn": "2026-12-14"
     }
   },
   {
