@@ -469,8 +469,9 @@
   },
   "page:https://sbhacks.com/": {
     "textHash": "d550941032ee93b1df2ca47856179128805664833e3faf6e6b1445cf7148cd0d",
-    "lastFetched": "2026-12-14T23:56:53.376Z",
-    "outcome": "failed"
+    "lastFetched": "2026-12-15T00:57:29.856Z",
+    "outcome": "approved",
+    "listingId": "real-sb-hacks-xiii-2027-01-09"
   },
   "page:https://hackbeanpot.com/": {
     "textHash": "2f25e0161834a99d649d0281e34cf2bc7b3574270cbeaa199805b77b4b574d4c",
