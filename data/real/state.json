@@ -627,5 +627,12 @@
     "textHash": "c4f17846805e34a1176c084e651d5b11dcdb8a3065323ed913370164d1b615fb",
     "lastFetched": "2026-12-15T00:13:16.322Z",
     "outcome": "failed"
+  },
+  "page:https://nwhacks.io/#details": {
+    "textHash": "b8ff6f49b7f93b13d1d8b63f14d7eba22af2810959565918c0e623e8301253d5",
+    "lastFetched": "2026-12-15T00:18:27.601Z",
+    "outcome": "approved",
+    "listingId": "real-nwhacks-2027-01-16",
+    "supplementOf": "real-nwhacks-2027-01-16"
   }
 }

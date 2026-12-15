@@ -1843,7 +1843,7 @@
     "type": "hackathon",
     "description": "nwHacks is Western Canada's largest hackathon. Join us in person on January 16-17, 2027 at the UBC Life Sciences Institute for a weekend of creativity, community, and innovation.",
     "officialUrl": "https://nwhacks.io/",
-    "applyUrl": null,
+    "applyUrl": "https://portal.nwplus.io/nwhacks/application",
     "format": "in-person",
     "location": {
       "venue": "UBC Life Sciences Institute",
