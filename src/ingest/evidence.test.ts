@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   checkDate,
+  checkDeadlineTopic,
   checkLocation,
   checkMoney,
   checkPrograms,
@@ -392,5 +393,17 @@ describe("checkDate with an exact UTC instant", () => {
   it("without a zone keeps only a date that's the same across the Americas and Europe", () => {
     expect(checkDate("2027-02-13T14:00", quote)).toMatchObject({ ok: true, value: "2027-02-13" });
     expect(checkDate("2027-02-14", "Ends: 2027-02-14T22:00:00.000Z").ok).toBe(false);
+  });
+});
+
+describe("checkDeadlineTopic", () => {
+  it("refuses cutoffs that aren't for applying", () => {
+    expect(checkDeadlineTopic("Refunds are available for 30 days after purchase, or until December 27, 2026 at 11:59 PM EST").ok).toBe(false);
+    expect(checkDeadlineTopic("Early bird pricing ends January 5, 2027").ok).toBe(false);
+    expect(checkDeadlineTopic("Travel reimbursement claims are due March 1, 2027").ok).toBe(false);
+  });
+
+  it("accepts application deadlines, labelled or not", () => {
+    for (const q of ["Applications close Jan 20, 2027", "Regular: January 29th", "Friday January 22nd, 2027, 5:00 PM"]) expect(checkDeadlineTopic(q).ok).toBe(true);
   });
 });

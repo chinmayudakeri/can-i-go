@@ -247,6 +247,14 @@ export function checkDate(
   return { ok: true, value: date, note: `time ${m[4]}:${m[5]} is not in the quote${timeQuote ? " or the time quote" : ""}; kept the date only` };
 }
 
+/** Dates that end something other than applying: refunds, cancellations, travel claims, ticket prices. */
+const NOT_AN_APPLICATION_DEADLINE = /\b(?:refunds?|refundable|cancel\w*|withdraw\w*|reimburs\w*|transfers?|early[- ]bird|price|pricing|discount)\b/i;
+
+/** The application deadline's quote must not be about a different cutoff (a refund window, a price change). */
+export function checkDeadlineTopic(quote: string): Check<true> {
+  return NOT_AN_APPLICATION_DEADLINE.test(quote) ? { ok: false, reason: "quote is about a refund, price or other cutoff, not applying" } : { ok: true, value: true };
+}
+
 /** An exact instant: ISO date-time with "Z" or an offset (structured data, `toISOString()` output). */
 const ISO_INSTANT = /\b(\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d+)?)?)(Z|[+-]\d{2}:?\d{2})(?![\d:])/g;
 

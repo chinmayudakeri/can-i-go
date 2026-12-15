@@ -6,6 +6,7 @@ import type { CallBudget } from "../budget";
 import { listingId } from "../dedupe";
 import {
   checkBoolean,
+  checkDeadlineTopic,
   checkStudentStatus,
   findOneDayStatement,
   checkDate,
@@ -198,7 +199,10 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
     const timeQuote = raw?.timeQuote ?? null;
     const verifiedTimeQuote = timeQuote && quoteAppearsIn(timeQuote, text) ? timeQuote : null;
     const yearContext = [...yearFrom.flatMap(keptQuote), ...(field === "applicationDeadline" ? (buildOptions.deadlineYearQuotes ?? []) : [])];
-    const local = verify<string>(field, raw, (v, q) => checkDate(v, q, yearContext, verifiedTimeQuote, latestBefore, zoneForDates));
+    const local = verify<string>(field, raw, (v, q) => {
+      const topic = field === "applicationDeadline" ? checkDeadlineTopic(q) : null;
+      return topic && !topic.ok ? topic : checkDate(v, q, yearContext, verifiedTimeQuote, latestBefore, zoneForDates);
+    });
     const report = fields[fields.length - 1];
     if (timeQuote) {
       report.timeQuote = timeQuote;
