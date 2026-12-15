@@ -3270,5 +3270,69 @@
       "note": "SB Hacks is held at the Corwin Pavilion at UC Santa Barbara in Santa Barbara, California.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "QWER Hacks 2027",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "No description stated by the source.",
+    "officialUrl": "https://www.qwerhacks.com/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "UCLA",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://www.qwerhacks.com/",
+    "sourceUrls": [
+      "https://www.qwerhacks.com/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "UCLA · Jan 16–17, 2027",
+        "sourceUrl": "https://www.qwerhacks.com/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "UCLA · Jan 16–17, 2027",
+        "sourceUrl": "https://www.qwerhacks.com/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "UCLA · Jan 16–17, 2027",
+        "sourceUrl": "https://www.qwerhacks.com/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-qwer-hacks-2027-01-16",
+    "timezone": "America/Los_Angeles",
+    "start": "2027-01-16T00:00:00-08:00",
+    "end": "2027-01-17T23:59:59-08:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "QWER Hacks is hosted at UCLA, which is located in Los Angeles, California.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]

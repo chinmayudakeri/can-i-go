@@ -527,8 +527,8 @@
     "outcome": "failed"
   },
   "page:https://tamuhack.org/": {
-    "textHash": "1df48b8631d6f510ae90cda0c65d7fa4a2171531cae1313153ae387df803ce29",
-    "lastFetched": "2026-12-15T00:00:02.219Z",
+    "textHash": "dee14b01c73d8d5963101c14acc4bab7ec79a9c6930d1e91a46319a9dab15087",
+    "lastFetched": "2026-12-15T00:57:40.386Z",
     "outcome": "failed"
   },
   "page:https://irvinehacks.com/": {
@@ -628,8 +628,9 @@
   },
   "page:https://www.qwerhacks.com/": {
     "textHash": "c4f17846805e34a1176c084e651d5b11dcdb8a3065323ed913370164d1b615fb",
-    "lastFetched": "2026-12-15T00:13:16.322Z",
-    "outcome": "failed"
+    "lastFetched": "2026-12-15T00:57:43.509Z",
+    "outcome": "approved",
+    "listingId": "real-qwer-hacks-2027-01-16"
   },
   "page:https://treehacks.com/#details": {
     "textHash": "0bd623af1ae3464c10ea6f161f80b1af1aa6736ce3440a889e5afdc2e5512367",
