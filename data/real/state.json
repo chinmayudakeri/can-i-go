@@ -913,8 +913,9 @@
   },
   "page:https://iquhack.mit.edu/": {
     "textHash": "9d721cb6e74c189e1e43f7190d96e1f9cde43d99091fe951e4216e05f9e13206",
-    "lastFetched": "2026-12-15T06:22:30.744Z",
-    "outcome": "failed"
+    "lastFetched": "2026-12-15T06:26:31.136Z",
+    "outcome": "approved",
+    "listingId": "real-iquhack-2027-01-29"
   },
   "page:https://beaverhacks.org/": {
     "textHash": "a799e45416862981a97f3e19f1a8d15aeeefc6c9e8a0c51804934432d808d22c",
