@@ -443,8 +443,9 @@
   },
   "page:https://wildhacks.net/": {
     "textHash": "c91cc334bc743d8bc7851bfe098033425bf45741f0338ff705ac64786cf83bdc",
-    "lastFetched": "2026-12-14T23:56:35.597Z",
-    "outcome": "failed"
+    "lastFetched": "2026-12-15T00:56:36.361Z",
+    "outcome": "approved",
+    "listingId": "real-wildhacks-2027-01-16"
   },
   "page:https://hackmerced.com/": {
     "textHash": "a83342f8075959f282c8666d51d7bd374ef4401aaaef4eade8ef2c7d256c8d1f",

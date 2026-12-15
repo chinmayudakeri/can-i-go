@@ -3099,5 +3099,112 @@
       "note": "The event explicitly states it is taking place in Montréal, which follows the Eastern Time timezone.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "WildHacks 2027",
+    "organizer": "Northwestern University",
+    "type": "hackathon",
+    "description": "Join us for WildHacks, Chicagoland's biggest collegiate hackathon, on January 16, 2027!",
+    "officialUrl": "https://www.wildhacks.net/",
+    "applyUrl": "https://dashboard.wildhacks.net/",
+    "format": "in-person",
+    "location": {
+      "venue": "Northwestern University's main campus",
+      "city": "Evanston",
+      "region": "IL",
+      "country": "USA"
+    },
+    "eligibility": {
+      "studentStatusRequired": true,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": "any",
+      "otherRequirements": [
+        "18 or older"
+      ]
+    },
+    "teamSize": {
+      "min": 1,
+      "max": 4
+    },
+    "registrationFee": {
+      "amount": 0,
+      "currency": "CAD"
+    },
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": "none",
+    "tags": [],
+    "beginnerFriendly": true,
+    "sourceUrl": "https://www.wildhacks.net/",
+    "sourceUrls": [
+      "https://www.wildhacks.net/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "Northwestern University's main campus in Evanston, IL, USA.",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Hackers may form teams of up to 4 people.",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "beginnerFriendly": {
+        "quote": "Never been to a hackathon before? We've got you covered.",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "All college and university students 18 or older are welcome to register!",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "eligibility.experienceLevels": {
+        "quote": "WildHacks is open to students of all experience levels.",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "eligibility.otherRequirements": {
+        "quote": "All college and university students 18 or older are welcome to register!",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Our sponsors keep this event free and fun for all of our participants.",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "travelSupport": {
+        "quote": "No, transportation will not be reimbursed.",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "January 16, 2027",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Join us for WildHacks, Chicagoland's biggest collegiate hackathon, on January 16, 2027!",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "Registration will close on January 3, 2027 at 11:59 p.m. CT.",
+        "sourceUrl": "https://www.wildhacks.net/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-wildhacks-2027-01-16",
+    "timezone": "America/Chicago",
+    "start": "2027-01-16T00:00:00-06:00",
+    "end": "2027-01-16T23:59:59-06:00",
+    "applicationDeadline": "2027-01-03T23:59:00-06:00",
+    "exactCutoffUnknown": false
   }
 ]
