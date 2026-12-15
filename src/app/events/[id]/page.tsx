@@ -164,9 +164,18 @@ function EventDetail({
         <h2>When and where</h2>
         <dl className="facts">
           <dt>Starts</dt>
-          <dd>{hoursUnknown ? `${formatDate(o.start, o.timezone)} (time not stated)` : formatDateTime(o.start, o.timezone)}</dd>
+          <dd>
+            {hoursUnknown ? `${formatDate(o.start, o.timezone)} (time not stated)` : formatDateTime(o.start, o.timezone)}
+            {o.evidence.start && <EvidenceNote evidence={o.evidence.start} />}
+          </dd>
           <dt>Ends</dt>
-          <dd>{hoursUnknown ? `${formatDate(o.end, o.timezone)} (time not stated)` : formatDateTime(o.end, o.timezone)}</dd>
+          <dd>
+            {hoursUnknown ? `${formatDate(o.end, o.timezone)} (time not stated)` : formatDateTime(o.end, o.timezone)}
+            {/* One quote often gives both dates ("February 13–14, 2027"): show it once. */}
+            {o.evidence.end && (o.evidence.end.quote !== o.evidence.start?.quote || o.evidence.end.timeQuote !== o.evidence.start?.timeQuote) && (
+              <EvidenceNote evidence={o.evidence.end} />
+            )}
+          </dd>
           <dt>Timezone</dt>
           <dd>
             <TimezoneSource opportunity={o} />
