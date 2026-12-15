@@ -11,6 +11,7 @@
     "typecheck": "tsc --noEmit",
     "ingest": "tsx scripts/ingest.ts",
     "review": "tsx scripts/review.ts",
+    "audit": "tsx scripts/audit.ts",
     "discover": "tsx scripts/discover.ts",
     "allow": "tsx scripts/domains.ts allow",
     "block": "tsx scripts/domains.ts block",
