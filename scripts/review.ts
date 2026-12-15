@@ -5,12 +5,12 @@
  * Every decision is saved immediately.
  */
 import { createInterface } from "node:readline/promises";
-import { mergeOpportunities } from "@/ingest/dedupe";
 import {
   approveAuto,
   approvePending,
   rejectAuto,
   type AutoReviewData,
+  describeChanges,
   describeListingTimezone,
   describeTimezoneStatus,
   formatFieldTable,
@@ -70,8 +70,8 @@ async function main() {
       const o = record.opportunity;
       console.log(terminalSafe(`Fetched: ${record.fetchedAt}   Dates: ${o.start} → ${o.end}   Deadline: ${o.applicationDeadline ?? "Unknown"}`));
       if (existing && !record.supplement) {
-        const { conflicts } = mergeOpportunities(existing, o);
-        if (conflicts.length) console.log(terminalSafe(`Changes vs current listing: ${conflicts.join(", ")}`));
+        const changes = describeChanges(existing, o);
+        console.log(changes.length ? terminalSafe(`Changes vs current listing:\n${changes.map((c) => `  ${c}`).join("\n")}`) : "No changes vs current listing (approving re-verifies it).");
       }
     }
     if (!record.supplement) console.log(describeTimezoneStatus(record));
