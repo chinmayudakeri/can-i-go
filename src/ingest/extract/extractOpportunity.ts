@@ -157,6 +157,9 @@ export interface BuildOptions {
   deadlineLatestBefore?: string;
 }
 
+/** Any hint that people might attend remotely. */
+const ONLINE_WORDS = /\b(?:online|virtual(?:ly)?|hybrid|remote(?:ly)?|zoom|discord|livestream(?:ed)?|from anywhere|in-person or)\b/i;
+
 export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, fetchedAt: string, buildOptions: BuildOptions = {}): ExtractionResult {
   const fields: FieldReport[] = [];
   const reject = (reason: string): ExtractionResult => ({ opportunity: null, fields, rejectReason: reason });
@@ -227,7 +230,7 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   const organizer = verify<string>("organizer", readField(out.organizer), checkValueInQuote);
   const description = verify<string>("description", readField(out.description), (_v, quote) => ({ ok: true, value: quote.trim().slice(0, 600) }));
   const type = verify<OpportunityType>("type", readField(out.type), checkOneOf(OPPORTUNITY_TYPES));
-  const format = verify<EventFormat>("format", readField(out.format), checkOneOf(EVENT_FORMATS));
+  let format = verify<EventFormat>("format", readField(out.format), checkOneOf(EVENT_FORMATS));
   const applyUrl = verify<string>("applyUrl", readField(out.applyUrl), checkUrlInText(text));
   const tags = verify<string[]>("tags", readField(out.tags), (v) => {
     const valid = Array.isArray(v) ? v.filter((t): t is string => (TOPICS as readonly string[]).includes(t)) : [];
@@ -236,6 +239,14 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   const beginnerFriendly = verify<boolean>("beginnerFriendly", readField(out.beginnerFriendly), checkBoolean);
   const teamSize = verify<{ min: number; max: number }>("teamSize", readField(out.teamSize), checkTeamSize);
   const locationValue = format === "online" ? null : verify<LocationValue>("location", readField(out.location), checkLocation);
+  // No format from the model, but a verified venue or city and not a word about online, virtual, hybrid
+  // or remote anywhere on the page: in person, marked inferred (format may be inferred; see INFERABLE_FIELDS).
+  if (format === null && locationValue && !ONLINE_WORDS.test(text)) {
+    const kept: FieldResult<unknown> = { status: "kept", value: "in-person", quote: results.get("location")!.status === "kept" ? (results.get("location") as { quote: string }).quote : "", basis: "inferred", note: "a stated place and no mention of online attendance" };
+    results.set("format", kept);
+    fields[fields.findIndex((f) => f.field === "format")] = toReport("format", kept);
+    format = "in-person";
+  }
   if (locationValue) keepEvidence("location");
 
   // Timezone: derived in code from the verified location via a lookup table. The model is never asked.

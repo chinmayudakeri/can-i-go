@@ -10,6 +10,15 @@ const build = (raw: unknown, text = PAGE) => buildOpportunity(raw, text, PAGE_UR
 const report = (r: ReturnType<typeof build>, field: string) => r.fields.find((x) => x.field === field);
 
 describe("buildOpportunity", () => {
+  it("infers in person from a stated place when the page never mentions online attendance", () => {
+    const r = build(goodResponse({ format: f(null, null, null) }));
+    expect(r.rejectReason).toBeNull();
+    expect(r.opportunity!.format).toBe("in-person");
+    expect(report(r, "format")).toMatchObject({ status: "kept", basis: "inferred", reason: expect.stringMatching(/stated place/) });
+    // A page that mentions online or hybrid attendance stays unknown.
+    expect(build(goodResponse({ format: f(null, null, null) }), `${PAGE}\nJoin in person or online.`).rejectReason).toMatch(/format/);
+  });
+
   it("keeps a name that's on the page even if the model's quote for it spans two lines", () => {
     const r = build(goodResponse({ name: f("Maple Hacks 2026", "Hello\nMaple Hacks 2026") }));
     expect(r.rejectReason).toBeNull();
