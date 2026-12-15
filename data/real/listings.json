@@ -869,7 +869,7 @@
     "name": "McHacks 14",
     "organizer": "McGill University",
     "type": "hackathon",
-    "description": "Join 750+ hackers at McGill University for 24 hours of building, learning, and connecting. Whether you're exploring your first idea or bringing years of experience, McHacks is a place to try something new, collaborate with like-minded people, and turn your ideas into real projects.",
+    "description": "McHacks is a place to try something new, collaborate with like-minded people, and turn your ideas into real projects. With hands-on workshops, supportive mentors, and a commlabely that welcomes everyone, we'll help you make the most of every hour.",
     "officialUrl": "https://mchacks.io/",
     "applyUrl": "https://app.mchacks.ca/",
     "format": "in-person",
@@ -907,15 +907,10 @@
     "sourceUrls": [
       "https://mchacks.io/"
     ],
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-14",
     "evidence": {
       "location": {
-        "quote": "McHacks 14 will take place on January 16-17, 2027 in-person at McGill University’s downtown campus in Montreal, QC.",
-        "sourceUrl": "https://mchacks.io/",
-        "basis": "stated"
-      },
-      "teamSize": {
-        "quote": "Teams can have up to 4 people.",
+        "quote": "in-person at McGill University’s downtown campus in Montreal, QC.",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       },
@@ -926,11 +921,6 @@
       },
       "eligibility.studentStatusRequired": {
         "quote": "Any high school, college/CEGEP and university students can join!",
-        "sourceUrl": "https://mchacks.io/",
-        "basis": "stated"
-      },
-      "registrationFee": {
-        "quote": "Admission to McHacks is completely free!",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       },
@@ -961,6 +951,16 @@
       },
       "applicationDeadline": {
         "quote": "You have until December 14th, 2026 at 11:59pm EST to apply.",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "registrationFee": {
+        "quote": "Admission to McHacks is completely free!",
+        "sourceUrl": "https://mchacks.io/",
+        "basis": "stated"
+      },
+      "teamSize": {
+        "quote": "Teams can have up to 4 people.",
         "sourceUrl": "https://mchacks.io/",
         "basis": "stated"
       }
