@@ -336,6 +336,11 @@ describe("checkRequirement with a dimension", () => {
     }
   });
 
+  it("refuses a list that only says who is preferred", () => {
+    expect(checkPrograms(["Computer Science"], "Students in computer science and engineering disciplines will be prioritized.")).toMatchObject({ ok: false, reason: expect.stringMatching(/preference/) });
+    expect(checkPrograms(["Computer Science"], "Open to Computer Science students only.").ok).toBe(true);
+  });
+
   it("reads each opening on its own", () => {
     const quote = "Any undergraduate university student age 18 or older from any school or major can attend!";
     expect(opens("universities", quote)).toBe(true);
