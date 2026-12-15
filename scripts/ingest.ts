@@ -18,13 +18,12 @@ import { userBlockedReason } from "@/ingest/discover";
 import { DEFAULT_GEMINI_MODEL, GeminiProvider } from "@/ingest/extract/gemini";
 import { createGuardedFetch } from "@/ingest/fetcher";
 import { runIngest } from "@/ingest/pipeline";
+import { recheckUrls } from "@/ingest/recheck";
 import { checkSitePolicy } from "@/ingest/policy";
 import { formatRejected } from "@/ingest/review";
 import { parseSafeUrl } from "@/ingest/safeUrl";
 import { createStore } from "@/ingest/store";
-import { allSourceUrls } from "@/ingest/dedupe";
 import { waterlooDate } from "@/ingest/time";
-import { localDate } from "@/lib/deadline";
 
 function fail(message: string): never {
   console.error(`✗ ${message}`);
@@ -66,7 +65,7 @@ async function main() {
     if (values.url?.length || supplementFor !== undefined) fail("--recheck reads the listings' own pages; don't combine it with --url or --for");
     // Upcoming reviewed listings only: an event that's over doesn't need re-checking.
     const today = waterlooDate(new Date().toISOString());
-    const urls = [...new Set((await store.readListings()).filter((l) => localDate(l.end, l.timezone) >= today).flatMap(allSourceUrls))];
+    const urls = recheckUrls(await store.readListings(), await store.readState(), today);
     adapters = urls.flatMap((raw) => {
       const url = parseSafeUrl(raw);
       const policy = checkSitePolicy(url, "page");
