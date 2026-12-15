@@ -641,5 +641,12 @@
     "outcome": "approved",
     "listingId": "real-hacking-higher-ed-2027-01-30",
     "supplementOf": "real-hacking-higher-ed-2027-01-30"
+  },
+  "page:https://hackathon.utra.ca/index.html": {
+    "textHash": "3d4da3482ecc119801d462de4d351e02c7caa8fac98375e5c1bcf5441128a5e8",
+    "lastFetched": "2026-12-15T00:18:50.340Z",
+    "outcome": "approved",
+    "listingId": "real-utra-hacks-2027-01-30",
+    "supplementOf": "real-utra-hacks-2027-01-30"
   }
 }

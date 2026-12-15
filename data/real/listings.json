@@ -2926,7 +2926,7 @@
       "currency": "CAD"
     },
     "travelCostEstimate": null,
-    "lodgingSupport": null,
+    "lodgingSupport": "none",
     "foodSupport": "full",
     "travelSupport": "none",
     "tags": [
@@ -2992,6 +2992,11 @@
       },
       "end": {
         "quote": "January 30, 2027",
+        "sourceUrl": "https://hackathon.utra.ca/index.html",
+        "basis": "stated"
+      },
+      "lodgingSupport": {
+        "quote": "please note that UTRA Hacks does not provide travel reimbursements. You'll need to arrange your own travel and accommodation.",
         "sourceUrl": "https://hackathon.utra.ca/index.html",
         "basis": "stated"
       }
