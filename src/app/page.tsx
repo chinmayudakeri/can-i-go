@@ -232,14 +232,14 @@ function Feed({ opportunities, profile }: { opportunities: Opportunity[]; profil
           </label>
 
           <label className="field">
-            <span>Deadline</span>
+            <span>Show</span>
             <select
               value={filters.deadline}
               onChange={(e) => update({ deadline: e.target.value as FeedFilters["deadline"] })}
             >
-              <option value="hide-passed">Hide closed and past events</option>
-              <option value="only-passed">Only closed or past events</option>
-              <option value="all">Show all</option>
+              <option value="hide-passed">Open and upcoming</option>
+              <option value="only-passed">Closed or past</option>
+              <option value="all">All events</option>
             </select>
           </label>
 
