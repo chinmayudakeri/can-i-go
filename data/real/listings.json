@@ -2828,5 +2828,69 @@
       "note": "The event is hosted at the Schwartz Reisman Innovation Campus, which is located in Toronto, Ontario.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "SF Hacks 2027",
+    "organizer": "San Francisco State University",
+    "type": "hackathon",
+    "description": "SF Hacks is San Francisco State University’s flagship hackathon: A foggy weekend where curious people turn bold ideas into real projects.",
+    "officialUrl": "https://www.sfhacks.io/",
+    "applyUrl": "https://app.sfhacks.io/events/sfhacks-2027",
+    "format": "in-person",
+    "location": {
+      "venue": "San Francisco State University",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://www.sfhacks.io/",
+    "sourceUrls": [
+      "https://www.sfhacks.io/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "February 19–21 at San Francisco State University.",
+        "sourceUrl": "https://www.sfhacks.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "February 19–21, 2027",
+        "sourceUrl": "https://www.sfhacks.io/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "February 19–21, 2027",
+        "sourceUrl": "https://www.sfhacks.io/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-sf-hacks-2027-02-19",
+    "timezone": "America/Los_Angeles",
+    "start": "2027-02-19T00:00:00-08:00",
+    "end": "2027-02-21T23:59:59-08:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "SF Hacks is hosted by San Francisco State University in San Francisco, California.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]

@@ -323,9 +323,10 @@
     "outcome": "rejected"
   },
   "page:https://www.sfhacks.io/": {
-    "textHash": "e5c9f3589feff54348fbefb88c5a0e14660f53523e147f78ddd4715fb41045e1",
-    "lastFetched": "2026-12-14T03:33:28.116Z",
-    "outcome": "failed"
+    "textHash": "d9598c4c397a4cc2f926d6213ba72bb1fd73aa4151dd57b9466c7d74cee4f069",
+    "lastFetched": "2026-12-15T00:15:10.679Z",
+    "outcome": "approved",
+    "listingId": "real-sf-hacks-2027-02-19"
   },
   "page:https://hacksaigon.org/": {
     "textHash": "0cfb468f00f49bafd4c6dca337270ac8fc72dfcb82f7cffed6018df38902763d",
