@@ -758,5 +758,15 @@
     "outcome": "approved",
     "listingId": "real-cusec-2027-01-07",
     "supplementOf": "real-cusec-2027-01-07"
+  },
+  "page:https://cucai.ca/": {
+    "textHash": "d2be534a65c1daad0a5711e447c8304cc0ff64011b382c1e16f7f1b84b430c16",
+    "lastFetched": "2026-12-15T00:30:27.609Z",
+    "outcome": "failed"
+  },
+  "page:https://www.hackmit.org/": {
+    "textHash": "c9190f77ce0dc9de2add63effa0f51ca7123acd889b4d5dcb93929ea70a038aa",
+    "lastFetched": "2026-12-15T00:30:33.789Z",
+    "outcome": "failed"
   }
 }
