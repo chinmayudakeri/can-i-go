@@ -505,5 +505,11 @@
     "lastFetched": "2026-12-14T23:59:51.257Z",
     "outcome": "approved",
     "listingId": "real-hack-h-er413-2027-02-27"
+  },
+  "page:https://hoohacks.io/": {
+    "textHash": "c831dfd92894bfe42585ef908814231f2f0311a181972bce6ecd7461ae2fe9dd",
+    "lastFetched": "2026-12-15T00:00:20.257Z",
+    "outcome": "approved",
+    "listingId": "real-hoohacks-2027-03-20"
   }
 }

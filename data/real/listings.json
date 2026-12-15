@@ -2672,5 +2672,74 @@
       "note": "The event is explicitly stated to take place at the University of Massachusetts Amherst in Amherst, Massachusetts.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "HooHacks 2027",
+    "organizer": "Unknown",
+    "type": "hackathon",
+    "description": "Virginia's largest hackathon returns to the University of Virginia on March 20 to 21, 2027. 24 hours of building, free for every student, open to any major.",
+    "officialUrl": "https://hoohacks.io/",
+    "applyUrl": null,
+    "format": "in-person",
+    "location": {
+      "venue": "University of Virginia",
+      "city": null,
+      "region": null,
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": "any",
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://hoohacks.io/",
+    "sourceUrls": [
+      "https://hoohacks.io/"
+    ],
+    "lastVerified": "2026-12-14",
+    "evidence": {
+      "location": {
+        "quote": "returns to the University of Virginia on March 20 to 21, 2027.",
+        "sourceUrl": "https://hoohacks.io/",
+        "basis": "stated"
+      },
+      "eligibility.programs": {
+        "quote": "open to any major.",
+        "sourceUrl": "https://hoohacks.io/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "March 20 to 21, 2027",
+        "sourceUrl": "https://hoohacks.io/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "March 20 to 21, 2027",
+        "sourceUrl": "https://hoohacks.io/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hoohacks-2027-03-20",
+    "timezone": "America/New_York",
+    "start": "2027-03-20T00:00:00-04:00",
+    "end": "2027-03-21T23:59:59-04:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "HooHacks is hosted by the University of Virginia located in Charlottesville, Virginia.",
+      "confirmedOn": "2026-12-14"
+    }
   }
 ]
