@@ -64,7 +64,7 @@
   },
   "page:https://ellehacks.com/": {
     "textHash": "c1f75fd2405e4cc63ad3410f4875888003b51d298ef07ed875230794c461d490",
-    "lastFetched": "2026-12-15T00:15:03.235Z",
+    "lastFetched": "2026-12-15T01:02:05.281Z",
     "outcome": "failed"
   },
   "page:https://hackbu.org/": {
@@ -117,7 +117,7 @@
   },
   "page:https://genaigenesis.ca/": {
     "textHash": "88f902d33f0393c3ae3b0f428a9e4faf1e7d9545e670eb681af5bd607c894305",
-    "lastFetched": "2026-12-15T00:15:03.430Z",
+    "lastFetched": "2026-12-15T01:02:06.917Z",
     "outcome": "failed"
   },
   "page:https://www.athackctf.com/": {
@@ -140,12 +140,12 @@
   },
   "page:https://qhacks.io/": {
     "textHash": "bf267667866ae6d3b0ceb594965158db85100d4391ff6b42b3bb7dd9502be316",
-    "lastFetched": "2026-12-15T00:15:03.642Z",
+    "lastFetched": "2026-12-15T01:02:14.600Z",
     "outcome": "failed"
   },
   "page:https://wichacks.io/": {
     "textHash": "475c8bf9504ca8656834141a2416b5fc2fc257a28ea8519c8af1e4102f9466b0",
-    "lastFetched": "2026-12-15T00:15:03.938Z",
+    "lastFetched": "2026-12-15T01:02:16.074Z",
     "outcome": "failed"
   },
   "page:https://devfe.st/": {
@@ -409,22 +409,22 @@
   },
   "page:https://swamphacks.com/": {
     "textHash": "d16d8b10c4a46d81c09b586f1e55314c846a7bb5541e54966de03cfe21d3060d",
-    "lastFetched": "2026-12-14T23:55:52.461Z",
+    "lastFetched": "2026-12-15T01:02:34.157Z",
     "outcome": "failed"
   },
   "page:https://ugahacks.com/": {
     "textHash": "42273eccde5cb20ac5cee7536279c630422952fd6fc1687a520967d9dcd55060",
-    "lastFetched": "2026-12-14T23:55:55.120Z",
+    "lastFetched": "2026-12-15T01:02:36.816Z",
     "outcome": "failed"
   },
   "page:https://revolutionuc.com/": {
     "textHash": "55cd65d42202910cbc8f7bf970b98760701a1a0560294bfb4fbc893a5f9f13b5",
-    "lastFetched": "2026-12-14T23:55:58.558Z",
+    "lastFetched": "2026-12-15T01:02:26.503Z",
     "outcome": "failed"
   },
   "page:https://hackdavis.io/": {
-    "textHash": "19256b6d86050ca1fd62bbcc21362d80226e3c8c6f23a120fa193412e2c8eb2f",
-    "lastFetched": "2026-12-14T23:56:02.487Z",
+    "textHash": "ac4278f0737dcbb5ebfd06bc9984d705b2cb096891f272b7c78ab256b5819b94",
+    "lastFetched": "2026-12-15T01:02:30.232Z",
     "outcome": "failed"
   },
   "page:https://cruzhacks.com/": {
@@ -780,7 +780,7 @@
   },
   "page:https://hackny.org/": {
     "textHash": "e78c5dc8aaaf45d5168f58d9bcb9ac20f4f09ed0d8fb9397060cb615428e0677",
-    "lastFetched": "2026-12-15T00:35:20.576Z",
+    "lastFetched": "2026-12-15T01:02:22.413Z",
     "outcome": "failed"
   },
   "page:https://www.hackdearborn.org/": {
