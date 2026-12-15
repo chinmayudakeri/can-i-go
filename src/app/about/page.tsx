@@ -28,7 +28,8 @@ export default function AboutPage() {
         <h2 id="unknown-heading">Unknown means unknown</h2>
         <p>
           If a page doesn&apos;t say something, the app says <em>Unknown</em> or <em>Needs confirmation</em>. An unknown fee isn&apos;t
-          free, an unknown rule isn&apos;t a match, and an unstated location isn&apos;t online. &quot;Verified&quot; shows the last day the
+          free, an unknown rule isn&apos;t a match, and an unstated location isn&apos;t online. A rule counts only when the page
+          states it as a requirement: who usually comes, or who gets priority, isn&apos;t a rule. &quot;Verified&quot; shows the last day the
           listing was checked against its website; after two weeks the event page says it may have changed.
         </p>
       </section>
