@@ -26,6 +26,11 @@ describe("exportShortlistIcs", () => {
     expect(exportShortlistIcs([makeOpportunity({ dataset: "real", format: "online", location: null })], NOW)).toContain("LOCATION:Online");
   });
 
+  it("names the calendar: the shortlist by default, or one event's name", () => {
+    expect(exportShortlistIcs([makeOpportunity({ dataset: "real" })], NOW)).toContain("X-WR-CALNAME:Can I Go? shortlist");
+    expect(exportShortlistIcs([makeOpportunity({ dataset: "real" })], NOW, "Maple Hacks, 2026")).toContain("X-WR-CALNAME:Maple Hacks\\, 2026");
+  });
+
   it("marks an estimated location as estimated", () => {
     const o = makeOpportunity({ dataset: "real", locationEstimate: { basis: "estimated by AI", note: "x" } });
     expect(exportShortlistIcs([o], NOW)).toMatch(/LOCATION:.*\(estimated\\, check the official page\)/);

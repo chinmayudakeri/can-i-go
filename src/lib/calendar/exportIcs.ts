@@ -126,8 +126,8 @@ function entriesFor(o: Opportunity): Entry[] {
   return entries;
 }
 
-export function exportShortlistIcs(opportunities: Opportunity[], now: Date): string {
-  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Can I Go//Shortlist export//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", "X-WR-CALNAME:Can I Go? shortlist"];
+export function exportShortlistIcs(opportunities: Opportunity[], now: Date, calendarName = "Can I Go? shortlist"): string {
+  const lines = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Can I Go//Shortlist export//EN", "CALSCALE:GREGORIAN", "METHOD:PUBLISH", `X-WR-CALNAME:${escapeText(calendarName)}`];
   const stamp = utc(now.getTime());
   for (const o of opportunities) {
     for (const e of entriesFor(o)) {
