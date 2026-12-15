@@ -899,15 +899,13 @@
     "lodgingSupport": "full",
     "foodSupport": "full",
     "travelSupport": "none",
-    "tags": [
-      "Web"
-    ],
+    "tags": [],
     "beginnerFriendly": true,
     "sourceUrl": "https://mchacks.io/",
     "sourceUrls": [
       "https://mchacks.io/"
     ],
-    "lastVerified": "2026-12-14",
+    "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
         "quote": "in-person at McGill University’s downtown campus in Montreal, QC.",
