@@ -97,6 +97,14 @@ describe("checkSupport", () => {
     expect(checkSupport("lodging", levels)("none", "We don't offer hotels.").ok).toBe(true);
     expect(checkSupport("lodging", levels)("none", "Accommodation details coming soon.").ok).toBe(false);
   });
+  it("a travel reimbursement's exclusions don't say food or lodging isn't provided (SpartaHack's travel policy)", () => {
+    const quote = "Lodging, meals, upgrades, and personal expenses are excluded.";
+    expect(checkSupport("food", levels)("none", quote)).toMatchObject({ ok: false, reason: expect.stringMatching(/reimbursement covers/) });
+    expect(checkSupport("lodging", levels)("none", quote).ok).toBe(false);
+    expect(checkSupport("food", levels)("none", "Hotel stays are not reimbursed.").ok).toBe(false);
+    expect(checkSupport("travel", levels)("none", "We do not reimburse travel expenses.").ok).toBe(true);
+    expect(checkSupport("lodging", levels)("none", "UTRA Hacks does not provide travel reimbursements. You'll need to arrange your own travel and accommodation.").ok).toBe(true);
+  });
   it("refuses values outside the list", () => {
     expect(checkSupport("food", levels)("some" as "full", "Meals provided.").ok).toBe(false);
   });

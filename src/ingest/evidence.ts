@@ -356,6 +356,9 @@ const SUPPORT_TOPICS = {
   travel: /\b(travel|reimburse(d|ments?)?|bus(es)?|transport(ation)?|flights?|airfare|mileage|gas|shuttle|train)\b/i,
 };
 const NEGATION = /\b(no|not|none|without|excluded?|unable|cannot)\b|n['’]t\b/i;
+/** "Meals and lodging are excluded" from a travel reimbursement says what it pays back, not what the event provides. */
+const REIMBURSEMENT_SCOPE = /\b(expenses?|reimburs\w*)\b/i;
+const NOT_PAID_BACK = /\b(excluded|not (?:be )?(?:covered|reimbursed|reimbursable|eligible))\b/i;
 
 /**
  * Food, lodging and travel support: the quote must be about that topic, and "none" needs negative
@@ -366,6 +369,8 @@ export function checkSupport<T extends string>(topic: keyof typeof SUPPORT_TOPIC
     if (!allowed.includes(value)) return { ok: false, reason: `"${String(value)}" is not one of ${allowed.join(", ")}` };
     if (!SUPPORT_TOPICS[topic].test(quote)) return { ok: false, reason: `quote is not about ${topic}` };
     if (value === ("none" as T) && !NEGATION.test(quote)) return { ok: false, reason: "quote does not say it isn't provided" };
+    if (value === ("none" as T) && topic !== "travel" && REIMBURSEMENT_SCOPE.test(quote) && NOT_PAID_BACK.test(quote))
+      return { ok: false, reason: `quote is about what a reimbursement covers, not whether the event provides ${topic}` };
     return { ok: true, value };
   };
 }
