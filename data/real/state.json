@@ -1005,5 +1005,11 @@
     "lastFetched": "2026-12-15T06:30:47.162Z",
     "outcome": "failed",
     "supplementOf": "real-iquhack-2027-01-29"
+  },
+  "page:https://hackusu.com/": {
+    "textHash": "4a20af977c54e73b26cb1ca314a4cd7d387e118b078b3c6749767b59bf84f1c9",
+    "lastFetched": "2026-12-15T06:33:14.485Z",
+    "outcome": "approved",
+    "listingId": "real-hackusu-2027-02-19"
   }
 }
