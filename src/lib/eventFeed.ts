@@ -100,3 +100,23 @@ export function buildEventFeed(opportunities: Opportunity[], now: Date): string 
   lines.push("END:VCALENDAR");
   return lines.map(fold).join(CRLF) + CRLF;
 }
+
+/**
+ * A link that opens Google Calendar's "new event" form filled in with this event. Nothing is sent until
+ * the person clicks it. Hours that weren't published become whole days, as in the feed.
+ */
+export function googleCalendarUrl(o: Opportunity): string {
+  const start = localParts(o.start, o.timezone);
+  const end = localParts(o.end, o.timezone);
+  const allDay = start.time === "00:00:00" && end.time === "23:59:59";
+  const dates = allDay ? `${basicDate(start.date)}/${basicDate(dayAfter(end.date))}` : `${utc(Date.parse(o.start))}/${utc(Date.parse(o.end))}`;
+  const demo = trustOf(o).kind === "demo";
+  const params = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `${demo ? "[DEMO] " : ""}${o.name}`,
+    dates,
+    details: `${demo ? "DEMO: this event is fictional.\n" : ""}Official page: ${o.officialUrl}\nFrom Can I Go?: check the official page before you apply or travel.`,
+    ...(place(o) ? { location: place(o)! } : {}),
+  });
+  return `https://calendar.google.com/calendar/render?${params}`;
+}

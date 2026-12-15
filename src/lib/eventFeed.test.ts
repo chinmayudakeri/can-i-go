@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { parseIcs } from "./calendar/parseIcs";
-import { buildEventFeed } from "./eventFeed";
+import { buildEventFeed, googleCalendarUrl } from "./eventFeed";
 import { makeOpportunity } from "./testFixtures";
 
 const NOW = new Date("2026-10-20T12:00:00Z");
@@ -47,5 +47,24 @@ describe("buildEventFeed", () => {
   it("never touches the browser-only calendar or feasibility code", () => {
     const source = readFileSync(path.join(__dirname, "eventFeed.ts"), "utf8");
     expect(source).not.toMatch(/from\s+["'][^"']*(?:calendar|feasibility|zonedTime)/);
+  });
+});
+
+describe("googleCalendarUrl", () => {
+  it("fills Google Calendar's new-event form", () => {
+    const o = makeOpportunity({ id: "real-maple", name: "Maple Hacks", dataset: "real", start: "2026-11-14T09:00:00-05:00", end: "2026-11-15T17:00:00-05:00" });
+    const url = new URL(googleCalendarUrl(o));
+    expect(url.origin + url.pathname).toBe("https://calendar.google.com/calendar/render");
+    expect(url.searchParams.get("action")).toBe("TEMPLATE");
+    expect(url.searchParams.get("text")).toBe("Maple Hacks");
+    expect(url.searchParams.get("dates")).toBe("20261114T140000Z/20261115T220000Z");
+    expect(url.searchParams.get("details")).toContain("Official page:");
+  });
+
+  it("uses whole days when the hours aren't published, and marks demo events", () => {
+    const o = makeOpportunity({ name: "Day Hack", dataset: "demo", start: "2026-11-14T00:00:00-05:00", end: "2026-11-15T23:59:59-05:00" });
+    const url = new URL(googleCalendarUrl(o));
+    expect(url.searchParams.get("dates")).toBe("20261114/20261116");
+    expect(url.searchParams.get("text")).toBe("[DEMO] Day Hack");
   });
 });
