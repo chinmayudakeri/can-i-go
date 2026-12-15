@@ -2319,8 +2319,8 @@
     "applyUrl": "https://apply.boilermake.org/",
     "format": "in-person",
     "location": {
-      "venue": null,
-      "city": "Purdue University",
+      "venue": "Purdue University",
+      "city": null,
       "region": null,
       "country": null
     },
