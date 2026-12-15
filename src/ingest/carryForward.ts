@@ -39,6 +39,16 @@ export function carryForward(listing: Opportunity, update: Opportunity, pageText
     next.evidence[field] = listing.evidence[field];
     carried.push(field);
   }
+  // The model sometimes proposes only the day this time: keep the listing's verified time of day on that
+  // same day (in the same zone) while its quotes are still on the page, instead of a whole-day placeholder.
+  for (const [field, placeholder] of [["start", "00:00:00"], ["end", "23:59:59"]] as const) {
+    const was = listing[field], now = update[field];
+    const sameDay = was.slice(0, 10) === now.slice(0, 10) && update.timezone === listing.timezone;
+    if (!sameDay || now.slice(11, 19) !== placeholder || was.slice(11, 19) === placeholder || !stillStated(field)) continue;
+    next[field] = was;
+    next.evidence[field] = listing.evidence[field];
+    carried.push(field);
+  }
   // A stated location is never replaced by an AI estimate, or by nothing, while its quote is still on the
   // page. Only in the same zone, so the update's dates (computed in its zone) stay right.
   const estimatedOrMissing = update.location === null || update.locationEstimate !== undefined;

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildOpportunity } from "./extract/extractOpportunity";
 import { carryForward } from "./carryForward";
-import { PAGE, PAGE_URL, goodResponse } from "./testFixtures";
+import { PAGE, PAGE_URL, f, goodResponse } from "./testFixtures";
 
 const FETCHED = "2026-10-18T16:00:00.000Z";
 const NONE = { value: null, quote: null, basis: null };
@@ -50,6 +50,28 @@ describe("carryForward", () => {
     expect(carryForward(listing, guessed, PAGE.replace("Where: Fictional Hall, Waterloo, ON", "")).opportunity.location).toEqual(guessed.location);
     expect(carryForward(listing, { ...guessed, timezone: "America/Vancouver" }, PAGE).carried).not.toContain("location");
     expect(carryForward(listing, lossy, PAGE).carried).not.toContain("location");
+  });
+
+  it("keeps a verified time of day when the update only has the same day (CalgaryHacks)", () => {
+    const dayOnly = buildOpportunity(
+      goodResponse({ start: f("2026-11-14", "November 14–15, 2026"), end: f("2026-11-15", "November 14–15, 2026") }),
+      PAGE,
+      PAGE_URL,
+      "2026-11-01T16:00:00.000Z",
+    ).opportunity!;
+    expect(dayOnly.start.slice(11, 19)).toBe("00:00:00");
+    const { opportunity: o, carried } = carryForward(listing, dayOnly, PAGE);
+    expect(carried).toEqual(expect.arrayContaining(["start", "end"]));
+    expect([o.start, o.end]).toEqual([listing.start, listing.end]);
+    expect(o.evidence.start).toEqual(listing.evidence.start);
+    const moved = buildOpportunity(
+      goodResponse({ start: f("2026-11-21", "November 21–22, 2026"), end: f("2026-11-22", "November 21–22, 2026") }),
+      PAGE.replace("November 14–15, 2026, starting", "November 21–22, 2026, starting"),
+      PAGE_URL,
+      "2026-11-01T16:00:00.000Z",
+    ).opportunity!;
+    expect(carryForward(listing, moved, PAGE).carried).not.toContain("start");
+    expect(carryForward(listing, dayOnly, PAGE.replace("starting at 9:00 AM ET and ending at 5:00 PM ET", "")).carried).not.toContain("start");
   });
 
   it("drops facts the page no longer states", () => {
