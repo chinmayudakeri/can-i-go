@@ -121,8 +121,8 @@
     "outcome": "failed"
   },
   "page:https://www.athackctf.com/": {
-    "textHash": "3ebed68b6853dba1424150a3e1720d09dcd414908fff64d38b6c75969d0a82c1",
-    "lastFetched": "2026-12-15T06:43:58.780Z",
+    "textHash": "6b53872ff0863839333a0675cf264ab202948b2bb94f81b1404598b974cccfb6",
+    "lastFetched": "2026-12-15T06:52:47.546Z",
     "outcome": "approved",
     "listingId": "real-hack-2027-03-27"
   },
@@ -723,7 +723,7 @@
   },
   "page:https://www.athackctf.com/partials/rules_en.html": {
     "textHash": "c4f65d2b2b018bd21ecb252b55ad80fd1d8fc0a7aee3f3e3fc7b12ae8fb6b700",
-    "lastFetched": "2026-12-15T06:44:04.496Z",
+    "lastFetched": "2026-12-15T06:52:56.941Z",
     "outcome": "approved",
     "listingId": "real-hack-2027-03-27",
     "supplementOf": "real-hack-2027-03-27"

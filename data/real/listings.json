@@ -1146,13 +1146,13 @@
     "name": "@HACK 2027",
     "organizer": "TECHNATION and Hexploit Alliance",
     "type": "competition",
-    "description": "No description stated by the source.",
+    "description": "The 2027 edition of @HACK, the annual student cybersecurity CTF in Montréal. Welcome to the Extinction Event.",
     "officialUrl": "https://www.athackctf.com/",
     "applyUrl": "https://www.eventbrite.ca/e/hack-2027-tickets-2004304420476",
     "format": "in-person",
     "location": {
       "venue": "Concordia University",
-      "city": "Montréal",
+      "city": "Montreal",
       "region": null,
       "country": null
     },
@@ -1185,7 +1185,7 @@
     "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
-        "quote": "Concordia University's downtown Montréal campus",
+        "quote": "Concordia University, Montreal",
         "sourceUrl": "https://www.athackctf.com/",
         "basis": "stated"
       },
