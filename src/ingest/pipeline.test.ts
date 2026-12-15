@@ -250,6 +250,34 @@ describe("duplicates across sources", () => {
     expect(record.updateOf).toBe("real-maple-hacks-2026-11-14");
     expect(record.opportunity!.id).toBe("real-maple-hacks-2026-11-14");
   });
+
+  it("a re-read of a listing's own page that renames the event is still an update to it (hack{ville} → Hackville)", async () => {
+    await ingest([makeDoc()], good());
+    await approveAll();
+    const renamed = PAGE.replace("Maple Hacks 2026\n", "MapleHacks Weekend\n");
+    const provider = new MockProvider(() => goodResponse({ name: f("MapleHacks Weekend", "MapleHacks Weekend") }));
+    await ingest([makeDoc({ text: renamed, fetchedAt: "2026-10-25T16:00:00.000Z" })], provider);
+    const [record] = await store.readPending();
+    expect(record.opportunity!.name).toBe("MapleHacks Weekend");
+    expect(record.updateOf).toBe("real-maple-hacks-2026-11-14");
+    expect(record.opportunity!.id).toBe("real-maple-hacks-2026-11-14");
+  });
+
+  it("a renamed event on the same page with a different start date is a new edition, not an update", async () => {
+    await ingest([makeDoc()], good());
+    await approveAll();
+    const next = PAGE.replace("Maple Hacks 2026\n", "MapleHacks Weekend\n").replace("November 14–15, 2026", "November 21–22, 2026");
+    const provider = new MockProvider(() =>
+      goodResponse({
+        name: f("MapleHacks Weekend", "MapleHacks Weekend"),
+        start: f("2026-11-21", "November 21–22, 2026"),
+        end: f("2026-11-22", "November 21–22, 2026"),
+      }),
+    );
+    await ingest([makeDoc({ text: next, fetchedAt: "2026-10-25T16:00:00.000Z" })], provider);
+    const [record] = await store.readPending();
+    expect(record.updateOf).toBeNull();
+  });
 });
 
 describe("runIngest with autoPublish", () => {

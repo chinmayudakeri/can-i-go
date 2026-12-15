@@ -2,7 +2,7 @@ import type { Opportunity } from "@/lib/types";
 import { InvalidOpportunityError, parseOpportunities } from "@/lib/validate";
 import type { SourceAdapter } from "./adapters";
 import { BudgetExhaustedError, CallBudget, DEFAULT_MAX_CALLS } from "./budget";
-import { dedupeKey, dedupeKeyFromDate, upsertListing } from "./dedupe";
+import { dedupeKey, dedupeKeyFromDate, localStartDate, upsertListing } from "./dedupe";
 import { AUTO_ID_PREFIX } from "./discover";
 import { extractOpportunity } from "./extract/extractOpportunity";
 import { ProviderError, type ExtractionProvider } from "./extract/types";
@@ -235,10 +235,17 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
         }
       }
 
+      // The reviewed listing this page was approved into, if the new read is still the same edition
+      // (same local start date): an update to it even when the name is now written differently.
+      const pageListing = (startDate: string) => {
+        const l = prev?.listingId && prev.outcome !== "auto" ? nextListings.find((x) => x.id === prev.listingId) : undefined;
+        return l && localStartDate(l) === startDate ? l : undefined;
+      };
+
       if (result.needsReviewerTimezone && result.draft) {
         const draft = result.draft;
         const key = dedupeKeyFromDate(draft.name, draft.startLocal.slice(0, 10));
-        const match = nextListings.find((l) => dedupeKey(l) === key);
+        const match = nextListings.find((l) => dedupeKey(l) === key) ?? pageListing(draft.startLocal.slice(0, 10));
         const record: PendingRecord = {
           opportunity: null,
           flag: NEEDS_REVIEWER_TIMEZONE,
@@ -264,7 +271,7 @@ export async function runIngest(options: IngestOptions): Promise<IngestReport> {
         continue;
       }
 
-      const match = nextListings.find((l) => dedupeKey(l) === dedupeKey(result.opportunity!));
+      const match = nextListings.find((l) => dedupeKey(l) === dedupeKey(result.opportunity!)) ?? pageListing(localStartDate(result.opportunity));
       // An update keeps the listing's facts whose quotes are still on the page, even if the model skipped them this time.
       const carry = match ? carryForward(match, { ...result.opportunity, id: match.id }, prepareText(doc.text), doc.fetchedAt) : null;
       const opportunity = carry ? carry.opportunity : result.opportunity;
