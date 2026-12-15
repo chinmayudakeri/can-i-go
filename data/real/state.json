@@ -681,12 +681,30 @@
     "listingId": "real-datahacks-2027-01-16",
     "supplementOf": "real-datahacks-2027-01-16"
   },
+  "page:https://www.spartahack.com/policies/participant": {
+    "textHash": "410ae1fe8b6602c096f7b644c14d22b6dc669c7c2385386e4de6e53d7018547a",
+    "lastFetched": "2026-12-15T00:20:46.826Z",
+    "outcome": "failed",
+    "supplementOf": "real-spartahack-12-2027-02-06"
+  },
   "page:https://calgaryhacks.ca/faq": {
     "textHash": "29d55229a0205b8ca560e1167b156edf8b55d3f0b6ee95a6b6c40502a04e4a0d",
     "lastFetched": "2026-12-15T00:20:52.209Z",
     "outcome": "approved",
     "listingId": "real-calgaryhacks-2027-02-13",
     "supplementOf": "real-calgaryhacks-2027-02-13"
+  },
+  "page:https://hackillinois.org/travel": {
+    "textHash": "c039ab50a2ceeb839149f87739a642e66051230fe6fbe6a2d8daf82fb2486c77",
+    "lastFetched": "2026-12-15T00:20:58.145Z",
+    "outcome": "failed",
+    "supplementOf": "real-hackillinois-2027-02-26"
+  },
+  "page:https://info.hackillinois.org/": {
+    "textHash": "0c95aeb3c685627b553edb64b91a4975927d1bc2f75ce61f277d9f00b5376a25",
+    "lastFetched": "2026-12-15T00:21:02.844Z",
+    "outcome": "failed",
+    "supplementOf": "real-hackillinois-2027-02-26"
   },
   "page:https://www.hackher413.com/faq": {
     "textHash": "feb3bc72aedcaf636033246c226298d0698cf7395505489b829bd74fcbde6a8a",
