@@ -1450,8 +1450,7 @@
       "years": null,
       "experienceLevels": null,
       "otherRequirements": [
-        "you can only participate if you have not yet graduated from university but are studying as a student.",
-        "Yes, every team member needs to have attended at least one of the days in-person."
+        "you can only participate if you have not yet graduated from university but are studying as a student."
       ]
     },
     "teamSize": {
@@ -1469,10 +1468,10 @@
     "sourceUrls": [
       "https://www.hackhive.ca/"
     ],
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
-        "quote": "January 29–31, 2027 • Ontario Tech University",
+        "quote": "Ontario Tech University",
         "sourceUrl": "https://www.hackhive.ca/",
         "basis": "stated"
       },
@@ -1487,7 +1486,7 @@
         "basis": "stated"
       },
       "eligibility.studentStatusRequired": {
-        "quote": "you can only participate if you have not yet graduated from university but are studying as a student.",
+        "quote": "Unfortunately no, you can only participate if you have not yet graduated from university but are studying as a student.",
         "sourceUrl": "https://www.hackhive.ca/",
         "basis": "stated"
       },
@@ -1515,8 +1514,8 @@
     "exactCutoffUnknown": false,
     "timezoneConfirmation": {
       "basis": "estimated by AI",
-      "note": "HackHive is hosted by Ontario Tech University, which is located in Oshawa, Ontario.",
-      "confirmedOn": "2026-12-13"
+      "note": "HackHive is organized by Ontario Tech University, which is located in Oshawa, Ontario.",
+      "confirmedOn": "2026-12-15"
     }
   },
   {
