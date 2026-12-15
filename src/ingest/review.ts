@@ -1,7 +1,7 @@
 import { COUNTRY_NOT_STATED } from "@/lib/format";
 import type { Opportunity } from "@/lib/types";
 import { parseOpportunities } from "@/lib/validate";
-import { upsertListing } from "./dedupe";
+import { mergeOpportunities, upsertListing } from "./dedupe";
 import { applySupplement } from "./supplement";
 import { NEEDS_REVIEWER_TIMEZONE, ReviewInputError, TIMEZONE_CONFIRMED_LABEL, confirmTimezone } from "./timezoneDraft";
 import { DERIVED_FROM_LOCATION, type FieldReport, type IngestState, type PendingRecord } from "./types";
@@ -85,6 +85,19 @@ function approveSupplement(data: ReviewData, index: number, reviewerTimezone?: R
     id: patch.listingId,
     conflicts: [],
   };
+}
+
+/**
+ * What approving an update would change, one line per field: "registrationFee: {"amount":20,…} → null".
+ * Values are JSON, cut to `max` characters, so review can see the change and not just the field name.
+ */
+export function describeChanges(existing: Opportunity, update: Opportunity, max = 70): string[] {
+  const { merged, conflicts } = mergeOpportunities(existing, update);
+  const show = (v: unknown) => {
+    const text = v === undefined ? "(none)" : JSON.stringify(v);
+    return text.length > max ? `${text.slice(0, max - 1)}…` : text;
+  };
+  return (conflicts as (keyof Opportunity)[]).map((key) => `${key}: ${show(existing[key])} → ${show(merged[key])}`);
 }
 
 export function describeTimezoneStatus(record: PendingRecord): string {

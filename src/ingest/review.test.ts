@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildOpportunity } from "./extract/extractOpportunity";
 import { hashText } from "./hash";
-import { approveAuto, approvePending, formatFieldTable, formatRejected, rejectAuto, rejectPending, terminalSafe } from "./review";
+import { approveAuto, approvePending, describeChanges, formatFieldTable, formatRejected, rejectAuto, rejectPending, terminalSafe } from "./review";
 import { PAGE, PAGE_URL, goodResponse } from "./testFixtures";
 import type { PendingRecord } from "./types";
 
@@ -159,5 +159,16 @@ describe("approveAuto / rejectAuto (npm run review -- --auto)", () => {
     expect(result.auto).toEqual([]);
     expect(result.listings).toEqual([]);
     expect(result.state[`page:${PAGE_URL}`]).toEqual({ textHash: hashText(PAGE), lastFetched: "2026-10-18T16:00:00.000Z", outcome: "rejected" });
+  });
+});
+
+describe("describeChanges", () => {
+  it("shows each changed field with its old and new value", () => {
+    const listing = extracted.opportunity!;
+    const update = { ...listing, lastVerified: "2026-12-01", registrationFee: { amount: 20, currency: "CAD" }, description: "x".repeat(200) };
+    const lines = describeChanges(listing, update, 40);
+    expect(lines).toContain('registrationFee: {"amount":0,"currency":"CAD"} → {"amount":20,"currency":"CAD"}');
+    expect(lines.find((l) => l.startsWith("description:"))).toMatch(/→ "x+…$/);
+    expect(describeChanges(listing, { ...listing, lastVerified: "2026-12-01" })).toEqual([]);
   });
 });
