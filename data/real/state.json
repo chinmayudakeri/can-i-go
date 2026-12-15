@@ -975,5 +975,35 @@
     "textHash": "6ecda53d89bbf21d70a7b5f864cbc55f8f67adb314502e11bd984787f9c9db0c",
     "lastFetched": "2026-12-15T06:25:47.501Z",
     "outcome": "failed"
+  },
+  "page:https://hack.caltech.edu/portal/": {
+    "textHash": "bd57fcdffd555f6a7d43b68483f5ac34b552ba3c96cea243d7a8a9b84a827147",
+    "lastFetched": "2026-12-15T06:30:05.838Z",
+    "outcome": "failed",
+    "supplementOf": "real-hacktech-2027-02-26"
+  },
+  "page:https://hackathon.nyuad.nyu.edu/about/committee/": {
+    "textHash": "7de38b4a1d953e0af2040b0a773936aeef92fd3ea68ea4fc50da71c6f0b6f937",
+    "lastFetched": "2026-12-15T06:30:28.261Z",
+    "outcome": "failed",
+    "supplementOf": "real-14th-annual-international-hackathon-for-social-good-2027-04-22"
+  },
+  "page:https://hackathon.nyuad.nyu.edu/participants/": {
+    "textHash": "2348c39db494f305a127969aa5f6ce4e0e8dde1ecb2d48174bbc9b781d34e00b",
+    "lastFetched": "2026-12-15T06:30:35.997Z",
+    "outcome": "failed",
+    "supplementOf": "real-14th-annual-international-hackathon-for-social-good-2027-04-22"
+  },
+  "page:https://iquhack.mit.edu/faq/": {
+    "textHash": "170c86770ca1c01fc760df5980b1b6515f19b94f1ba610ec144707e623947e9e",
+    "lastFetched": "2026-12-15T06:30:40.685Z",
+    "outcome": "failed",
+    "supplementOf": "real-iquhack-2027-01-29"
+  },
+  "page:https://iquhack.mit.edu/iquhack/faq": {
+    "textHash": "170c86770ca1c01fc760df5980b1b6515f19b94f1ba610ec144707e623947e9e",
+    "lastFetched": "2026-12-15T06:30:47.162Z",
+    "outcome": "failed",
+    "supplementOf": "real-iquhack-2027-01-29"
   }
 }
