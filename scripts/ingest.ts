@@ -17,13 +17,16 @@ import { DEFAULT_MAX_CALLS } from "@/ingest/budget";
 import { userBlockedReason } from "@/ingest/discover";
 import { DEFAULT_GEMINI_MODEL, GeminiProvider } from "@/ingest/extract/gemini";
 import { createGuardedFetch } from "@/ingest/fetcher";
-import { runIngest } from "@/ingest/pipeline";
+import { allSourceUrls } from "@/ingest/dedupe";
+import { detailsLinks } from "@/ingest/detailsLinks";
+import { runIngest, type IngestReport } from "@/ingest/pipeline";
 import { recheckUrls } from "@/ingest/recheck";
 import { checkSitePolicy } from "@/ingest/policy";
 import { formatRejected } from "@/ingest/review";
 import { parseSafeUrl } from "@/ingest/safeUrl";
 import { createStore } from "@/ingest/store";
 import { waterlooDate } from "@/ingest/time";
+import { localDate } from "@/lib/deadline";
 
 function fail(message: string): never {
   console.error(`✗ ${message}`);
@@ -36,6 +39,7 @@ async function main() {
       url: { type: "string", multiple: true },
       for: { type: "string" },
       recheck: { type: "boolean", default: false },
+      "find-details": { type: "boolean", default: false },
       "max-calls": { type: "string" },
       "dry-run": { type: "boolean", default: false },
       "show-rejected": { type: "boolean", default: false },
@@ -44,7 +48,7 @@ async function main() {
     },
   });
   if (values.help) {
-    console.log("Usage: npm run ingest [-- --url <link> [--for <listing id>] | --recheck] [--max-calls N] [--dry-run] [--show-rejected] [--force]");
+    console.log("Usage: npm run ingest [-- --url <link> [--for <listing id>] | --recheck | --find-details] [--max-calls N] [--dry-run] [--show-rejected] [--force]");
     return;
   }
 
@@ -60,8 +64,35 @@ async function main() {
   // Your blocklist (data/real/config.json) applies here too, on every request and redirect.
   const config = await store.readConfig();
   const fetch = createGuardedFetch({ isBlockedHost: (u) => userBlockedReason(u, config) });
-  let adapters: SourceAdapter[];
-  if (values.recheck) {
+  let adapters: SourceAdapter[] = [];
+  /** `--find-details`: one run per listing, each reading that listing's details pages. */
+  let detailRuns: { listingId: string; adapters: SourceAdapter[] }[] = [];
+  if (values["find-details"]) {
+    if (values.recheck || values.url?.length || supplementFor !== undefined) fail("--find-details finds the pages itself; don't combine it with --recheck, --url or --for");
+    const today = waterlooDate(new Date().toISOString());
+    const state = await store.readState();
+    const upcoming = (await store.readListings()).filter((l) => localDate(l.end, l.timezone) >= today);
+    for (const listing of upcoming) {
+      let docs;
+      try {
+        docs = await new SingleUrlAdapter(listing.officialUrl, fetch).fetchDocuments();
+      } catch (err) {
+        console.log(`  skipped ${listing.id}: ${(err as Error).message}`);
+        continue;
+      }
+      const known = new Set([...Object.keys(state).map((k) => k.slice("page:".length)), ...allSourceUrls(listing)]);
+      const urls = detailsLinks(docs[0]?.text ?? "", docs[0]?.sourceUrl ?? listing.officialUrl).filter((u) => !known.has(u));
+      const allowed = urls.filter((u) => {
+        const url = parseSafeUrl(u);
+        const policy = checkSitePolicy(url, "page");
+        return policy.allowed && !userBlockedReason(url, config);
+      });
+      if (!allowed.length) continue;
+      console.log(`  ${listing.id}: ${allowed.join(", ")}`);
+      detailRuns.push({ listingId: listing.id, adapters: allowed.map((u) => new SingleUrlAdapter(u, fetch)) });
+    }
+    console.log(`Found ${detailRuns.reduce((n, r) => n + r.adapters.length, 0)} new details page(s) for ${detailRuns.length} listing(s).`);
+  } else if (values.recheck) {
     if (values.url?.length || supplementFor !== undefined) fail("--recheck reads the listings' own pages; don't combine it with --url or --for");
     // Upcoming reviewed listings only: an event that's over doesn't need re-checking.
     const today = waterlooDate(new Date().toISOString());
@@ -101,7 +132,20 @@ async function main() {
   });
 
   console.log(`Extracting with ${provider.name}, at most ${maxCalls} call(s)${values["dry-run"] ? " (dry run)" : ""}…`);
-  const report = await runIngest({ adapters, provider, store, maxCalls, dryRun: values["dry-run"], force: values.force, supplementFor, log: (m) => console.log(`  ${m}`) });
+  const run = (adapterList: SourceAdapter[], forId: string | undefined, calls: number) =>
+    runIngest({ adapters: adapterList, provider, store, maxCalls: calls, dryRun: values["dry-run"], force: values.force, supplementFor: forId, log: (m) => console.log(`  ${m}`) });
+  let report: IngestReport;
+  if (values["find-details"]) {
+    const reports: IngestReport[] = [];
+    for (const r of detailRuns) {
+      const left = maxCalls - reports.reduce((n, x) => n + x.callsUsed, 0);
+      if (left <= 0) break;
+      reports.push(await run(r.adapters, r.listingId, left));
+    }
+    report = combineReports(reports, maxCalls);
+  } else {
+    report = await run(adapters, supplementFor, maxCalls);
+  }
 
   console.log(`
 Documents: ${report.documents}
@@ -120,6 +164,34 @@ Calls used: ${report.callsUsed}/${report.callCap}${report.deferred ? `; ${report
   for (const f of report.failed) console.log(`  failed ${f.source}: ${f.reason}`);
   if (report.stoppedEarly) fail(`stopped early: ${report.stoppedEarly}`);
   if (report.pending) console.log("\nRun `npm run review` to approve or reject.");
+}
+
+/** Sums the reports of several runs (`--find-details` runs once per listing). */
+function combineReports(reports: IngestReport[], callCap: number): IngestReport {
+  const total: IngestReport = {
+    documents: 0,
+    skippedUnchanged: 0,
+    reverified: 0,
+    pending: 0,
+    autoPublished: [],
+    autoReverified: 0,
+    needsReviewerTimezone: 0,
+    rejected: [],
+    failed: [],
+    deferred: 0,
+    callsUsed: 0,
+    callCap,
+    stoppedEarly: null,
+  };
+  for (const r of reports) {
+    for (const key of Object.keys(total) as (keyof IngestReport)[]) {
+      const value = r[key];
+      if (typeof value === "number" && key !== "callCap") (total[key] as number) += value;
+      else if (Array.isArray(value)) (total[key] as unknown[]).push(...value);
+    }
+    total.stoppedEarly ??= r.stoppedEarly;
+  }
+  return total;
 }
 
 main().catch((err: Error) => fail(err.message));
