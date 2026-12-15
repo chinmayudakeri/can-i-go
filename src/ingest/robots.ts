@@ -86,11 +86,29 @@ export const defaultRobotsFetcher: RobotsFetcher = async (robotsUrl) => {
   }
 };
 
+/** robots.txt was unreachable: the whole site is treated as disallowed. `why` says what went wrong, for the log. */
+interface Unreadable {
+  unreadable: true;
+  why: string | null;
+}
+
+const isUnreadable = (r: RobotsRules | "allow-all" | Unreadable): r is Unreadable => typeof r === "object" && "unreadable" in r;
+
+/** A short, fixed description of a network failure (never the raw message: it can echo server text). */
+function describeFailure(err: unknown): string | null {
+  const codes = [(err as { code?: unknown })?.code, (err as { cause?: { code?: unknown } })?.cause?.code];
+  if (codes.some((c) => c === "ENOTFOUND" || c === "EAI_AGAIN")) return "the domain doesn't resolve";
+  if (codes.some((c) => c === "ECONNREFUSED")) return "connection refused";
+  if (codes.some((c) => c === "ETIMEDOUT" || c === "ABORT_ERR") || /timed? ?out/i.test(String((err as Error)?.message))) return "timed out";
+  if (codes.some((c) => typeof c === "string" && /CERT|SSL|TLS/.test(c))) return "TLS certificate problem";
+  return null;
+}
+
 export type RobotsDecision = { allowed: true } | { allowed: false; reason: string };
 
 /** Checks URLs against their site's robots.txt, fetching each one once per run. */
 export class RobotsChecker {
-  private cache = new Map<string, Promise<RobotsRules | "allow-all" | "disallow-all">>();
+  private cache = new Map<string, Promise<RobotsRules | "allow-all" | Unreadable>>();
 
   constructor(private readonly fetchRobots: RobotsFetcher = defaultRobotsFetcher) {}
 
@@ -102,23 +120,24 @@ export class RobotsChecker {
     }
     const rules = await entry;
     if (rules === "allow-all") return { allowed: true };
-    if (rules === "disallow-all") {
-      return { allowed: false, reason: `${url.origin}/robots.txt could not be read, so we treat the site as off limits` };
+    if (isUnreadable(rules)) {
+      const why = rules.why ? ` (${rules.why})` : "";
+      return { allowed: false, reason: `${url.origin}/robots.txt could not be read${why}, so we treat the site as off limits` };
     }
     return isAllowedByRobots(rules, url.pathname + url.search)
       ? { allowed: true }
       : { allowed: false, reason: `${url.origin}/robots.txt disallows ${url.pathname}` };
   }
 
-  private async load(origin: string): Promise<RobotsRules | "allow-all" | "disallow-all"> {
+  private async load(origin: string): Promise<RobotsRules | "allow-all" | Unreadable> {
     try {
       const { status, text } = await this.fetchRobots(new URL("/robots.txt", origin));
       if (status >= 200 && status < 300) return parseRobots(text);
       // RFC 9309: "unavailable" (4xx) means no restrictions; "unreachable" (5xx) means assume full disallow.
       if (status >= 400 && status < 500) return "allow-all";
-      return "disallow-all";
-    } catch {
-      return "disallow-all";
+      return { unreadable: true, why: `HTTP ${status}` };
+    } catch (err) {
+      return { unreadable: true, why: describeFailure(err) };
     }
   }
 }

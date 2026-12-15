@@ -67,6 +67,18 @@ describe("RobotsChecker", () => {
     expect((await new RobotsChecker(async () => ({ status: 503, text: "" })).check(url)).allowed).toBe(false);
     expect((await new RobotsChecker(() => Promise.reject(new Error("ECONNRESET"))).check(url)).allowed).toBe(false);
   });
+
+  it("says why robots.txt couldn't be read, without echoing the error text", async () => {
+    const reason = async (fetcher: ConstructorParameters<typeof RobotsChecker>[0]) => {
+      const d = await new RobotsChecker(fetcher).check(url);
+      return d.allowed ? null : d.reason;
+    };
+    const dns = Object.assign(new Error("getaddrinfo ENOTFOUND <script>"), { code: "ENOTFOUND" });
+    expect(await reason(() => Promise.reject(dns))).toMatch(/could not be read \(the domain doesn't resolve\), so we treat/);
+    expect(await reason(() => Promise.reject(dns))).not.toContain("<script>");
+    expect(await reason(async () => ({ status: 503, text: "" }))).toContain("(HTTP 503)");
+    expect(await reason(() => Promise.reject(new Error("weird")))).toMatch(/robots\.txt could not be read, so we treat/);
+  });
 });
 
 describe("HostThrottle", () => {
