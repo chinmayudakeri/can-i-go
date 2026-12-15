@@ -229,7 +229,7 @@
   },
   "page:https://www.hackville.io/": {
     "textHash": "00259a6e71def9c5e5ccdb7575166e0b6410d5308385d252bc46e13aec2a84a5",
-    "lastFetched": "2026-12-14T03:41:41.236Z",
+    "lastFetched": "2026-12-15T00:18:18.391Z",
     "outcome": "failed",
     "supplementOf": "real-hack-ville-2027-01-23"
   },
@@ -290,13 +290,13 @@
   },
   "page:https://makeuoft.ca/": {
     "textHash": "24e174de721995d82c5fd4c023fa5ccf61b87654b8c1687e59a4b7de036cee8e",
-    "lastFetched": "2026-12-14T03:42:16.045Z",
+    "lastFetched": "2026-12-15T00:18:19.169Z",
     "outcome": "rejected",
     "supplementOf": "real-makeuoft-2027-02-13"
   },
   "page:https://www.hackhive.ca/": {
     "textHash": "09179eb503690268de7973f053731848472b6127d013093d3169b63d31f81f5d",
-    "lastFetched": "2026-12-14T03:42:19.081Z",
+    "lastFetched": "2026-12-15T00:18:20.414Z",
     "outcome": "failed",
     "supplementOf": "real-hackhive-2027-01-29"
   },
@@ -320,7 +320,7 @@
   },
   "page:https://datahacks.ds3ucsd.com/": {
     "textHash": "1f02b1e964fe5dfacc8bf49a3d4abbebaba7c3f1e08852dd0a0b573fb4e028aa",
-    "lastFetched": "2026-12-14T03:42:32.868Z",
+    "lastFetched": "2026-12-15T00:18:26.884Z",
     "outcome": "rejected"
   },
   "page:https://www.sfhacks.io/": {
@@ -628,6 +628,12 @@
     "lastFetched": "2026-12-15T00:13:16.322Z",
     "outcome": "failed"
   },
+  "page:https://treehacks.com/#details": {
+    "textHash": "0bd623af1ae3464c10ea6f161f80b1af1aa6736ce3440a889e5afdc2e5512367",
+    "lastFetched": "2026-12-15T00:18:21.210Z",
+    "outcome": "failed",
+    "supplementOf": "real-treehacks-2027-02-12"
+  },
   "page:https://nwhacks.io/#details": {
     "textHash": "b8ff6f49b7f93b13d1d8b63f14d7eba22af2810959565918c0e623e8301253d5",
     "lastFetched": "2026-12-15T00:18:27.601Z",
@@ -635,12 +641,30 @@
     "listingId": "real-nwhacks-2027-01-16",
     "supplementOf": "real-nwhacks-2027-01-16"
   },
+  "page:https://hackatbrown.org/#details": {
+    "textHash": "1107f7f930314d3374c92dc4909dfd614258b00b070a5e5b9355e245e669bfdc",
+    "lastFetched": "2026-12-15T00:18:32.698Z",
+    "outcome": "failed",
+    "supplementOf": "real-hack-brown-2027-02-06"
+  },
+  "page:https://hacklytics.io/#details": {
+    "textHash": "552a5e17da026148798a128f8c7eb97d5be9d4f21279ffa2377a17331a76d558",
+    "lastFetched": "2026-12-15T00:18:37.392Z",
+    "outcome": "failed",
+    "supplementOf": "real-hacklytics-digital-bloom-2027-02-26"
+  },
   "page:https://sric.utoronto.ca/hacking-higher-ed/#details": {
     "textHash": "84dd368dab9346163703e5725396607c5cb714e18c08876e5f21479d03d1db60",
     "lastFetched": "2026-12-15T00:18:42.533Z",
     "outcome": "approved",
     "listingId": "real-hacking-higher-ed-2027-01-30",
     "supplementOf": "real-hacking-higher-ed-2027-01-30"
+  },
+  "page:https://www.sfhacks.io/#details": {
+    "textHash": "48d0c187d12e7138a4dcc5900fa015b77c3eaa27984050f97175a1da73a73a71",
+    "lastFetched": "2026-12-15T00:18:47.031Z",
+    "outcome": "failed",
+    "supplementOf": "real-sf-hacks-2027-02-19"
   },
   "page:https://hackathon.utra.ca/index.html": {
     "textHash": "3d4da3482ecc119801d462de4d351e02c7caa8fac98375e5c1bcf5441128a5e8",
