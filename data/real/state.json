@@ -895,5 +895,11 @@
     "lastFetched": "2026-12-15T06:22:20.986Z",
     "outcome": "approved",
     "listingId": "real-hacktech-2027-02-26"
+  },
+  "page:https://www.duq.edu/research/centers-and-institutes/grefenstette-center/hacking4humanity.php": {
+    "textHash": "9d665ef80095f89b2bc7d70a289446eb1b5870af0b4ffb6237442bae0750b361",
+    "lastFetched": "2026-12-15T06:22:52.273Z",
+    "outcome": "approved",
+    "listingId": "real-hacking4humanity-2027-02-05"
   }
 }
