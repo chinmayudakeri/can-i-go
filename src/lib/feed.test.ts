@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { DEFAULT_FILTERS, buildFeedItem, closingSoon, filterFeed, getFeed, getFilterOptions, sortFeed, type FeedFilters } from "./feed";
+import { DEFAULT_FILTERS, buildFeedItem, closingSoon, filterFeed, getFeed, getFilterOptions, groupByStartMonth, sortFeed, type FeedFilters } from "./feed";
 import { NOW, makeOpportunity, makeProfile } from "./testFixtures";
 import type { Opportunity } from "./types";
 
@@ -231,5 +231,21 @@ describe("closingSoon", () => {
     expect(closingSoon(at(early), early).map((c) => c.item.opportunity.id)).toEqual(["passed"]);
     const demo = OPPS.map((o) => buildFeedItem(o, profile, NOW));
     expect(closingSoon(demo, NOW)).toEqual([]);
+  });
+});
+
+describe("groupByStartMonth", () => {
+  it("groups consecutive events by the month they start in, in their own timezone", () => {
+    const at = (id: string, start: string, timezone = "America/Toronto") => buildFeedItem(makeOpportunity({ id, start, end: start, timezone }), null, NOW);
+    const groups = groupByStartMonth([
+      at("a", "2027-01-30T09:00:00-05:00"),
+      // 21:00 Jan 31 in Vancouver is Feb 1 in UTC: still January for the event.
+      at("b", "2027-01-31T21:00:00-08:00", "America/Vancouver"),
+      at("c", "2027-02-06T09:00:00-05:00"),
+    ]);
+    expect(groups.map((g) => [g.label, g.items.map((i) => i.opportunity.id)])).toEqual([
+      ["January 2027", ["a", "b"]],
+      ["February 2027", ["c"]],
+    ]);
   });
 });

@@ -1,5 +1,5 @@
 import { summarizeCosts, type CostSummary } from "./costs";
-import { daysUntil, getDeadlineStatus, type DeadlineStatus } from "./deadline";
+import { daysUntil, getDeadlineStatus, localDate, type DeadlineStatus } from "./deadline";
 import { trustOf } from "./format";
 import { checkEligibility, type EligibilityResult, type EligibilityStatus } from "./eligibility";
 import { explainRelevance, type Relevance } from "./relevance";
@@ -192,4 +192,28 @@ export function getFilterOptions(opportunities: Opportunity[]) {
     topics: unique(opportunities.flatMap((o) => o.tags)),
     cities: uniqueCities(opportunities.flatMap((o) => (o.format !== "online" && o.location?.city ? [o.location.city] : []))),
   };
+}
+
+export interface MonthGroup {
+  /** "2027-02" */
+  month: string;
+  /** "February 2027" */
+  label: string;
+  items: FeedItem[];
+}
+
+/** Consecutive items grouped by the month each event starts in (its own timezone), keeping their order. */
+export function groupByStartMonth(items: FeedItem[]): MonthGroup[] {
+  const groups: MonthGroup[] = [];
+  for (const item of items) {
+    const month = localDate(item.opportunity.start, item.opportunity.timezone).slice(0, 7);
+    const last = groups[groups.length - 1];
+    if (last?.month === month) {
+      last.items.push(item);
+      continue;
+    }
+    const label = new Date(`${month}-01T12:00:00Z`).toLocaleDateString("en-CA", { month: "long", year: "numeric", timeZone: "UTC" });
+    groups.push({ month, label, items: [item] });
+  }
+  return groups;
 }
