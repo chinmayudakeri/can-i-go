@@ -907,5 +907,11 @@
     "lastFetched": "2026-12-15T06:23:03.553Z",
     "outcome": "approved",
     "listingId": "real-hsil-hackathon-2027-04-16"
+  },
+  "page:https://hackathon.nyuad.nyu.edu/": {
+    "textHash": "7c9976633e8932e8e40e9c6e3756ae209fd65bcb88e7122dba54bd2acdbda4f9",
+    "lastFetched": "2026-12-15T06:23:12.610Z",
+    "outcome": "approved",
+    "listingId": "real-14th-annual-international-hackathon-for-social-good-2027-04-22"
   }
 }

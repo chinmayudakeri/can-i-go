@@ -3924,5 +3924,72 @@
       "note": "The HSIL Hackathon is organized by the Harvard Health Systems Innovation Lab, which is located in Boston, Massachusetts.",
       "confirmedOn": "2026-12-15"
     }
+  },
+  {
+    "name": "14th Annual International Hackathon for Social Good",
+    "organizer": "NYU Abu Dhabi, NYUAD Engineering, and Tamkeen",
+    "type": "hackathon",
+    "description": "The NYUAD Hackathon aims to drive innovation in computer science and engineering, focusing on AI, Quantum Computing, Data Science, machine learning, security, privacy, tech startups, and technology for social good. This event lets students experience the full tech startup cycle—idea generation, pitching, learning new platforms, app design and development, and teamwork.",
+    "officialUrl": "https://hackathon.nyuad.nyu.edu/",
+    "applyUrl": "https://hackathon.nyuad.nyu.edu/apply/",
+    "format": "in-person",
+    "location": {
+      "venue": "NYU Abu Dhabi",
+      "city": "Abu Dhabi",
+      "region": null,
+      "country": "United Arab Emirates"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "AI",
+      "Data science",
+      "Security"
+    ],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://hackathon.nyuad.nyu.edu/",
+    "sourceUrls": [
+      "https://hackathon.nyuad.nyu.edu/"
+    ],
+    "lastVerified": "2026-12-15",
+    "evidence": {
+      "start": {
+        "quote": "Arrival: April 22, 2027",
+        "sourceUrl": "https://hackathon.nyuad.nyu.edu/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Departure: April 26, 2027",
+        "sourceUrl": "https://hackathon.nyuad.nyu.edu/",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The NYUAD Hackathon is organized by NYU Abu Dhabi and the text explicitly mentions the event taking place in Abu Dhabi."
+    },
+    "id": "real-14th-annual-international-hackathon-for-social-good-2027-04-22",
+    "timezone": "Asia/Dubai",
+    "start": "2027-04-22T00:00:00+04:00",
+    "end": "2027-04-26T23:59:59+04:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The NYUAD Hackathon is organized by NYU Abu Dhabi and the text explicitly mentions the event taking place in Abu Dhabi.",
+      "confirmedOn": "2026-12-15"
+    }
   }
 ]
