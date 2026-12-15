@@ -3,7 +3,7 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { makeOpportunity } from "@/lib/testFixtures";
 import type { Opportunity } from "@/lib/types";
-import { auditListing, auditListings } from "./audit";
+import { auditListing, auditListings, findDuplicates } from "./audit";
 
 const URL = "https://maple.example/";
 const stated = (quote: string, extra: object = {}) => ({ quote, sourceUrl: URL, basis: "stated" as const, ...extra });
@@ -20,6 +20,18 @@ function listing(overrides: Partial<Opportunity> = {}, evidence: Opportunity["ev
   });
   return { ...base, evidence: { start: stated("February 13–14, 2027"), end: stated("February 13–14, 2027"), ...evidence } };
 }
+
+describe("findDuplicates", () => {
+  it("flags the same event listed twice: same name and date, or same page and date", () => {
+    const a = listing({ id: "real-hack-ville-2027-01-23", name: "hack{ville} 2027", officialUrl: "https://www.hackville.io/" });
+    const renamed = listing({ id: "real-hackville-2027-01-23", name: "Hackville", officialUrl: "https://hackville.io" });
+    expect(findDuplicates([a, renamed])).toEqual([expect.objectContaining({ listingId: "real-hackville-2027-01-23", reason: "same event as real-hack-ville-2027-01-23" })]);
+    expect(findDuplicates([a, listing({ id: "real-x", name: "hack ville", officialUrl: "https://other.example/" })])).toHaveLength(1);
+    // Another edition on the same page, or another event on the same date, isn't a duplicate.
+    expect(findDuplicates([a, listing({ id: "real-y", name: "Hackville", officialUrl: "https://hackville.io/", start: "2028-01-22T09:00:00-05:00", end: "2028-01-23T17:00:00-05:00" })])).toEqual([]);
+    expect(findDuplicates([a, listing({ id: "real-z", name: "Other Hacks", officialUrl: "https://other.example/" })])).toEqual([]);
+  });
+});
 
 describe("auditListing", () => {
   it("passes a listing whose quotes still verify", () => {

@@ -13,6 +13,7 @@ import {
   checkSupport,
   checkTeamSize,
 } from "./evidence";
+import { dedupeKey, localStartDate } from "./dedupe";
 import { EXPERIENCE_LEVELS, STUDY_YEARS, SUPPORT_LEVELS } from "./extract/schema";
 
 /**
@@ -94,6 +95,31 @@ export function auditListing(o: Opportunity): AuditFinding[] {
   return findings;
 }
 
+/** The page an official URL names, ignoring "www.", a trailing slash and the fragment. */
+function pageOf(url: string): string {
+  try {
+    const u = new URL(url);
+    return `${u.hostname.replace(/^www\./, "")}${u.pathname.replace(/\/+$/, "")}${u.search}`;
+  } catch {
+    return url;
+  }
+}
+
+/**
+ * The same event listed twice: the same name and start date, or the same official page and start date
+ * (an update that was added instead of merged, like a renamed event).
+ */
+export function findDuplicates(listings: Opportunity[]): AuditFinding[] {
+  const findings: AuditFinding[] = [];
+  listings.forEach((o, i) => {
+    const earlier = listings.slice(0, i).find(
+      (p) => dedupeKey(p) === dedupeKey(o) || (pageOf(p.officialUrl) === pageOf(o.officialUrl) && localStartDate(p) === localStartDate(o)),
+    );
+    if (earlier) findings.push({ listingId: o.id, name: o.name, field: "id", reason: `same event as ${earlier.id}` });
+  });
+  return findings;
+}
+
 export function auditListings(listings: Opportunity[]): AuditFinding[] {
-  return listings.flatMap(auditListing);
+  return [...listings.flatMap(auditListing), ...findDuplicates(listings)];
 }
