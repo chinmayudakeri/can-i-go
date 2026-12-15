@@ -199,9 +199,10 @@
     "outcome": "rejected"
   },
   "page:https://tartanhacks.com/": {
-    "textHash": "9e560af0f19de8727f625940395c68bf6981847722cfdc13dda24a05f158f7e7",
-    "lastFetched": "2026-12-15T00:15:05.260Z",
-    "outcome": "failed"
+    "textHash": "d6ac7fa5c45c6c3708f62f50cecace2b29769bfb2e3ae866bca40f64a933251d",
+    "lastFetched": "2026-12-15T01:02:17.989Z",
+    "outcome": "approved",
+    "listingId": "real-tartanhacks-2027-02-05"
   },
   "page:https://guides.library.cmu.edu/hackathon": {
     "textHash": "96ea38f747ecf53a1a734390d9865fbe7ceb63c4f5173991ebe3c0ad06772275",
