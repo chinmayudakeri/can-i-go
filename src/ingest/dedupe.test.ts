@@ -92,6 +92,15 @@ describe("upsertListing", () => {
     expect(second.listings[0].lastVerified).toBe("2026-10-12");
   });
 
+  it("updates the listing with the same id when the event was renamed (an approved update)", () => {
+    const listed = [real({ lastVerified: "2026-10-01" })];
+    const renamed = upsertListing(listed, real({ name: "MapleHacks Weekend", lastVerified: "2026-10-12" }));
+    expect(renamed).toMatchObject({ action: "updated", id: "real-maple-hacks-2026-11-14" });
+    expect(renamed.listings).toHaveLength(1);
+    expect(renamed.listings[0].name).toBe("MapleHacks Weekend");
+    expect(upsertListing(listed, real({ id: "real-other", name: "MapleHacks Weekend" })).listings).toHaveLength(2);
+  });
+
   it("collapses duplicates within a list", () => {
     const list = dedupeListings([
       real({ sourceUrl: "https://a.example/1" }),

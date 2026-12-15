@@ -120,7 +120,9 @@ export interface UpsertResult {
 /** Adds `incoming` to `listings`, merging it into an existing record of the same event if there is one. */
 export function upsertListing(listings: Opportunity[], incoming: Opportunity): UpsertResult {
   const key = dedupeKey(incoming);
-  const index = listings.findIndex((l) => dedupeKey(l) === key);
+  // Same name and start date, or the same id: an update to a listing whose event was renamed carries its id.
+  let index = listings.findIndex((l) => dedupeKey(l) === key);
+  if (index === -1) index = listings.findIndex((l) => l.id === incoming.id);
   if (index === -1) {
     const added = { ...incoming, sourceUrls: allSourceUrls(incoming) };
     return { listings: [...listings, added], action: "added", id: added.id, conflicts: [] };

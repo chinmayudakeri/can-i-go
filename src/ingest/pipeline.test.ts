@@ -261,6 +261,8 @@ describe("duplicates across sources", () => {
     expect(record.opportunity!.name).toBe("MapleHacks Weekend");
     expect(record.updateOf).toBe("real-maple-hacks-2026-11-14");
     expect(record.opportunity!.id).toBe("real-maple-hacks-2026-11-14");
+    await approveAll();
+    expect((await store.readListings()).map((l) => [l.id, l.name])).toEqual([["real-maple-hacks-2026-11-14", "MapleHacks Weekend"]]);
   });
 
   it("a renamed event on the same page with a different start date is a new edition, not an update", async () => {
