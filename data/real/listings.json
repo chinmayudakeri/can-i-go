@@ -3700,5 +3700,69 @@
       "note": "Kent Hack Enough is hosted at Kent State University in Kent, Ohio, which operates in the Eastern Time Zone.",
       "confirmedOn": "2026-12-14"
     }
+  },
+  {
+    "name": "Hacktech 2027",
+    "organizer": "Caltech",
+    "type": "hackathon",
+    "description": "Hacktech is Caltech’s annual intercollegiate hackathon.",
+    "officialUrl": "https://hack.caltech.edu/",
+    "applyUrl": "https://hack.caltech.edu/portal/",
+    "format": "in-person",
+    "location": {
+      "venue": "Caltech",
+      "city": "Pasadena",
+      "region": "CA",
+      "country": "US"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://hack.caltech.edu/",
+    "sourceUrls": [
+      "https://hack.caltech.edu/"
+    ],
+    "lastVerified": "2026-12-15",
+    "evidence": {
+      "location": {
+        "quote": "Location: Caltech, 1200 E California Blvd, Pasadena, CA, US",
+        "sourceUrl": "https://hack.caltech.edu/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "Starts: 2027-02-26",
+        "sourceUrl": "https://hack.caltech.edu/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "Ends: 2027-02-28",
+        "sourceUrl": "https://hack.caltech.edu/",
+        "basis": "stated"
+      },
+      "applicationDeadline": {
+        "quote": "Applications are due January 9, 2027 at 11:59 p.m. Pacific.",
+        "sourceUrl": "https://hack.caltech.edu/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-hacktech-2027-02-26",
+    "timezone": "America/Los_Angeles",
+    "start": "2027-02-26T00:00:00-08:00",
+    "end": "2027-02-28T23:59:59-08:00",
+    "applicationDeadline": "2027-01-09T23:59:00-08:00",
+    "exactCutoffUnknown": false
   }
 ]

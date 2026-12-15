@@ -889,5 +889,11 @@
     "lastFetched": "2026-12-15T01:04:08.401Z",
     "outcome": "approved",
     "listingId": "real-kent-hack-enough-2027-03-06"
+  },
+  "page:https://hack.caltech.edu/": {
+    "textHash": "60a1f6b7204fc1648a151531752b96199e4dfad92ecdd9691a0f3c59d24de09a",
+    "lastFetched": "2026-12-15T06:22:20.986Z",
+    "outcome": "approved",
+    "listingId": "real-hacktech-2027-02-26"
   }
 }
