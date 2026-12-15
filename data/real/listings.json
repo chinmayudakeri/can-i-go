@@ -1547,14 +1547,16 @@
     "lodgingSupport": null,
     "foodSupport": "full",
     "travelSupport": null,
-    "tags": [],
+    "tags": [
+      "Web"
+    ],
     "beginnerFriendly": true,
     "sourceUrl": "https://calgaryhacks.ca/",
     "sourceUrls": [
       "https://calgaryhacks.ca/",
       "https://calgaryhacks.ca/faq"
     ],
-    "lastVerified": "2026-12-13",
+    "lastVerified": "2026-12-15",
     "evidence": {
       "location": {
         "quote": "University of Calgary, 2500 University Drive NW, Calgary, AB, CA",
@@ -1562,7 +1564,7 @@
         "basis": "stated"
       },
       "beginnerFriendly": {
-        "quote": "whatever your experience",
+        "quote": "whatever your experience.",
         "sourceUrl": "https://calgaryhacks.ca/",
         "basis": "stated"
       },
