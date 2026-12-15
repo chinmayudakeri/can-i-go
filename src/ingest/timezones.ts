@@ -2,7 +2,8 @@ import type { EventLocation } from "@/lib/types";
 
 /**
  * Timezone from a verified location, by explicit lookup only (never the AI,
- * never a guess). A small table of Canadian provinces and major cities:
+ * never a guess). A small table of Canadian provinces and major cities, plus US states that are
+ * wholly on one zone:
  *
  * - A city in the table counts only when the location also states its
  *   province or says Canada, so "London" alone (or "Vancouver, WA") is not
@@ -34,6 +35,32 @@ const PROVINCES: Province[] = [
   { code: "SK", names: ["Saskatchewan"], zone: null },
   { code: "YT", names: ["Yukon"], zone: "America/Whitehorse" },
 ];
+
+/**
+ * US states that are wholly on one zone (no county on another zone, officially or by local custom).
+ * Split states (FL, IN, KY, MI, TN, TX, KS, NE, ND, SD, ID, OR, NV, AK) and states with de facto
+ * exceptions (AL's Phenix City, OK's Kenton, AZ's Navajo Nation) are left out on purpose.
+ */
+const US_STATES: { code: string; name: string; zone: string }[] = [
+  ...[
+    ["CT", "Connecticut"], ["DE", "Delaware"], ["DC", "District of Columbia"], ["GA", "Georgia"], ["ME", "Maine"], ["MD", "Maryland"],
+    ["MA", "Massachusetts"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NY", "New York"], ["NC", "North Carolina"], ["OH", "Ohio"],
+    ["PA", "Pennsylvania"], ["RI", "Rhode Island"], ["SC", "South Carolina"], ["VT", "Vermont"], ["VA", "Virginia"], ["WV", "West Virginia"],
+  ].map(([code, name]) => ({ code, name, zone: "America/New_York" })),
+  ...[["AR", "Arkansas"], ["IL", "Illinois"], ["IA", "Iowa"], ["LA", "Louisiana"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["WI", "Wisconsin"]].map(
+    ([code, name]) => ({ code, name, zone: "America/Chicago" }),
+  ),
+  ...[["CO", "Colorado"], ["MT", "Montana"], ["NM", "New Mexico"], ["UT", "Utah"], ["WY", "Wyoming"]].map(([code, name]) => ({ code, name, zone: "America/Denver" })),
+  ...[["CA", "California"], ["WA", "Washington"]].map(([code, name]) => ({ code, name, zone: "America/Los_Angeles" })),
+  { code: "HI", name: "Hawaii", zone: "Pacific/Honolulu" },
+];
+const US_NAMES = ["us", "usa", "united states", "united states of america"];
+
+/** A US state from the region. The bare code "CA" also means Canada, so it counts only when the country says US. */
+function findUsState(region: string, countrySaysUs: boolean) {
+  const r = norm(region);
+  return US_STATES.find((s) => norm(s.name) === r || (norm(s.code) === r && (s.code !== "CA" || countrySaysUs)));
+}
 
 const CITIES: Record<string, string[]> = {
   "ON America/Toronto": [
@@ -81,18 +108,27 @@ function findProvince(region: string): Province | undefined {
 export type TimeZoneDerivation = { timezone: string; via: string } | { timezone: null; reason: string };
 
 /** All zones the table can produce (for tests). */
-export const TABLE_ZONES = [...new Set([...PROVINCES.flatMap((p) => (p.zone ? [p.zone] : [])), ...[...CITY_INDEX.values()].map((c) => c.zone)])];
+export const TABLE_ZONES = [
+  ...new Set([...PROVINCES.flatMap((p) => (p.zone ? [p.zone] : [])), ...[...CITY_INDEX.values()].map((c) => c.zone), ...US_STATES.map((s) => s.zone)]),
+];
 
 export function deriveTimeZone(location: EventLocation | null): TimeZoneDerivation {
   if (!location) return { timezone: null, reason: "no stated location to derive it from" };
   const { city, region, country } = location;
+  const place = [city, region, country].filter(Boolean).join(", ");
+  const countrySaysUs = country !== null && US_NAMES.includes(norm(country));
+  // A US state wholly on one zone: the state alone is enough (city names repeat across states, so they're not used).
+  const state = region && (countrySaysUs || !country) ? findUsState(region, countrySaysUs) : undefined;
+  if (state) return { timezone: state.zone, via: `${place} → ${state.zone} (${state.code} is on one zone)` };
+  if (countrySaysUs) {
+    return { timezone: null, reason: region ? `"${region}" is not a US state on a single zone in the table` : "no US state is stated" };
+  }
   // "CA" / "CAN" are the ISO codes structured data (JSON-LD addressCountry) uses for Canada.
-  if (country && !["canada", "ca", "can"].includes(norm(country))) return { timezone: null, reason: `the table only covers Canada, and the stated country is ${country}` };
+  if (country && !["canada", "ca", "can"].includes(norm(country))) return { timezone: null, reason: `the table only covers Canada and US states on one zone, and the stated country is ${country}` };
 
   const province = region ? findProvince(region) : undefined;
   if (region && !province) return { timezone: null, reason: `"${region}" is not a Canadian province or territory in the table` };
 
-  const place = [city, region, country].filter(Boolean).join(", ");
   const entry = city ? CITY_INDEX.get(norm(city)) : undefined;
   if (entry) {
     if (province && province.code !== entry.province) {

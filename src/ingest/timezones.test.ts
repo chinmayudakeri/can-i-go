@@ -19,16 +19,29 @@ describe("deriveTimeZone", () => {
     [loc("London", null, "Canada"), "America/Toronto"],
     [loc(null, "NS", null, "Dalhousie University"), "America/Halifax"],
     [loc("Wolfville", "Nova Scotia"), "America/Halifax"],
+    // US states wholly on one zone.
+    [loc("Vancouver", "WA"), "America/Los_Angeles"],
+    [loc("Waterloo", "Iowa"), "America/Chicago"],
+    [loc("Amherst", "MA", "US"), "America/New_York"],
+    [loc("Providence", "RI", "USA"), "America/New_York"],
+    [loc("La Jolla", "California", "United States"), "America/Los_Angeles"],
+    [loc("Stanford", "CA", "USA"), "America/Los_Angeles"],
+    [loc("Boulder", "Colorado"), "America/Denver"],
+    [loc("Honolulu", "HI", "US"), "Pacific/Honolulu"],
   ])("%j → %s", (location, zone) => {
     expect(deriveTimeZone(location)).toMatchObject({ timezone: zone, via: expect.stringContaining(zone) });
   });
 
   it.each([
     [loc("London"), /"London" alone is ambiguous/],
-    [loc("Vancouver", "WA"), /"WA" is not a Canadian province/],
-    [loc("Waterloo", "Iowa"), /not a Canadian province/],
-    [loc("Toronto", null, "United States"), /only covers Canada/],
-    [loc("Toronto", null, "US"), /only covers Canada/],
+    [loc("Toronto", null, "United States"), /no US state is stated/],
+    [loc("Toronto", null, "US"), /no US state is stated/],
+    [loc("Austin", "TX", "USA"), /"TX" is not a US state on a single zone/],
+    [loc("Indianapolis", "Indiana"), /not a Canadian province/],
+    [loc("Phoenix", "AZ", "US"), /not a US state on a single zone/],
+    // "CA" without a US country could be Canada: never California.
+    [loc("Stanford", "CA"), /not a Canadian province/],
+    [loc("Paris", null, "France"), /only covers Canada and US states/],
     [loc("Vancouver", "ON"), /Vancouver in the table is in BC, but the stated province is ON/],
     [loc("Kenora", "ON"), /Ontario spans more than one timezone, and "Kenora" is not in the city table/],
     [loc(null, "BC", null, "Some Hall"), /British Columbia spans more than one timezone, and no city is stated/],
