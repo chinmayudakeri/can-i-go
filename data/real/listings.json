@@ -526,9 +526,7 @@
     "eligibility": {
       "studentStatusRequired": null,
       "universities": null,
-      "programs": [
-        "Other"
-      ],
+      "programs": null,
       "years": null,
       "experienceLevels": null,
       "otherRequirements": [
@@ -553,11 +551,6 @@
     "evidence": {
       "location": {
         "quote": "Sheridan Trafalgar Campus",
-        "sourceUrl": "https://www.hackville.io/",
-        "basis": "stated"
-      },
-      "eligibility.programs": {
-        "quote": "We gather students active in Technology, Design & Business",
         "sourceUrl": "https://www.hackville.io/",
         "basis": "stated"
       },
