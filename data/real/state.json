@@ -569,6 +569,30 @@
     "listingId": "real-hackillinois-2027-02-26",
     "supplementOf": "real-hackillinois-2027-02-26"
   },
+  "page:https://boilermake.org/": {
+    "textHash": "400ad538b7e401ae02bcc61f7fc3cc425ae33cf7d5603638a9d578b6f5c9b40a",
+    "lastFetched": "2026-12-15T00:01:59.747Z",
+    "outcome": "failed",
+    "supplementOf": "real-boilermake-xiv-2027-01-22"
+  },
+  "page:https://www.yhack.org/#details": {
+    "textHash": "ba45e12e2fa98e66f0b28cb02fb6f88a109e957d214ecc63c7315fe1bafbe23d",
+    "lastFetched": "2026-12-15T00:02:05.194Z",
+    "outcome": "rejected",
+    "supplementOf": "real-yhack-2027-03-26"
+  },
+  "page:https://hoyahacks.georgetown.domains/": {
+    "textHash": "eb155532a88d687abe5a8a52e66ffec0fd6f266605571eb370d6e79d57dfde50",
+    "lastFetched": "2026-12-15T00:02:11.409Z",
+    "outcome": "failed",
+    "supplementOf": "real-hoya-hacks-2027-01-22"
+  },
+  "page:https://www.hackher413.com/": {
+    "textHash": "ec7816114a24d35b21b5f2c39fefece17d8f1c1572986f786aee06336152d68d",
+    "lastFetched": "2026-12-15T00:02:15.942Z",
+    "outcome": "rejected",
+    "supplementOf": "real-hack-h-er413-2027-02-27"
+  },
   "page:https://hoohacks.io/#details": {
     "textHash": "c831dfd92894bfe42585ef908814231f2f0311a181972bce6ecd7461ae2fe9dd",
     "lastFetched": "2026-12-15T00:02:22.366Z",
