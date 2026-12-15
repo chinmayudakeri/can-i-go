@@ -2668,12 +2668,7 @@
     "start": "2027-02-27T00:00:00-05:00",
     "end": "2027-02-28T23:59:59-05:00",
     "applicationDeadline": null,
-    "exactCutoffUnknown": false,
-    "timezoneConfirmation": {
-      "basis": "estimated by AI",
-      "note": "The event is explicitly stated to take place at the University of Massachusetts Amherst in Amherst, Massachusetts.",
-      "confirmedOn": "2026-12-14"
-    }
+    "exactCutoffUnknown": false
   },
   {
     "name": "HooHacks 2027",
