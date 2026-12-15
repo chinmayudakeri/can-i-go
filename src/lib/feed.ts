@@ -52,19 +52,14 @@ export function buildFeedItem(opp: Opportunity, profile: StudentProfile | null, 
   };
 }
 
+/** Search ignores case and accents: "montreal" finds "Montréal". */
+const fold = (s: string) => s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
 function matchesQuery(opp: Opportunity, query: string): boolean {
-  const terms = query.toLowerCase().split(/\s+/).filter(Boolean);
+  const terms = fold(query).split(/\s+/).filter(Boolean);
   if (terms.length === 0) return true;
-  const haystack = [
-    opp.name,
-    opp.organizer,
-    opp.description,
-    opp.type,
-    opp.location ? [opp.location.venue, opp.location.city, opp.location.country].filter(Boolean).join(" ") : opp.format === "online" ? "online" : "",
-    ...opp.tags,
-  ]
-    .join(" ")
-    .toLowerCase();
+  const place = opp.location ? [opp.location.venue, opp.location.city, opp.location.region, opp.location.country].filter(Boolean).join(" ") : "";
+  const haystack = fold([opp.name, opp.organizer, opp.description, opp.type, place, opp.format === "online" ? "online" : "", ...opp.tags].join(" "));
   return terms.every((t) => haystack.includes(t));
 }
 
@@ -78,7 +73,7 @@ function matchesLocation(opp: Opportunity, location: LocationFilter): boolean {
 
 /** "Montréal" and "Montreal" are one city in the filter: compared without accents, case or extra spaces. */
 export function cityKey(city: string): string {
-  return city.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/\s+/g, " ").trim();
+  return fold(city).replace(/\s+/g, " ").trim();
 }
 
 export function filterFeed(items: FeedItem[], f: FeedFilters): FeedItem[] {

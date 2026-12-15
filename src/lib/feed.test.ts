@@ -205,6 +205,12 @@ describe("cities spelled with and without accents", () => {
     expect(getFilterOptions(opps.slice(0, 2)).cities).toEqual(["Montréal"]);
   });
 
+  it("are found by search with or without accents, and by region", () => {
+    const items = opps.map((o) => buildFeedItem(o, null, NOW));
+    expect(filterFeed(items, { ...DEFAULT_FILTERS, deadline: "all", query: "MONTREAL" })).toHaveLength(3);
+    expect(filterFeed(items, { ...DEFAULT_FILTERS, deadline: "all", query: "montréal qc" })).toHaveLength(3);
+  });
+
   it("all match the city filter", () => {
     const items = opps.map((o) => buildFeedItem(o, null, NOW));
     expect(filterFeed(items, { ...DEFAULT_FILTERS, deadline: "all", location: "city:Montréal" }).map((i) => i.opportunity.id)).toEqual(["a", "b", "c"]);
