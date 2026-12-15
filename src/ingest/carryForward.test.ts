@@ -74,6 +74,15 @@ describe("carryForward", () => {
     expect(carryForward(listing, dayOnly, PAGE.replace("starting at 9:00 AM ET and ending at 5:00 PM ET", "")).carried).not.toContain("start");
   });
 
+  it("keeps the listing's AI timezone note when the re-read estimates the same zone", () => {
+    const was = { basis: "estimated by AI" as const, note: "Held at the venue in Waterloo.", confirmedOn: "2026-10-18" };
+    const now = { basis: "estimated by AI" as const, note: "The venue is in Waterloo, Ontario.", confirmedOn: "2026-11-01" };
+    const o = carryForward({ ...listing, timezoneConfirmation: was }, { ...lossy, timezoneConfirmation: now }, PAGE).opportunity;
+    expect(o.timezoneConfirmation).toEqual(was);
+    const moved = carryForward({ ...listing, timezoneConfirmation: was }, { ...lossy, timezone: "America/Vancouver", timezoneConfirmation: now }, PAGE).opportunity;
+    expect(moved.timezoneConfirmation).toEqual(now);
+  });
+
   it("drops facts the page no longer states", () => {
     const changed = PAGE.replace("Registration fee: none, participation is free.", "Registration details coming soon.").replace("All meals are provided.", "");
     const { opportunity: o, carried } = carryForward(listing, lossy, changed);

@@ -60,6 +60,14 @@ export function carryForward(listing: Opportunity, update: Opportunity, pageText
     else delete next.timezoneConfirmation;
     carried.push("location");
   }
+  // The same AI-estimated zone again: keep the listing's note, so a re-read doesn't show a reworded reason as a change.
+  if (
+    next.timezoneConfirmation?.basis === "estimated by AI" &&
+    listing.timezoneConfirmation?.basis === "estimated by AI" &&
+    next.timezone === listing.timezone
+  ) {
+    next.timezoneConfirmation = listing.timezoneConfirmation;
+  }
   for (const key of ELIGIBILITY) {
     const field = `eligibility.${key}` as const;
     if (update.eligibility[key] !== null || listing.eligibility[key] === null || !stillStated(field)) continue;
