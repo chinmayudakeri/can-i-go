@@ -687,5 +687,18 @@
     "outcome": "approved",
     "listingId": "real-calgaryhacks-2027-02-13",
     "supplementOf": "real-calgaryhacks-2027-02-13"
+  },
+  "page:https://www.hackher413.com/faq": {
+    "textHash": "feb3bc72aedcaf636033246c226298d0698cf7395505489b829bd74fcbde6a8a",
+    "lastFetched": "2026-12-15T00:21:06.795Z",
+    "outcome": "approved",
+    "listingId": "real-hack-h-er413-2027-02-27",
+    "supplementOf": "real-hack-h-er413-2027-02-27"
+  },
+  "page:https://www.hackher413.com/about": {
+    "textHash": "7b4381107f9119404f531f7ecbc41687ed9cee88a9377d9d9c43968625c35e30",
+    "lastFetched": "2026-12-15T00:21:09.580Z",
+    "outcome": "rejected",
+    "supplementOf": "real-hack-h-er413-2027-02-27"
   }
 }

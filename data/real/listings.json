@@ -2608,7 +2608,7 @@
       "country": "US"
     },
     "eligibility": {
-      "studentStatusRequired": null,
+      "studentStatusRequired": true,
       "universities": "any",
       "programs": "any",
       "years": null,
@@ -2630,7 +2630,8 @@
     "beginnerFriendly": true,
     "sourceUrl": "https://www.hackher413.com/",
     "sourceUrls": [
-      "https://www.hackher413.com/"
+      "https://www.hackher413.com/",
+      "https://www.hackher413.com/faq"
     ],
     "lastVerified": "2026-12-14",
     "evidence": {
@@ -2662,6 +2663,11 @@
       "end": {
         "quote": "Ends: 2027-02-28",
         "sourceUrl": "https://www.hackher413.com/",
+        "basis": "stated"
+      },
+      "eligibility.studentStatusRequired": {
+        "quote": "open to all students",
+        "sourceUrl": "https://www.hackher413.com/faq",
         "basis": "stated"
       }
     },
