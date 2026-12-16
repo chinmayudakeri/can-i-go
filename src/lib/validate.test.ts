@@ -132,4 +132,23 @@ describe("parseOpportunities: attendance sessions", () => {
     });
     expect(() => parseOne(opp, true)).toThrow(/missing evidence for attendanceSessions/);
   });
+
+  it("real listings need one stored quote per session", () => {
+    const src = "https://maple.example";
+    const base = makeOpportunity({
+      registrationFee: null,
+      travelCostEstimate: null,
+      applicationDeadline: null,
+      eligibility: { studentStatusRequired: null, universities: null, programs: null, years: null, experienceLevels: null, otherRequirements: null },
+      attendanceSessions: [session("2026-11-14T09:00:00-05:00", "2026-11-14T12:00:00-05:00")],
+    });
+    const evidence = (sessionQuotes?: unknown[]) => ({
+      start: { quote: "Nov 14, 2026 9am", sourceUrl: src },
+      end: { quote: "Nov 14, 2026 5pm", sourceUrl: src },
+      attendanceSessions: { quote: "Nov 14, 9am – 12pm Opening", sourceUrl: src, ...(sessionQuotes ? { sessionQuotes } : {}) },
+    });
+    expect(() => parseOne({ ...base, evidence: evidence() }, true)).toThrow(/one evidence quote per attendance session/);
+    expect(() => parseOne({ ...base, evidence: evidence([{ quote: "" }]) }, true)).toThrow(/invalid sessionQuotes/);
+    expect(parseOne({ ...base, evidence: evidence([{ quote: "Nov 14, 9am – 12pm Opening" }]) }, true)).toHaveLength(1);
+  });
 });

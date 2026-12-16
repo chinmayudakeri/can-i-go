@@ -92,6 +92,11 @@ export interface Evidence {
   basis?: "stated" | "inferred";
   /** Real listings only, dates: a separate verbatim fragment stating the time of day. */
   timeQuote?: string;
+  /**
+   * `attendanceSessions` only, real listings: one verbatim quote (and optional separate time fragment) per
+   * session, in the same order as the listing's attendanceSessions.
+   */
+  sessionQuotes?: { quote: string; timeQuote?: string }[];
 }
 
 /** A list of accepted values, `"any"` (explicitly open), or `null` (unknown). */

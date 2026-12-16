@@ -213,6 +213,11 @@ export function parseOpportunities(raw: unknown, sourceName: string, options: Pa
       if (!ev || typeof ev.quote !== "string" || !ev.quote.trim() || !isHttpUrl(ev.sourceUrl)) {
         fail(`evidence for "${field}" needs a quote and an http(s) sourceUrl`);
       }
+      const sq = (ev as { sessionQuotes?: unknown }).sessionQuotes;
+      if (sq !== undefined) {
+        const ok = Array.isArray(sq) && sq.every((q) => !!q && typeof q.quote === "string" && q.quote.trim() && (q.timeQuote === undefined || typeof q.timeQuote === "string"));
+        if (!ok) fail(`evidence for "${field}" has invalid sessionQuotes`);
+      }
     }
 
     if (options.real) {
@@ -223,6 +228,10 @@ export function parseOpportunities(raw: unknown, sourceName: string, options: Pa
       ];
       const missing = needs.filter((field) => !evidence[field]);
       if (missing.length) fail(`real listing is missing evidence for ${missing.join(", ")}`);
+      if (Array.isArray(o.attendanceSessions) && o.attendanceSessions.length) {
+        const sq = (evidence.attendanceSessions as { sessionQuotes?: unknown[] } | undefined)?.sessionQuotes;
+        if (!Array.isArray(sq) || sq.length !== o.attendanceSessions.length) fail("real listing needs one evidence quote per attendance session");
+      }
     }
 
     return o as unknown as Opportunity;
