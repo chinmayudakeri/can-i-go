@@ -375,6 +375,12 @@
     "timezone": "America/Vancouver",
     "start": "2027-01-22T09:00:00-07:00",
     "end": "2027-01-24T15:00:00-07:00",
+    "attendanceSessions": [
+      { "start": "2027-01-22T09:00:00-07:00", "end": "2027-01-22T10:00:00-07:00", "label": "Opening briefing", "mandatory": true },
+      { "start": "2027-01-22T10:00:00-07:00", "end": "2027-01-22T18:00:00-07:00", "label": "Case work", "mandatory": null },
+      { "start": "2027-01-23T18:00:00-07:00", "end": "2027-01-23T20:00:00-07:00", "label": "Networking reception", "mandatory": false },
+      { "start": "2027-01-24T09:00:00-07:00", "end": "2027-01-24T15:00:00-07:00", "label": "Final presentations", "mandatory": true }
+    ],
     "applicationDeadline": "2026-12-15T23:59:00-07:00",
     "exactCutoffUnknown": false,
     "eligibility": {
