@@ -65,7 +65,8 @@ export function mergeOpportunities(existing: Opportunity, incoming: Opportunity)
   const winner = incoming.lastVerified >= existing.lastVerified ? incoming : existing;
   const loser = winner === incoming ? existing : incoming;
   const kept = keptFromOtherPages(winner, loser);
-  const conflicts = (Object.keys(winner) as (keyof Opportunity)[]).filter(
+  const keys = new Set<keyof Opportunity>([...(Object.keys(winner) as (keyof Opportunity)[]), ...(loser.attendanceSessions ? (["attendanceSessions"] as const) : [])]);
+  const conflicts = [...keys].filter(
     (key) => !IGNORED_IN_CONFLICTS.has(key) && JSON.stringify(kept.merged[key]) !== JSON.stringify(loser[key]),
   );
   const sourceUrls = [...new Set([...allSourceUrls(winner), ...allSourceUrls(loser)])];
@@ -106,6 +107,19 @@ function keptFromOtherPages(winner: Opportunity, loser: Opportunity): { merged: 
     if (winner.eligibility[key] !== null || loser.eligibility[key] === null || !fromOtherPage(field)) continue;
     (merged.eligibility as unknown as Record<string, unknown>)[key] = loser.eligibility[key as keyof EligibilityRequirements];
     merged.evidence[field] = loser.evidence[field];
+  }
+  // Sessions the newer record lacks, verified on a page it didn't read, stay while they fit its event.
+  const sq = loser.evidence?.attendanceSessions;
+  if (
+    !winner.attendanceSessions?.length &&
+    loser.attendanceSessions?.length &&
+    sq &&
+    fromOtherPage("attendanceSessions") &&
+    winner.timezone === loser.timezone &&
+    loser.attendanceSessions.every((x) => Date.parse(x.start) >= Date.parse(winner.start) && Date.parse(x.end) <= Date.parse(winner.end))
+  ) {
+    merged.attendanceSessions = loser.attendanceSessions;
+    merged.evidence.attendanceSessions = sq;
   }
   return { merged };
 }

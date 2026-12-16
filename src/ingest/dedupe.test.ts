@@ -111,3 +111,27 @@ describe("upsertListing", () => {
     expect(list[0].sourceUrls).toHaveLength(2);
   });
 });
+
+describe("mergeOpportunities: attendance sessions", () => {
+  const sessions = [{ start: "2026-11-14T09:00:00-05:00", end: "2026-11-14T10:00:00-05:00", label: "Opening ceremony", mandatory: true }];
+  const faq = "https://maple.example/schedule";
+  const withSessions = real({ attendanceSessions: sessions, lastVerified: "2026-10-01", evidence: { attendanceSessions: { quote: "q", sourceUrl: faq, sessionQuotes: [{ quote: "q" }] } } });
+  const newer = real({ lastVerified: "2026-11-01" });
+
+  it("keeps sessions verified on a page the newer record didn't read, and reports them as a change when dropped", () => {
+    const { merged } = mergeOpportunities(withSessions, newer);
+    expect(merged.attendanceSessions).toEqual(sessions);
+    expect(merged.evidence.attendanceSessions?.sourceUrl).toBe(faq);
+  });
+
+  it("takes the newer record's own sessions, or drops sessions from a page it did read or outside its span", () => {
+    const own = real({ lastVerified: "2026-11-01", attendanceSessions: [{ ...sessions[0], label: "Kickoff" }], evidence: { attendanceSessions: { quote: "k", sourceUrl: "https://maple.example/", sessionQuotes: [{ quote: "k" }] } } });
+    expect(mergeOpportunities(withSessions, own).merged.attendanceSessions![0].label).toBe("Kickoff");
+    const samePage = { ...withSessions, evidence: { attendanceSessions: { quote: "q", sourceUrl: newer.sourceUrl, sessionQuotes: [{ quote: "q" }] } } };
+    const dropped = mergeOpportunities(samePage, newer);
+    expect(dropped.merged.attendanceSessions).toBeUndefined();
+    expect(dropped.conflicts).toContain("attendanceSessions");
+    const shorter = { ...newer, end: "2026-11-14T09:30:00-05:00" };
+    expect(mergeOpportunities(withSessions, shorter).merged.attendanceSessions).toBeUndefined();
+  });
+});
