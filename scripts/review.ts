@@ -11,6 +11,7 @@ import {
   rejectAuto,
   type AutoReviewData,
   describeChanges,
+  describeSessions,
   describeListingTimezone,
   describeTimezoneStatus,
   formatFieldTable,
@@ -69,6 +70,8 @@ async function main() {
     } else {
       const o = record.opportunity;
       console.log(terminalSafe(`Fetched: ${record.fetchedAt}   Dates: ${o.start} → ${o.end}   Deadline: ${o.applicationDeadline ?? "Unknown"}`));
+      const sessionLines = describeSessions(o);
+      if (sessionLines.length) console.log(`Sessions (${sessionLines.length}):\n${sessionLines.map((l) => `  ${l}`).join("\n")}`);
       if (existing && !record.supplement) {
         const changes = describeChanges(existing, o);
         console.log(changes.length ? terminalSafe(`Changes vs current listing:\n${changes.map((c) => `  ${c}`).join("\n")}`) : "No changes vs current listing (approving re-verifies it).");

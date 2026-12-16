@@ -1,8 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { buildOpportunity } from "./extract/extractOpportunity";
 import { hashText } from "./hash";
-import { approveAuto, approvePending, describeChanges, formatFieldTable, formatRejected, rejectAuto, rejectPending, terminalSafe } from "./review";
-import { PAGE, PAGE_URL, goodResponse } from "./testFixtures";
+import { approveAuto, approvePending, describeChanges, describeSessions, formatFieldTable, formatRejected, rejectAuto, rejectPending, terminalSafe } from "./review";
+import { PAGE, PAGE_URL, PAGE_WITH_SCHEDULE, goodResponse, session } from "./testFixtures";
 import type { PendingRecord } from "./types";
 
 const extracted = buildOpportunity(goodResponse(), PAGE, PAGE_URL, "2026-10-18T16:00:00.000Z");
@@ -170,5 +170,21 @@ describe("describeChanges", () => {
     expect(lines).toContain('registrationFee: {"amount":0,"currency":"CAD"} → {"amount":20,"currency":"CAD"}');
     expect(lines.find((l) => l.startsWith("description:"))).toMatch(/→ "x+…$/);
     expect(describeChanges(listing, { ...listing, lastVerified: "2026-12-01" })).toEqual([]);
+  });
+});
+
+describe("sessions in review", () => {
+  const withSessions = buildOpportunity(goodResponse({ attendanceSessions: [session()] }), PAGE_WITH_SCHEDULE, PAGE_URL, "2026-10-18T16:00:00.000Z");
+
+  it("lists each session in the event's timezone", () => {
+    expect(describeSessions(withSessions.opportunity!)).toEqual(["2026-11-14 09:00–10:00 Opening ceremony (mandatory)"]);
+    expect(describeSessions(extracted.opportunity!)).toEqual([]);
+  });
+
+  it("shows added sessions in describeChanges, and the verified-session field rows in the table", () => {
+    const lines = describeChanges(extracted.opportunity!, withSessions.opportunity!);
+    expect(lines).toContain("attendanceSessions: (none) → 1 session(s)");
+    expect(lines).toContain("  2026-11-14 09:00–10:00 Opening ceremony (mandatory)");
+    expect(formatFieldTable(withSessions.fields)).toContain("attendanceSessions[0]");
   });
 });

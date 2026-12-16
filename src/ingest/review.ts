@@ -3,6 +3,7 @@ import type { Opportunity } from "@/lib/types";
 import { parseOpportunities } from "@/lib/validate";
 import { mergeOpportunities, upsertListing } from "./dedupe";
 import { applySupplement } from "./supplement";
+import { utcToLocal } from "./time";
 import { NEEDS_REVIEWER_TIMEZONE, ReviewInputError, TIMEZONE_CONFIRMED_LABEL, confirmTimezone } from "./timezoneDraft";
 import { DERIVED_FROM_LOCATION, type FieldReport, type IngestState, type PendingRecord } from "./types";
 
@@ -97,7 +98,22 @@ export function describeChanges(existing: Opportunity, update: Opportunity, max 
     const text = v === undefined ? "(none)" : JSON.stringify(v);
     return text.length > max ? `${text.slice(0, max - 1)}…` : text;
   };
-  return (conflicts as (keyof Opportunity)[]).map((key) => `${key}: ${show(existing[key])} → ${show(merged[key])}`);
+  return (conflicts as (keyof Opportunity)[]).flatMap((key) => {
+    if (key !== "attendanceSessions") return [`${key}: ${show(existing[key])} → ${show(merged[key])}`];
+    const count = (o: Opportunity) => (o.attendanceSessions?.length ? `${o.attendanceSessions.length} session(s)` : "(none)");
+    return [`attendanceSessions: ${count(existing)} → ${count(merged)}`, ...describeSessions(merged).map((l) => `  ${l}`)];
+  });
+}
+
+/** One line per attendance session in the event's own timezone: "2026-11-14 09:00–10:00 Opening ceremony (mandatory)". */
+export function describeSessions(o: Opportunity): string[] {
+  return (o.attendanceSessions ?? []).map((s) => {
+    const a = utcToLocal(Date.parse(s.start), o.timezone);
+    const b = utcToLocal(Date.parse(s.end), o.timezone);
+    const span = a.date === b.date ? `${a.date} ${a.time}–${b.time}` : `${a.date} ${a.time} → ${b.date} ${b.time}`;
+    const need = s.mandatory === true ? " (mandatory)" : s.mandatory === false ? " (optional)" : " (requirement not stated)";
+    return terminalSafe(`${span} ${s.label ?? "(no label)"}${need}`);
+  });
 }
 
 export function describeTimezoneStatus(record: PendingRecord): string {
