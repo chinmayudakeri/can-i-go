@@ -152,6 +152,11 @@ async function run(viewport: (typeof VIEWPORTS)[number]): Promise<void> {
   const [oneIcs] = await Promise.all([page.waitForEvent("download"), page.getByRole("button", { name: /as a calendar file/ }).click()]);
   if (oneIcs.suggestedFilename() !== "demo-lakeshore-hacks.ics") fail(`${viewport.name} off detail`, `unexpected download ${oneIcs.suggestedFilename()}`);
   await shot("off-detail");
+  // A published schedule is event information: shown even with the switch off.
+  await visit("/events/demo-fernwood-fintech-challenge", "off schedule");
+  await expectText(page, `${viewport.name} off schedule`, /Opening briefing/);
+  await expectText(page, `${viewport.name} off schedule`, /Required/);
+  await shot("off-schedule");
 
   // 2. Switch on with the keyboard.
   await visit("/", "discover");
