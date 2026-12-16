@@ -3,7 +3,9 @@ import type { EligibilityRequirements, Evidence, EvidenceField, Opportunity } fr
 import { localTimeOfMs } from "@/lib/zonedTime";
 import {
   type Check,
+  checkAttendanceSession,
   checkDate,
+  checkMandatory,
   checkDeadlineTopic,
   checkLocation,
   checkMoney,
@@ -87,6 +89,21 @@ export function auditListing(o: Opportunity): AuditFinding[] {
   dateCheck("start", o.start, [], null);
   dateCheck("end", o.end, startQuote ? [startQuote] : [], null);
   if (o.applicationDeadline) dateCheck("applicationDeadline", o.applicationDeadline, [startQuote, ev("end")?.quote].filter((q): q is string => Boolean(q)), endDate);
+
+  // Schedule blocks: each stored session must still verify against its own quote(s).
+  if (o.attendanceSessions?.length) {
+    const quotes = ev("attendanceSessions")?.sessionQuotes ?? [];
+    const yearContext = [startQuote, ev("end")?.quote].filter((q): q is string => Boolean(q));
+    o.attendanceSessions.forEach((s, i) => {
+      const field = `attendanceSessions[${i}]`;
+      const q = quotes[i];
+      if (!q) return add(field, "no stored quote for this session");
+      const local = (iso: string) => `${localDate(iso, o.timezone)}T${localTimeOfMs(Date.parse(iso), o.timezone).slice(0, 5)}`;
+      const r = checkAttendanceSession({ ...s, start: local(s.start), end: local(s.end) }, q.quote, q.timeQuote ?? null, yearContext, o.timezone);
+      if (!r.ok) return add(field, r.reason);
+      if (s.mandatory !== null && checkMandatory(s.mandatory, `${q.quote} ${q.timeQuote ?? ""}`) !== s.mandatory) add(field, `"mandatory" ${s.mandatory} isn't supported by the quote's wording`);
+    });
+  }
 
   if (o.location && !o.locationEstimate && ev("location")) {
     const r = checkLocation(o.location, ev("location")!.quote);

@@ -3,6 +3,8 @@ import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { makeOpportunity } from "@/lib/testFixtures";
 import type { Opportunity } from "@/lib/types";
+import { buildOpportunity } from "./extract/extractOpportunity";
+import { PAGE_URL, PAGE_WITH_SCHEDULE, goodResponse, session } from "./testFixtures";
 import { auditListing, auditListings, findDuplicates } from "./audit";
 
 const URL = "https://maple.example/";
@@ -61,5 +63,24 @@ describe("reviewed listings", () => {
   it("all pass today's evidence checks (fix or null the value if a rule got stricter)", () => {
     const listings = JSON.parse(readFileSync(path.join(process.cwd(), "data/real/listings.json"), "utf8")) as Opportunity[];
     expect(auditListings(listings)).toEqual([]);
+  });
+});
+
+describe("auditListing: attendance sessions", () => {
+  const good = buildOpportunity(goodResponse({ attendanceSessions: [session()] }), PAGE_WITH_SCHEDULE, PAGE_URL, "2026-10-18T16:00:00.000Z").opportunity!;
+
+  it("passes sessions that still verify against their stored quotes", () => {
+    expect(auditListing(good)).toEqual([]);
+  });
+
+  it("flags a session whose time, label or mandatory flag its quote doesn't support, or that has no quote", () => {
+    const [s] = good.attendanceSessions!;
+    const withSession = (patch: object) => ({ ...good, attendanceSessions: [{ ...s, ...patch }] });
+    expect(auditListing(withSession({ end: "2026-11-14T10:30:00-05:00" })).map((f) => f.field)).toEqual(["attendanceSessions[0]"]);
+    expect(auditListing(withSession({ label: "Closing ceremony" }))).toHaveLength(1);
+    const optional = { ...good, attendanceSessions: [{ ...s, mandatory: false }] };
+    expect(auditListing(optional)[0].reason).toContain("mandatory");
+    const noQuote = { ...good, evidence: { ...good.evidence, attendanceSessions: { quote: "x", sourceUrl: URL } } };
+    expect(auditListing(noQuote)[0].reason).toContain("no stored quote");
   });
 });
