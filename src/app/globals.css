@@ -1198,3 +1198,29 @@ li.feas-strong strong {
   padding: 0;
   list-style: none;
 }
+
+/* Session schedule on the event page. */
+.schedule {
+  list-style: none;
+  margin: 0.5rem 0 0;
+  padding: 0;
+}
+
+.schedule li {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.55rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.schedule li:last-child {
+  border-bottom: 0;
+}
+
+.schedule-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--muted);
+}

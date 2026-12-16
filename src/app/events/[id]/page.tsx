@@ -12,6 +12,7 @@ import { EvidenceNote } from "@/components/EvidenceNote";
 import { FeasibilityPanel } from "@/components/FeasibilityPanel";
 import { PlaceText } from "@/components/PlaceText";
 import { ShortlistButton } from "@/components/ShortlistButton";
+import { ScheduleList } from "@/components/ScheduleList";
 import { RelevanceReasons } from "@/components/RelevanceReasons";
 import { StateMessage } from "@/components/StateMessage";
 import { TimezoneSource } from "@/components/TimezoneSource";
@@ -208,6 +209,8 @@ function EventDetail({
           )}
         </dl>
       </section>
+
+      <ScheduleList opportunity={o} />
 
       {showFeasibility && (
         <FeasibilityPanel
