@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { buildOpportunity } from "./extract/extractOpportunity";
 import { carryForward } from "./carryForward";
-import { PAGE, PAGE_URL, f, goodResponse } from "./testFixtures";
+import { PAGE, PAGE_URL, PAGE_WITH_SCHEDULE, f, goodResponse, session } from "./testFixtures";
 
 const FETCHED = "2026-10-18T16:00:00.000Z";
 const NONE = { value: null, quote: null, basis: null };
@@ -102,5 +102,29 @@ describe("carryForward", () => {
     const { opportunity: o, carried } = carryForward(listing, listing, PAGE);
     expect(carried).toEqual([]);
     expect(o).toEqual(listing);
+  });
+});
+
+describe("carryForward: attendance sessions", () => {
+  const withSessions = buildOpportunity(goodResponse({ attendanceSessions: [session()] }), PAGE_WITH_SCHEDULE, PAGE_URL, FETCHED).opportunity!;
+  const without = buildOpportunity(goodResponse(), PAGE_WITH_SCHEDULE, PAGE_URL, "2026-11-01T16:00:00.000Z").opportunity!;
+
+  it("keeps the listing's sessions, with their evidence, while every quote is still on the page", () => {
+    const { opportunity: o, carried } = carryForward(withSessions, without, PAGE_WITH_SCHEDULE);
+    expect(carried).toContain("attendanceSessions");
+    expect(o.attendanceSessions).toEqual(withSessions.attendanceSessions);
+    expect(o.evidence.attendanceSessions).toEqual(withSessions.evidence.attendanceSessions);
+  });
+
+  it("drops them when a quote left the page, or the zone, start or end changed", () => {
+    expect(carryForward(withSessions, without, PAGE).opportunity.attendanceSessions).toBeUndefined();
+    expect(carryForward(withSessions, { ...without, timezone: "America/Vancouver" }, PAGE_WITH_SCHEDULE).carried).not.toContain("attendanceSessions");
+    expect(carryForward(withSessions, { ...without, end: "2026-11-15T18:00:00-05:00" }, PAGE_WITH_SCHEDULE).carried).not.toContain("attendanceSessions");
+  });
+
+  it("keeps the update's own sessions when it has some", () => {
+    const { opportunity: o, carried } = carryForward(withSessions, withSessions, PAGE_WITH_SCHEDULE);
+    expect(carried).not.toContain("attendanceSessions");
+    expect(o.attendanceSessions).toEqual(withSessions.attendanceSessions);
   });
 });

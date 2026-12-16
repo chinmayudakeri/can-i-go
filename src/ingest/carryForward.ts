@@ -75,6 +75,22 @@ export function carryForward(listing: Opportunity, update: Opportunity, pageText
     next.evidence[field] = listing.evidence[field];
     carried.push(field);
   }
+  // Schedule blocks: kept only if every session's quote (and time quote) is still on the page and the event
+  // is the same (zone, start, end), so the sessions still sit inside it.
+  const sq = listing.evidence.attendanceSessions?.sessionQuotes;
+  if (
+    !update.attendanceSessions?.length &&
+    listing.attendanceSessions?.length &&
+    sq?.length === listing.attendanceSessions.length &&
+    next.timezone === listing.timezone &&
+    next.start === listing.start &&
+    next.end === listing.end &&
+    sq.every((q) => quoteAppearsIn(q.quote, pageText) && (!q.timeQuote || quoteAppearsIn(q.timeQuote, pageText)))
+  ) {
+    next.attendanceSessions = listing.attendanceSessions;
+    next.evidence.attendanceSessions = listing.evidence.attendanceSessions;
+    carried.push("attendanceSessions");
+  }
   // No evidence record for these: the text itself must still be on the page.
   if (update.description === NO_DESCRIPTION && listing.description !== NO_DESCRIPTION && quoteAppearsIn(listing.description, pageText)) {
     next.description = listing.description;
