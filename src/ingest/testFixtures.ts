@@ -64,3 +64,24 @@ export function makeDoc(overrides: Partial<RawDocument> = {}): RawDocument {
 export function fakeAdapter(docs: RawDocument[] | (() => RawDocument[]), name = "fake"): SourceAdapter {
   return { name, fetchDocuments: async () => (typeof docs === "function" ? docs() : docs) };
 }
+
+/** PAGE plus a published schedule, for attendance-session tests (the event runs Nov 14 9:00 AM to Nov 15 5:00 PM, Waterloo). */
+export const SCHEDULE_LINES = [
+  "Saturday, November 14: Opening ceremony 9:00 AM – 10:00 AM (mandatory)",
+  "Saturday, November 14: Lunch break 12:00 PM – 1:00 PM (optional)",
+  "Sunday, November 15: Demos 3:00 PM – 4:30 PM",
+  "Sunday, November 15",
+  "2:00 PM – 2:45 PM Judging",
+];
+export const PAGE_WITH_SCHEDULE = `${PAGE}\n\nSchedule\n${SCHEDULE_LINES.join("\n")}`;
+
+/** A good proposed session (the opening ceremony); override any key. */
+export const session = (overrides: Record<string, unknown> = {}) => ({
+  start: "2026-11-14T09:00",
+  end: "2026-11-14T10:00",
+  label: "Opening ceremony",
+  mandatory: true,
+  quote: SCHEDULE_LINES[0],
+  timeQuote: null,
+  ...overrides,
+});

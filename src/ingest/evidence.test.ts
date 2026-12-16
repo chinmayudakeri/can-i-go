@@ -1,5 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
+  checkAttendanceSession,
+  checkMandatory,
   checkDate,
   checkDeadlineTopic,
   checkLocation,
@@ -426,5 +428,47 @@ describe("checkDeadlineTopic", () => {
 
   it("accepts application deadlines, labelled or not", () => {
     for (const q of ["Applications close Jan 20, 2027", "Regular: January 29th", "Friday January 22nd, 2027, 5:00 PM"]) expect(checkDeadlineTopic(q).ok).toBe(true);
+  });
+});
+
+describe("checkMandatory", () => {
+  it("is true only with requirement wording, false only with optional wording, else null", () => {
+    expect(checkMandatory(true, "Opening ceremony 9:00 AM (mandatory)")).toBe(true);
+    expect(checkMandatory(true, "Check-in is required")).toBe(true);
+    expect(checkMandatory(true, "All hackers must attend the kickoff")).toBe(true);
+    expect(checkMandatory(true, "Opening ceremony 9:00 AM")).toBeNull();
+    expect(checkMandatory(false, "Lunch 12:00 PM (optional)")).toBe(false);
+    expect(checkMandatory(false, "Lunch 12:00 PM")).toBeNull();
+    expect(checkMandatory(null, "Opening (mandatory)")).toBeNull();
+    expect(checkMandatory(true, "Opening (not mandatory)")).toBeNull();
+    expect(checkMandatory(true, "Optional, but registration required")).toBeNull();
+  });
+});
+
+describe("checkAttendanceSession", () => {
+  const quote = "Saturday, November 14: Opening ceremony 9:00 AM – 10:00 AM (mandatory)";
+  const year = ["November 14–15, 2026"];
+  const p = { start: "2026-11-14T09:00", end: "2026-11-14T10:00", label: "Opening ceremony", mandatory: true };
+  const zone = "America/Toronto";
+
+  it("accepts day, both times and label stated in the quote (year from the event dates)", () => {
+    expect(checkAttendanceSession(p, quote, null, year, zone)).toEqual({ ok: true, value: { ...p } });
+  });
+
+  it("rejects a time, day, label or year the quote doesn't state, and end <= start", () => {
+    expect(checkAttendanceSession({ ...p, end: "2026-11-14T10:30" }, quote, null, year, zone)).toMatchObject({ ok: false });
+    expect(checkAttendanceSession({ ...p, start: "2026-11-15T09:00", end: "2026-11-15T10:00" }, quote, null, year, zone)).toMatchObject({ ok: false });
+    expect(checkAttendanceSession({ ...p, label: "Closing ceremony" }, quote, null, year, zone)).toMatchObject({ ok: false });
+    expect(checkAttendanceSession(p, quote, null, [], zone)).toMatchObject({ ok: false });
+    expect(checkAttendanceSession({ ...p, start: "2026-11-14T10:00", end: "2026-11-14T09:00" }, quote, null, year, zone)).toMatchObject({ ok: false, reason: expect.stringContaining("after it starts") });
+  });
+
+  it("takes the times from a separate time quote, and converts exact instants in the event's zone", () => {
+    const day = "Saturday, November 14, 2026";
+    expect(checkAttendanceSession(p, day, "9:00 AM – 10:00 AM Opening ceremony", [], zone)).toMatchObject({ ok: true });
+    const instants = "Opening ceremony 2026-11-14T14:00:00Z to 2026-11-14T15:00:00Z";
+    expect(checkAttendanceSession(p, instants, null, [], zone)).toMatchObject({ ok: true });
+    expect(checkAttendanceSession({ ...p, start: "2026-11-14T14:00", end: "2026-11-14T15:00" }, instants, null, [], zone)).toMatchObject({ ok: false });
+    expect(checkAttendanceSession(p, instants, null, [], null)).toMatchObject({ ok: false });
   });
 });

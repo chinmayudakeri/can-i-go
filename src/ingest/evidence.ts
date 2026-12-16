@@ -146,7 +146,7 @@ function quoteHasMonthName(quote: string, month: number): boolean {
 }
 
 function quoteHasDay(quote: string, day: number): boolean {
-  return new RegExp(`(?<![\\d:/.$])0?${day}(?:st|nd|rd|th)?(?![\\d:])`, "i").test(quote);
+  return new RegExp(`(?<![\\d:/.$])0?${day}(?:st|nd|rd|th)?(?!\\d|:\\d)`, "i").test(quote);
 }
 
 /** Numeric dates like 14/11 or 11/14 count only when unambiguous (day > 12, or day = month). */
@@ -290,6 +290,90 @@ function checkInstant(date: string, instants: RegExpMatchArray[], zone: string |
     ok: false,
     reason: zone ? `the quote's exact time isn't on ${date} in ${zone}` : `the quote gives an exact UTC time; its local date depends on the timezone`,
   };
+}
+
+// ---------------------------------------------------------------------------
+// Attendance sessions
+
+/** Most schedule blocks kept per event. */
+export const MAX_SESSIONS = 12;
+
+const REQUIRED_WORDING = /\b(?:mandatory|required|must attend|compulsory)\b/i;
+const NEGATED_REQUIRED = /\b(?:not|isn't|aren't|non-?|no)\s+(?:\w+\s+){0,2}(?:mandatory|required|compulsory)\b/i;
+const OPTIONAL_WORDING = /\boptional\b/i;
+
+/**
+ * `mandatory` is decided by the wording: true only if the proposal says so AND the text has requirement
+ * wording ("mandatory", "required", "must attend"), false only with "optional" wording, else null.
+ * Wording that is negated or contradicts itself ("optional" and "required") gives null.
+ */
+export function checkMandatory(proposed: unknown, text: string): boolean | null {
+  const required = REQUIRED_WORDING.test(text) && !NEGATED_REQUIRED.test(text);
+  const optional = OPTIONAL_WORDING.test(text);
+  if (proposed === true && required && !optional) return true;
+  if (proposed === false && optional && !required) return false;
+  return null;
+}
+
+/** Local "YYYY-MM-DDTHH:mm" of each exact instant (Z or offset) in `text`, in `zone`. */
+function instantLocals(text: string, zone: string): string[] {
+  const out: string[] = [];
+  for (const [, wall, offset] of text.matchAll(ISO_INSTANT)) {
+    const ms = Date.parse(`${wall}${offset.length === 5 ? `${offset.slice(0, 3)}:${offset.slice(3)}` : offset}`);
+    if (!Number.isNaN(ms)) out.push(`${localDateOfMs(ms, zone)}T${localTimeOfMs(ms, zone).slice(0, 5)}`);
+  }
+  return out;
+}
+
+function checkSessionTime(proposed: unknown, quote: string, timeQuote: string | null, yearContext: string[], zone: string | null): Check<string> {
+  const m = typeof proposed === "string" ? LOCAL_DATE_TIME.exec(proposed) : null;
+  if (!m || m[4] === undefined) return { ok: false, reason: `"${String(proposed)}" needs a date and a time (YYYY-MM-DDTHH:mm)` };
+  const local = `${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}`;
+  if (new RegExp(ISO_INSTANT.source).test(quote)) {
+    if (!zone) return { ok: false, reason: "the quote gives an exact UTC time and the timezone isn't known" };
+    return instantLocals(quote, zone).includes(local) ? { ok: true, value: local } : { ok: false, reason: `the quote's exact time isn't ${local} in ${zone}` };
+  }
+  const r = checkDate(local, quote, yearContext, timeQuote, null, zone);
+  if (!r.ok) return r;
+  if (r.value !== local) return { ok: false, reason: `time ${local.slice(11)} is not stated in the quote${timeQuote ? " or the time quote" : ""}` };
+  return { ok: true, value: local };
+}
+
+export interface CheckedSession {
+  /** Local "YYYY-MM-DDTHH:mm" in the event's zone. */
+  start: string;
+  end: string;
+  label: string | null;
+  mandatory: boolean | null;
+}
+
+/**
+ * One proposed schedule block against its quote(s): the quote (or time quote) must state the day and
+ * both times (checkDate; year from `yearContext`, the event's verified start/end quotes), times are local
+ * in `zone` (exact instants are converted), end is after start, and the label is null or verbatim in
+ * the quotes. Verbatim-on-the-page checks and the event-span check are the caller's. Any doubt → not ok.
+ */
+export function checkAttendanceSession(
+  p: { start: unknown; end: unknown; label: unknown; mandatory: unknown },
+  quote: string,
+  timeQuote: string | null,
+  yearContext: string[],
+  zone: string | null,
+): Check<CheckedSession> {
+  const start = checkSessionTime(p.start, quote, timeQuote, yearContext, zone);
+  if (!start.ok) return { ok: false, reason: `start: ${start.reason}` };
+  const end = checkSessionTime(p.end, quote, timeQuote, yearContext, zone);
+  if (!end.ok) return { ok: false, reason: `end: ${end.reason}` };
+  if (end.value <= start.value) return { ok: false, reason: "the session doesn't end after it starts" };
+  let label: string | null = null;
+  if (p.label !== null && p.label !== undefined) {
+    if (typeof p.label !== "string") return { ok: false, reason: "label must be text or null" };
+    label = p.label.trim() || null;
+  }
+  if (label && ![quote, timeQuote ?? ""].some((q) => normalizeForMatch(q).includes(normalizeForMatch(label!)))) {
+    return { ok: false, reason: `label "${label}" is not verbatim in the quote` };
+  }
+  return { ok: true, value: { start: start.value, end: end.value, label, mandatory: checkMandatory(p.mandatory, `${quote} ${timeQuote ?? ""}`) } };
 }
 
 /** True when `date` (YYYY-MM-DD) is on or before `limit` and the same day a year later is after it. */
