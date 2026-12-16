@@ -54,6 +54,26 @@ const requirement = (items: Schema): Schema => ({
   required: ["openToAll", "list"],
 });
 
+/** Optional schedule blocks: each carries its own verbatim quote (and optional time fragment). Capped at 12. */
+const ATTENDANCE_SESSIONS: Schema = {
+  type: "ARRAY",
+  nullable: true,
+  maxItems: 12,
+  description: "Only blocks the page explicitly schedules with a day, start time and end time; null or empty if none",
+  items: {
+    type: "OBJECT",
+    properties: {
+      start: { ...DATE, description: 'Local time at the event: "YYYY-MM-DDTHH:mm"' },
+      end: { ...DATE, description: 'Local time at the event: "YYYY-MM-DDTHH:mm"' },
+      label: nullable(STRING),
+      mandatory: { type: "BOOLEAN", nullable: true },
+      quote: STRING,
+      timeQuote: { type: "STRING", nullable: true, description: "Only if the times are stated in a different fragment than the day" },
+    },
+    required: ["start", "end", "label", "mandatory", "quote", "timeQuote"],
+  },
+};
+
 export const EXTRACTION_SCHEMA: Schema = {
   type: "OBJECT",
   properties: {
@@ -93,6 +113,7 @@ export const EXTRACTION_SCHEMA: Schema = {
     travelSupport: field(enumOf(SUPPORT_LEVELS)),
     tags: field({ type: "ARRAY", items: enumOf(TOPICS) }),
     beginnerFriendly: field({ type: "BOOLEAN" }),
+    attendanceSessions: ATTENDANCE_SESSIONS,
   },
   required: [
     "isEvent", "name", "organizer", "description", "type", "format", "location", "start", "end",

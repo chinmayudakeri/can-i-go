@@ -41,6 +41,7 @@ Extraction rules:
 - tags: only from this list, and only if clearly relevant: ${TOPICS.join(", ")}.
 - description: one or two sentences copied exactly from the page; the quote is the same passage.
 - applyUrl: copy the URL exactly as it appears in the page text.
+- attendanceSessions: optional. Only blocks the page explicitly schedules with a day and a start AND end time (for example "Opening ceremony 9:00 AM – 10:00 AM" under or beside its day). Never invent or infer a block; a block with no stated end time is skipped. Each has start and end ("YYYY-MM-DDTHH:mm", local time), label (copied exactly from the quote, or null), mandatory (true only if the quote says mandatory/required/must attend, false only if it says optional, otherwise null), and quote: ONE contiguous fragment from a single line that states the day and both times, verbatim. If the day and the times are on different lines, put the day's fragment in quote and the times fragment in timeQuote (also verbatim, one line). At most 12 blocks; leave the list empty if the page has no schedule.
 - isEvent: false if the page is not about one specific event (for example a list of many events, or an unrelated page).`;
 
 export function buildUserPrompt(preparedText: string, sourceUrl: string, detailsFor?: string): string {

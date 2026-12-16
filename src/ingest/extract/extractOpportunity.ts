@@ -1,5 +1,5 @@
 import { TOPICS } from "@/lib/format";
-import type { EligibilityRequirements, EventFormat, Evidence, EvidenceField, Money, Opportunity, OpportunityType, SupportLevel } from "@/lib/types";
+import type { AttendanceSession, EligibilityRequirements, EventFormat, Evidence, EvidenceField, Money, Opportunity, OpportunityType, SupportLevel } from "@/lib/types";
 import { InvalidOpportunityError, parseOpportunities } from "@/lib/validate";
 import { withBackoff } from "../backoff";
 import type { CallBudget } from "../budget";
@@ -9,7 +9,9 @@ import {
   checkDeadlineTopic,
   checkStudentStatus,
   findOneDayStatement,
+  checkAttendanceSession,
   checkDate,
+  MAX_SESSIONS,
   checkLocation,
   checkMoney,
   checkOneOf,
@@ -27,7 +29,7 @@ import {
   type FieldResult,
   type LocationValue,
 } from "../evidence";
-import { waterlooDate } from "../time";
+import { localToIso, waterlooDate } from "../time";
 import { ESTIMATED_BY_AI, finalizeDraft, localFull, parsePlaceEstimate, validateDraft, type TimezoneDraft } from "../timezoneDraft";
 import { deriveTimeZone, type TimeZoneDerivation } from "../timezones";
 import { DERIVED_FROM_LOCATION, type FieldReport } from "../types";
@@ -159,6 +161,58 @@ export interface BuildOptions {
 
 /** Any hint that people might attend remotely. */
 const ONLINE_WORDS = /\b(?:online|virtual(?:ly)?|hybrid|remote(?:ly)?|zoom|discord|livestream(?:ed)?|from anywhere|in-person or)\b/i;
+
+interface SessionContext {
+  text: string;
+  /** The derived zone; without one no session is kept (its local times can't become instants). */
+  zone: string | null;
+  yearContext: string[];
+  /** The event's verified local span, "YYYY-MM-DDTHH:mm:ss". */
+  eventStart: string;
+  eventEnd: string;
+  fields: FieldReport[];
+}
+
+interface VerifiedSession {
+  start: string;
+  end: string;
+  label: string | null;
+  mandatory: boolean | null;
+  quote: string;
+  timeQuote: string | null;
+}
+
+/** The model's proposed schedule blocks → the ones that verify, sorted by start, each reported in `fields`. */
+function verifySessions(raw: unknown, ctx: SessionContext): VerifiedSession[] {
+  if (!Array.isArray(raw) || raw.length === 0) return [];
+  const kept: VerifiedSession[] = [];
+  if (raw.length > MAX_SESSIONS) {
+    ctx.fields.push({ field: "attendanceSessions", status: "discarded", value: raw.length, quote: null, basis: null, reason: `${raw.length} blocks proposed; only the first ${MAX_SESSIONS} are checked` });
+  }
+  raw.slice(0, MAX_SESSIONS).forEach((item, i) => {
+    const field = `attendanceSessions[${i}]`;
+    const p = isObject(item) ? item : {};
+    const quote = typeof p.quote === "string" ? p.quote : null;
+    const timeQuoteRaw = typeof p.timeQuote === "string" && p.timeQuote.trim() ? p.timeQuote : null;
+    const proposed = { start: p.start ?? null, end: p.end ?? null, label: typeof p.label === "string" ? p.label : null, mandatory: typeof p.mandatory === "boolean" ? p.mandatory : null };
+    const discard = (reason: string) => ctx.fields.push({ field, status: "discarded", value: proposed, quote, timeQuote: timeQuoteRaw, basis: null, reason });
+    if (!quote) return discard("no supporting quote");
+    if (!quoteAppearsIn(quote, ctx.text)) return discard("quote does not appear verbatim in one line of the page text");
+    const timeQuote = timeQuoteRaw && quoteAppearsIn(timeQuoteRaw, ctx.text) ? timeQuoteRaw : null;
+    if (!ctx.zone) return discard("timezone not derived from a stated location, so local times can't be placed");
+    const r = checkAttendanceSession(p as { start: unknown; end: unknown; label: unknown; mandatory: unknown }, quote, timeQuote, ctx.yearContext, ctx.zone);
+    if (!r.ok) return discard(r.reason);
+    const v = r.value;
+    if (`${v.start}:00` < ctx.eventStart || `${v.end}:00` > ctx.eventEnd) return discard("the session is outside the event's verified start and end");
+    if (kept.some((k) => k.start === v.start && k.end === v.end && k.label === v.label)) return discard("duplicate of an earlier session");
+    kept.push({ ...v, quote, timeQuote });
+    ctx.fields.push({
+      field, status: "kept", value: v, quote, ...(timeQuote ? { timeQuote } : {}), basis: "stated",
+      reason: timeQuoteRaw && !timeQuote ? "time quote is not verbatim in one line of the page text (ignored)" : v.mandatory === null ? "mandatory not stated (treated as required when checking feasibility)" : undefined,
+    });
+  });
+  return kept.sort((a, b) => (a.start < b.start ? -1 : a.start > b.start ? 1 : a.end < b.end ? -1 : a.end > b.end ? 1 : 0));
+}
 
 export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, fetchedAt: string, buildOptions: BuildOptions = {}): ExtractionResult {
   const fields: FieldReport[] = [];
@@ -333,6 +387,24 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
     }
   }
 
+  // Attendance sessions: each block must verify on its own (see checkAttendanceSession); any doubt drops it.
+  const sessions = verifySessions(out.attendanceSessions, {
+    text,
+    zone: timezone,
+    yearContext: [...keptQuote("start"), ...keptQuote("end")],
+    eventStart: localFull(startLocal!, "00:00:00"),
+    eventEnd: localFull(endLocal!, "23:59:59"),
+    fields,
+  });
+  if (sessions.length) {
+    evidence.attendanceSessions = {
+      quote: sessions[0].quote,
+      sourceUrl,
+      basis: "stated",
+      sessionQuotes: sessions.map((x) => ({ quote: x.quote, ...(x.timeQuote ? { timeQuote: x.timeQuote } : {}) })),
+    };
+  }
+
   const draft: TimezoneDraft = {
     name: name!,
     organizer: organizer ?? "Unknown",
@@ -355,6 +427,7 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
     travelSupport,
     tags: tags ?? [],
     beginnerFriendly,
+    ...(sessions.length && timezone ? { attendanceSessions: sessions.map((x): AttendanceSession => ({ start: localToIso(x.start.slice(0, 10), x.start.slice(11), timezone), end: localToIso(x.end.slice(0, 10), x.end.slice(11), timezone), label: x.label, mandatory: x.mandatory })) } : {}),
     sourceUrl,
     sourceUrls: [sourceUrl],
     lastVerified: waterlooDate(fetchedAt),
