@@ -117,7 +117,7 @@
   },
   "page:https://genaigenesis.ca/": {
     "textHash": "88f902d33f0393c3ae3b0f428a9e4faf1e7d9545e670eb681af5bd607c894305",
-    "lastFetched": "2026-12-15T01:02:06.917Z",
+    "lastFetched": "2026-12-17T05:51:34.060Z",
     "outcome": "failed"
   },
   "page:https://www.athackctf.com/": {
@@ -884,7 +884,7 @@
   },
   "page:https://khe.io/": {
     "textHash": "e9d58822d0731b374208aa6950542d7af8039a72d07e657eff8242b4335a352b",
-    "lastFetched": "2026-12-15T07:00:02.207Z",
+    "lastFetched": "2026-12-17T05:52:45.833Z",
     "outcome": "approved",
     "listingId": "real-kent-hack-enough-2027-03-06"
   },
@@ -956,7 +956,7 @@
   },
   "page:https://hackathon.cornell.edu/": {
     "textHash": "2b5d30a64b81e53e0564c5ffa955bbf678c61aad12724cd5eb6d9def867cf41b",
-    "lastFetched": "2026-12-15T06:25:14.047Z",
+    "lastFetched": "2026-12-17T05:52:44.930Z",
     "outcome": "failed"
   },
   "page:https://www.hackharvard.io/": {
@@ -1023,6 +1023,92 @@
   "page:https://pickhacks.io/": {
     "textHash": "c6a30b73673d4aaed5cf103efec766d3b445319d1fbadef952f05d7fa67ae7f1",
     "lastFetched": "2026-12-15T06:51:18.066Z",
+    "outcome": "failed"
+  },
+  "page:https://hackathon.weber.edu/": {
+    "textHash": "5069c9c11231e2f639c93e729c13c4e1156feab762dc000740d0a5eef585df18",
+    "lastFetched": "2026-12-17T05:51:33.307Z",
+    "outcome": "failed"
+  },
+  "page:https://luddy.iu.edu/student-experience/academic-events/hackathon.html": {
+    "textHash": "ddb8e14a8d09bce0a8da6c83f66e80e296f6487a466e7e030acbb429bd05951b",
+    "lastFetched": "2026-12-17T05:50:03.813Z",
+    "outcome": "failed"
+  },
+  "page:https://campus.kennesaw.edu/colleges-departments/coles/events/hmi-hackathon/": {
+    "textHash": "cd77ca173118cf491e17e9dc1981848532d4927b40e3386e3cec241be54bfbf7",
+    "lastFetched": "2026-12-17T05:50:09.958Z",
+    "outcome": "failed"
+  },
+  "page:https://andhacks.cs.wm.edu/": {
+    "textHash": "44829f3e8d5c13c987eec4c376780b0945872f3fce742c757ac996587fe68e7b",
+    "lastFetched": "2026-12-17T05:50:22.405Z",
+    "outcome": "failed"
+  },
+  "page:https://drexel.edu/cci/partnerships/corporate/philly-codefest/": {
+    "textHash": "21c942cafa168fa92c963ba55adf3ddf1ca2125bf5573a72a03083364dea775e",
+    "lastFetched": "2026-12-17T05:50:30.951Z",
+    "outcome": "failed"
+  },
+  "page:https://hack.osu.edu/": {
+    "textHash": "cf668537087cc55501288c3931fc5af1dddf0e0b2ee4e92061e5841012392fe2",
+    "lastFetched": "2026-12-17T05:50:37.210Z",
+    "outcome": "failed"
+  },
+  "page:https://mtahacks.ca/": {
+    "textHash": "6d11b341767ef8200f7457df5598db6669b099fabac1a7640f6b9fe32bb7fd40",
+    "lastFetched": "2026-12-17T05:50:46.030Z",
+    "outcome": "failed"
+  },
+  "page:https://bitcamp.io/": {
+    "textHash": "6fffa9caec8f55b54226c893b79b53d36ddd07c0601baa571d91e4f1214a3cb5",
+    "lastFetched": "2026-12-17T05:50:50.014Z",
+    "outcome": "failed"
+  },
+  "page:https://www.uottawa.ca/faculty-engineering/events-all/hack-hill-hackathon": {
+    "textHash": "c79d563a1222c4bca634f9148685e46c59c4b32586791634a473db5a97c97cc8",
+    "lastFetched": "2026-12-17T05:50:53.333Z",
+    "outcome": "failed"
+  },
+  "page:https://hackaturi.com/": {
+    "textHash": "550a66ed033040f47d33d53da6ee8d8d52833c1b51759deb33baa81f65060c41",
+    "lastFetched": "2026-12-17T05:51:21.941Z",
+    "outcome": "failed"
+  },
+  "page:https://hackathon2027.weber.edu/about": {
+    "textHash": "818fd7d686c4b222a013b80b43c5b48941e5ecafdd81188150e7f4003d36cd51",
+    "lastFetched": "2026-12-17T05:51:27.244Z",
+    "outcome": "failed"
+  },
+  "page:https://hsph.harvard.edu/": {
+    "textHash": "3abb6ccdbee2ef2df67b995a9c459814fc710411b7c97f6836813c945bd56d00",
+    "lastFetched": "2026-12-17T05:51:34.741Z",
+    "outcome": "failed"
+  },
+  "page:https://hackathon.cornell.edu/ai": {
+    "textHash": "c47870880f33605babe00c6d41fb49259ac90cdb1d9e457a9336be0bb32d44a9",
+    "lastFetched": "2026-12-17T05:53:53.707Z",
+    "outcome": "approved",
+    "listingId": "real-cornell-university-ai-hackathon-2027-03-12"
+  },
+  "page:https://temertymedicine.utoronto.ca/event/shnackathon": {
+    "textHash": "b1a720c95e224a65bf909c504cb62993adcfa860c9a8ef80a33b9cc3b054f533",
+    "lastFetched": "2026-12-17T05:52:20.018Z",
+    "outcome": "failed"
+  },
+  "page:https://www.torontomu.ca/zone-learning/venture-zone-brampton/programming/brampton-ai-innovator/brampton-ai-innovator-hackathon-for-builders/": {
+    "textHash": "e9680e9d55476df02e8be12ef182cd8077ef7bc6dd6e228e318ba501fa1703a6",
+    "lastFetched": "2026-12-17T05:52:28.052Z",
+    "outcome": "failed"
+  },
+  "page:https://werth.institute.uconn.edu/events/hackuconn": {
+    "textHash": "f3c5080f83f3ab03ba1ca7debc246735423826919c1e7aeedaaa8d7f73e53aea",
+    "lastFetched": "2026-12-17T05:52:39.356Z",
+    "outcome": "failed"
+  },
+  "page:https://hackathon.cornell.edu/health": {
+    "textHash": "89f94ecf741624a5617d842ec481bcda3a1fc279afbc2662045d3bf38595f595",
+    "lastFetched": "2026-12-17T05:52:46.668Z",
     "outcome": "failed"
   }
 }

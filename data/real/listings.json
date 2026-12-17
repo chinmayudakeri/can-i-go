@@ -4194,5 +4194,70 @@
       "note": "HackUSU is hosted at Huntsman Hall at Utah State University in Logan, Utah.",
       "confirmedOn": "2026-12-15"
     }
+  },
+  {
+    "name": "Cornell University AI Hackathon",
+    "organizer": "Cornell University",
+    "type": "hackathon",
+    "description": "No description stated by the source.",
+    "officialUrl": "https://hackathon.cornell.edu/ai",
+    "applyUrl": "https://airtable.com/app78aI3RzioraOaP/pagrUILvMDkNph66K/form",
+    "format": "in-person",
+    "location": {
+      "venue": "One Soho Square",
+      "city": "New York",
+      "region": "NY",
+      "country": "USA"
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": null,
+    "travelSupport": null,
+    "tags": [
+      "AI"
+    ],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://hackathon.cornell.edu/ai",
+    "sourceUrls": [
+      "https://hackathon.cornell.edu/ai"
+    ],
+    "lastVerified": "2026-12-17",
+    "evidence": {
+      "start": {
+        "quote": "MARCH 12-14, 2027",
+        "sourceUrl": "https://hackathon.cornell.edu/ai",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "MARCH 12-14, 2027",
+        "sourceUrl": "https://hackathon.cornell.edu/ai",
+        "basis": "stated"
+      }
+    },
+    "locationEstimate": {
+      "basis": "estimated by AI",
+      "note": "The event is explicitly stated to take place at One Soho Square in New York, NY."
+    },
+    "id": "real-cornell-university-ai-hackathon-2027-03-12",
+    "timezone": "America/New_York",
+    "start": "2027-03-12T00:00:00-05:00",
+    "end": "2027-03-14T23:59:59-04:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "estimated by AI",
+      "note": "The event is explicitly stated to take place at One Soho Square in New York, NY.",
+      "confirmedOn": "2026-12-17"
+    }
   }
 ]
