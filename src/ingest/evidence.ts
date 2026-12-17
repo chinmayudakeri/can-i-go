@@ -474,7 +474,7 @@ export function checkBoolean(value: boolean): Check<boolean> {
 const STUDENT_WORD = /\b(?:students?|enrolled|enrollment|enrolment)\b/i;
 /** Wording that makes student status a condition of attending, not a description of who usually comes. */
 const STUDENT_REQUIREMENT =
-  /\b(?:must|only|open to|eligible|eligibility|required|requires?|need to be|have to be|currently|current|enrolled|welcomed?|can (?:join|apply|attend|participate)|may (?:join|apply|attend|participate)|any|all|if you (?:are|will be)|who are)\b|\bfor (?:(?:high school|college|university|undergraduate|graduate|post-?secondary|and|or),?\s+)+students\b/i;
+  /\b(?:must|only|open to|eligible|eligibility|required|requires?|need to be|have to be|currently (?:enrolled|registered|attending|studying|pursuing|a student)|current(?:ly)?\s+(?:[\w-]+\s+){0,3}students?|enrolled|welcomed?|can (?:join|apply|attend|participate)|may (?:join|apply|attend|participate)|any|all|if you (?:are|will be)|who are)\b|\bfor (?:(?:high school|college|university|undergraduate|graduate|post-?secondary|and|or),?\s+)+students\b/i;
 const NOT_STUDENTS_ONLY =
   /\b(?:everyone|anyone|open to the public|non-?students?|regardless|professionals?|not (?:need|have|required)|(?:don['’]t|do not) (?:need|have) to be|no student)\b/i;
 

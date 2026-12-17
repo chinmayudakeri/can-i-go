@@ -318,11 +318,13 @@ describe("checkStudentStatus", () => {
     "for high school and college students",
     "All undergraduate and masters students are welcome.",
     "Yes, you must be a current university student.",
+    "Open to currently enrolled undergraduates and graduate students.",
+    "This event is for current Waterloo students.",
   ])("accepts a requirement: %j", (quote) => {
     expect(checkStudentStatus(true, quote)).toEqual({ ok: true, value: true });
   });
 
-  it.each(["Over one weekend, college students work in teams", "Join hundreds of students", "A free, in-person weekend for student builders", "Hack(H)er413 is a collegiate hackathon", "free for every student"])(
+  it.each(["Over one weekend, college students work in teams", "Join hundreds of students", "A free, in-person weekend for student builders", "Hack(H)er413 is a collegiate hackathon", "free for every student", "University students currently utilizing AI and hungry for more, this hackathon is for you."])(
     "refuses a description of who comes: %j",
     (quote) => {
       expect(checkStudentStatus(true, quote).ok).toBe(false);
