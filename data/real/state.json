@@ -532,9 +532,10 @@
     "outcome": "failed"
   },
   "page:https://irvinehacks.com/": {
-    "textHash": "e7830760d3355e6ab14918486e413f8b80302141ac1b72a2cc62de49cff3320f",
-    "lastFetched": "2026-12-15T00:00:11.343Z",
-    "outcome": "failed"
+    "textHash": "edf6bf7e957f98373f47d36fe5a5a99e689a978164d5931804b36374e221ac23",
+    "lastFetched": "2026-12-26T01:10:08.616Z",
+    "outcome": "approved",
+    "listingId": "real-irvinehacks-2027-02-12"
   },
   "page:https://vthacks.com/": {
     "textHash": "6007ed5d3b2f9cadfc823b8352ea3b9a4e6e49f1ba84c542c90ba84347fb2775",
@@ -917,7 +918,7 @@
   },
   "page:https://beaverhacks.org/": {
     "textHash": "a799e45416862981a97f3e19f1a8d15aeeefc6c9e8a0c51804934432d808d22c",
-    "lastFetched": "2026-12-15T06:26:40.565Z",
+    "lastFetched": "2026-12-26T01:10:19.208Z",
     "outcome": "failed"
   },
   "page:https://www.eng.ufl.edu/undergraduate/news-events/events/winghacks-hackathon-2027/": {
@@ -1022,7 +1023,7 @@
   },
   "page:https://pickhacks.io/": {
     "textHash": "c6a30b73673d4aaed5cf103efec766d3b445319d1fbadef952f05d7fa67ae7f1",
-    "lastFetched": "2026-12-15T06:51:18.066Z",
+    "lastFetched": "2026-12-26T01:10:12.918Z",
     "outcome": "failed"
   },
   "page:https://hackathon.weber.edu/": {

@@ -4259,5 +4259,74 @@
       "note": "The event is explicitly stated to take place at One Soho Square in New York, NY.",
       "confirmedOn": "2026-12-17"
     }
+  },
+  {
+    "name": "IrvineHacks 2027",
+    "organizer": "Hack at UCI",
+    "type": "hackathon",
+    "description": "IrvineHacks is the largest collegiate hackathon in Orange County, and we continue expanding and improving our event every year. Our focus? - Enhance the community around us by giving students the platform to unleash their creativity in an environment of forward thinking individuals.",
+    "officialUrl": "https://irvinehacks.com/",
+    "applyUrl": "https://forms.gle/Tqn91PCedcb1iqNc6",
+    "format": "in-person",
+    "location": {
+      "venue": null,
+      "city": "Irvine",
+      "region": "CA",
+      "country": null
+    },
+    "eligibility": {
+      "studentStatusRequired": null,
+      "universities": null,
+      "programs": null,
+      "years": null,
+      "experienceLevels": null,
+      "otherRequirements": null
+    },
+    "teamSize": null,
+    "registrationFee": null,
+    "travelCostEstimate": null,
+    "lodgingSupport": null,
+    "foodSupport": "full",
+    "travelSupport": null,
+    "tags": [],
+    "beginnerFriendly": null,
+    "sourceUrl": "https://irvinehacks.com/",
+    "sourceUrls": [
+      "https://irvinehacks.com/"
+    ],
+    "lastVerified": "2026-12-25",
+    "evidence": {
+      "location": {
+        "quote": "Produced and packaged in Irvine, CA",
+        "sourceUrl": "https://irvinehacks.com/",
+        "basis": "stated"
+      },
+      "foodSupport": {
+        "quote": "Free workshops, socials, food, and swag will be provided!",
+        "sourceUrl": "https://irvinehacks.com/",
+        "basis": "stated"
+      },
+      "start": {
+        "quote": "This year, IrvineHacks will take place the weekend of February 12th to 14th.",
+        "sourceUrl": "https://irvinehacks.com/",
+        "basis": "stated"
+      },
+      "end": {
+        "quote": "This year, IrvineHacks will take place the weekend of February 12th to 14th.",
+        "sourceUrl": "https://irvinehacks.com/",
+        "basis": "stated"
+      }
+    },
+    "id": "real-irvinehacks-2027-02-12",
+    "timezone": "America/Los_Angeles",
+    "start": "2027-02-12T00:00:00-08:00",
+    "end": "2027-02-14T23:59:59-08:00",
+    "applicationDeadline": null,
+    "exactCutoffUnknown": false,
+    "timezoneConfirmation": {
+      "basis": "confirmed by reviewer",
+      "note": "Irvine, California: IrvineHacks is run by Hack at UCI (University of California, Irvine), https://irvinehacks.com/",
+      "confirmedOn": "2026-12-25"
+    }
   }
 ]
