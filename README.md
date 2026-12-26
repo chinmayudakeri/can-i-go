@@ -2,13 +2,20 @@
 
 [![CI](https://github.com/chinmayudakeri/can-i-go/actions/workflows/ci.yml/badge.svg)](https://github.com/chinmayudakeri/can-i-go/actions/workflows/ci.yml)
 
-Find student opportunities (hackathons, conferences, workshops…) and check whether you can actually go: eligibility, deadlines, costs and fit, each explained in plain language.
+A web app that tells Waterloo students whether they can actually go to a hackathon: whether they're eligible, what it costs, and whether it clashes with their classes and exams.
 
-**Stage 1** runs entirely in the browser on fictional demo data.
+Live: **[can-i-go-blush.vercel.app](https://can-i-go-blush.vercel.app)**
 
-**Stage 2** adds a local ingestion pipeline for real events: `npm run ingest` finds and extracts events, deterministic code keeps only facts quoted verbatim from the source, and nothing reaches the app until you approve it with `npm run review`. There's no database, no accounts, and no paid service; the only AI involved is the Gemini free tier, run from your terminal, never from the web app.
+Finding out whether you can go usually means reading each event's FAQ, checking the dates against your exams and working out the travel. This puts that in one place. It lists real events, each fact shown with the sentence it came from on the event's own website. Import your class calendar (`.ics`) and every event says whether you can make it and names each clash.
 
-**Stage 3** adds calendar import and an attendance check. You import your `.ics` calendars and add commitments, and every event shows whether you can realistically attend, naming each clash. You can shortlist events, compare them side by side, track applications and export them to your calendar. All of it runs and is stored in your browser. See [Stage 3](#stage-3-calendar-and-attendance-check).
+How it's built:
+
+- **Event data.** A Node.js pipeline reads each event's official page and asks an LLM (Gemini's free tier) to pull out the dates, location, deadline, eligibility and costs, with a quote for each. Plain code then checks every quote against the page and drops any value it can't find word for word. I review every listing before it goes live. A weekly GitHub Action re-checks listings and finds new events, and opens a pull request with what changed.
+- **Attendance check.** Eligibility, cost, timezones, travel time and calendar conflicts are pure TypeScript functions. No AI makes a decision, and a missing fact shows as "Unknown", never as free or eligible.
+- **Privacy.** Your calendar and profile stay in your browser (localStorage). There are no accounts, and the attendance code never makes a network request; a test enforces that.
+- **Stack.** Next.js, React, TypeScript, Tailwind, Vitest (750+ tests), Playwright and axe for UI and accessibility checks, GitHub Actions, Vercel.
+
+The rest of this README covers running it, the data pipeline (Stage 2) and the calendar features (Stage 3) in detail.
 
 <p>
   <img src="docs/discover.png" alt="Discover page: real hackathon listings with dates, place, eligibility badge, deadline and fee" width="49%">
@@ -17,7 +24,7 @@ Find student opportunities (hackathons, conferences, workshops…) and check whe
 
 ## Deploying
 
-It's a standard Next.js app (`npm run build`, then `npm start`, or any Next.js host such as Vercel). No environment variables are needed for the site itself. Once you know its address, put it in `data/site.json` (`"url": "https://…"`): that turns on `sitemap.xml` and absolute link-preview URLs, and `robots.txt` points to the sitemap. The weekly discovery workflow needs the `GEMINI_API_KEY` repository secret (Settings → Secrets and variables → Actions); without it, that workflow skips with a notice.
+The live site runs on Vercel, which redeploys on every push to `main`. Any Next.js host works (`npm run build`, then `npm start`). The site itself needs no environment variables. Once you know its address, put it in `data/site.json` (`"url": "https://…"`): that turns on `sitemap.xml` and absolute link-preview URLs, and `robots.txt` points to the sitemap. The weekly discovery workflow needs the `GEMINI_API_KEY` repository secret (Settings → Secrets and variables → Actions); without it, that workflow skips with a notice.
 
 ## Requirements
 
@@ -203,7 +210,7 @@ Either way, the site policy table (Devpost, MLH, Luma), your blocklist, URL safe
 
 **Scheduled runs.** `.github/workflows/discover.yml` runs `discover --ingest --auto-publish` every Monday (or on demand from the Actions tab), unattended, so only allowlisted domains are fetched. It then re-checks reviewed listings (`ingest --recheck`, at most 10 calls). It doesn't search, since Google search needs billing; add `--search` there once it's enabled. It opens a pull request with the changed `data/real` files instead of pushing to main. To turn it on, add `GEMINI_API_KEY` as an Actions secret and let Actions create pull requests (Settings → Actions → General).
 
-### How the pipeline stays honest
+### What the pipeline checks
 
 - **Evidence rule, in code.** The model proposes each field with a quote and marks it *stated* or *inferred*. A value is kept only if its quote is **one contiguous fragment**, verbatim within a single line of the fetched text, and a deterministic check confirms the value matches the quote (day and month for dates, amount and an explicit currency for money, exact names for programs). A quote stitched across lines or elements is discarded. Dates, deadline, eligibility, cost and support must be *stated*; anything else becomes `null` ("Unknown"). An "open to all" claim needs explicit wording such as "open to all students", and only opens what it is about: "open to any major" says nothing about universities. A list (only these programs, years or levels) needs restricting wording ("only", "open to", "is for … students"), and a preference ("will be prioritized") is never a requirement. A bare `$` is not a currency. Two fallbacks for descriptive fields: a name the model proposes that is itself verbatim within one line of the page is its own quote, and with no format proposed, a verified venue or city on a page that never mentions online, virtual, hybrid or remote attendance makes the event *in person* (marked inferred). Team sizes may be written as words ("up to four people"). Food, lodging and travel support need a quote about that kind of support, and "not provided" needs negative wording. A travel policy's "meals and lodging are excluded" says what the reimbursement pays back, so it never marks food or lodging as not provided. "Students only" needs the quote to make it a condition ("open to all current students", "you must be enrolled"); "college students work in teams" only describes who comes.
 - **Dates.** The day and month must be in the date's own quote. The time of day may come from a separate verified fragment (`timeQuote`), for pages that show the date and time in different elements; both quotes are kept as evidence. The start quote must state the year, unless the verified event name states exactly one ("IrvineHacks 2027" makes "January 23 – 25" January 2027; "Hack Season 2026–2027" gives no year). The end date may take its year from the verified start quote or the name, and the deadline from the verified start or end quote or the name. A deadline quote with no year ("Applications close December 14") takes the year that makes it the latest such day before the event ends, as long as the event dates state that year or the next, so a December deadline for a January event is the December before it. A time no quote states is dropped, keeping the date only. An exact instant in a quote ("2027-02-13T14:00:00.000Z" from structured data) is UTC, not wall-clock time: it's converted in code with the derived zone, and without a zone only an unambiguous date is kept. The same goes for an instant in the time quote: its time is converted, never read off as local digits. A one-day event with no end date ends on its start date only if one line of the page says it is "on" that date with its year ("a robotics hackathon in Toronto on January 30, 2027"), with no range after it and nothing about applications or a start; that line is the end's evidence.
