@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import {
+  nameYearContext,
   checkAttendanceSession,
   checkMandatory,
   checkDate,
@@ -113,6 +114,21 @@ describe("checkSupport", () => {
 });
 
 describe("checkDate", () => {
+  it("lets a date with no year take it from the event name when the name states exactly one", () => {
+    expect(nameYearContext("IrvineHacks 2027")).toEqual(["IrvineHacks 2027"]);
+    expect(nameYearContext("IrvineHacks 2027: 2027 edition")).toEqual(["IrvineHacks 2027: 2027 edition"]);
+    expect(nameYearContext("Hack Season 2026-2027")).toEqual([]);
+    expect(nameYearContext("IrvineHacks")).toEqual([]);
+    expect(nameYearContext(null)).toEqual([]);
+    expect(checkDate("2027-01-23", "January 23 - 25", nameYearContext("IrvineHacks 2027")).ok).toBe(true);
+    // The name's year must be the date's year.
+    expect(checkDate("2026-01-23", "January 23 - 25", nameYearContext("IrvineHacks 2027")).ok).toBe(false);
+    // A year in the quote still wins over the name.
+    expect(checkDate("2027-01-23", "January 23, 2026", nameYearContext("IrvineHacks 2027")).ok).toBe(false);
+    // Two years in the name: no year context.
+    expect(checkDate("2027-01-23", "January 23 - 25", nameYearContext("Hack Season 2026-2027")).ok).toBe(false);
+  });
+
   it("lets a deadline with no year take the latest such day before the event ends", () => {
     const ctx = ["January 16 - 17, 2027"];
     expect(checkDate("2026-12-14", "Applications close December 14", ctx, null, "2027-01-17").ok).toBe(true);

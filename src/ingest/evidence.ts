@@ -139,6 +139,16 @@ const LOCAL_DATE_TIME = /^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2})(?::\d{2})?)
 const YEAR = /(?<!\d)(?:19|20)\d{2}(?!\d)/g;
 
 const yearsIn = (s: string): string[] => [...s.matchAll(YEAR)].map((m) => m[0]);
+
+/**
+ * The event's verified name as year context for dates, when it names exactly one year ("HackX 2027").
+ * A date quote with no year may then take that year, as it may from a verified start quote. A name with
+ * no year or with two ("2026–2027 season") gives nothing.
+ */
+export function nameYearContext(name: string | null | undefined): string[] {
+  if (!name) return [];
+  return new Set(yearsIn(name)).size === 1 ? [name] : [];
+}
 const pad = (n: number) => String(n).padStart(2, "0");
 
 function quoteHasMonthName(quote: string, month: number): boolean {
