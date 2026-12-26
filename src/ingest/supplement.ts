@@ -3,6 +3,7 @@ import type { EligibilityRequirements, Evidence, EvidenceField, Opportunity } fr
 import { parseOpportunities } from "@/lib/validate";
 import { allSourceUrls, normalizeName } from "./dedupe";
 import type { LocationValue } from "./evidence";
+import { nameYearContext } from "./evidence";
 import { withBackoff } from "./backoff";
 import { buildOpportunity, type ExtractOptions } from "./extract/extractOpportunity";
 import { prepareText } from "./extract/prompt";
@@ -60,7 +61,7 @@ export function buildSupplement(raw: unknown, text: string, sourceUrl: string, f
   // The page is read as a details page for this listing, so the model's "not one event" flag doesn't apply.
   const asEvent = typeof raw === "object" && raw !== null && !Array.isArray(raw) ? { ...raw, isEvent: true } : raw;
   const built = buildOpportunity(asEvent, text, sourceUrl, fetchedAt, {
-    deadlineYearQuotes: [listing.evidence?.start?.quote, listing.evidence?.end?.quote].filter((q): q is string => Boolean(q)),
+    deadlineYearQuotes: [listing.evidence?.start?.quote, listing.evidence?.end?.quote, ...nameYearContext(listing.name)].filter((q): q is string => Boolean(q)),
     deadlineLatestBefore: endDate,
   });
   const fields = built.fields;

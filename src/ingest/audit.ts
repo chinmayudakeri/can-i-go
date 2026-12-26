@@ -5,6 +5,7 @@ import {
   type Check,
   checkAttendanceSession,
   checkDate,
+  nameYearContext,
   checkMandatory,
   checkDeadlineTopic,
   checkLocation,
@@ -86,14 +87,15 @@ export function auditListing(o: Opportunity): AuditFinding[] {
     if (r.value.includes("T") && r.note?.startsWith("converted") && r.value.slice(11) !== time) add(field, `stored time ${time} isn't the quote's exact time (${r.value.slice(11)} in ${o.timezone})`);
   };
   const startQuote = ev("start")?.quote;
-  dateCheck("start", o.start, [], null);
-  dateCheck("end", o.end, startQuote ? [startQuote] : [], null);
-  if (o.applicationDeadline) dateCheck("applicationDeadline", o.applicationDeadline, [startQuote, ev("end")?.quote].filter((q): q is string => Boolean(q)), endDate);
+  const fromName = nameYearContext(o.name);
+  dateCheck("start", o.start, fromName, null);
+  dateCheck("end", o.end, [...(startQuote ? [startQuote] : []), ...fromName], null);
+  if (o.applicationDeadline) dateCheck("applicationDeadline", o.applicationDeadline, [startQuote, ev("end")?.quote, ...fromName].filter((q): q is string => Boolean(q)), endDate);
 
   // Schedule blocks: each stored session must still verify against its own quote(s).
   if (o.attendanceSessions?.length) {
     const quotes = ev("attendanceSessions")?.sessionQuotes ?? [];
-    const yearContext = [startQuote, ev("end")?.quote].filter((q): q is string => Boolean(q));
+    const yearContext = [startQuote, ev("end")?.quote, ...fromName].filter((q): q is string => Boolean(q));
     o.attendanceSessions.forEach((s, i) => {
       const field = `attendanceSessions[${i}]`;
       const q = quotes[i];
