@@ -25,7 +25,7 @@ export default function AboutPage() {
       </section>
 
       <section className="panel" aria-labelledby="unknown-heading">
-        <h2 id="unknown-heading">Unknown means unknown</h2>
+        <h2 id="unknown-heading">When a page doesn&apos;t say</h2>
         <p>
           If a page doesn&apos;t say something, the app says <em>Unknown</em> or <em>Needs confirmation</em>. An unknown fee isn&apos;t
           free, an unknown rule isn&apos;t a match, and an unstated location isn&apos;t online. A rule counts only when the page
@@ -37,8 +37,8 @@ export default function AboutPage() {
       <section className="panel" aria-labelledby="ai-heading">
         <h2 id="ai-heading">What the AI does</h2>
         <p>
-          An AI model reads event pages and proposes values with quotes; plain code then checks every quote against the page
-          and throws out anything it can&apos;t find. When a page never says where or in which timezone an event is, the model may
+          An AI model reads each event page and suggests values, each with a quote. Plain code then looks for every quote on
+          the page and throws out any value whose quote isn&apos;t there. When a page never says where or in which timezone an event is, the model may
           estimate it, and the app shows <em>Estimated by AI</em> next to it.
         </p>
         <p>
