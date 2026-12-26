@@ -303,6 +303,27 @@ describe("buildOpportunity: quote fragments and dates", () => {
     expect(report(r, "start")).toMatchObject({ status: "discarded", reason: expect.stringMatching(/year 2027/) });
   });
 
+  it("lets the start take its year from the verified name when its quote has none", () => {
+    const text = `Maple Hacks 2027\n${PAGE.split("\n").slice(1).join("\n")}\nKickoff: Saturday, January 9\nWrap-up: Sunday, January 10`;
+    const r = build(
+      goodResponse({
+        name: f("Maple Hacks 2027", "Maple Hacks 2027"),
+        start: f("2027-01-09", "Kickoff: Saturday, January 9"),
+        end: f("2027-01-10", "Wrap-up: Sunday, January 10"),
+        applicationDeadline: f(null, null, null),
+      }),
+      text,
+    );
+    expect(report(r, "start")).toMatchObject({ status: "kept" });
+    expect(r.opportunity).toMatchObject({ start: "2027-01-09T00:00:00-05:00", end: "2027-01-10T23:59:59-05:00" });
+  });
+
+  it("doesn't take a year from a name that states a different one", () => {
+    const text = `${PAGE}\nKickoff: Saturday, January 9\nWrap-up: Sunday, January 10`;
+    const r = build(goodResponse({ start: f("2027-01-09", "Kickoff: Saturday, January 9"), end: f("2027-01-10", "Wrap-up: Sunday, January 10"), applicationDeadline: f(null, null, null) }), text);
+    expect(report(r, "start")).toMatchObject({ status: "discarded", reason: expect.stringMatching(/year 2027/) });
+  });
+
   it("drops a time whose time quote isn't verbatim on one line, keeping the date", () => {
     const r = split(
       { ...f("2027-01-09T10:00", "Saturday, January 9, 2027"), timeQuote: "Doors open at 10:00 AM sharp" },

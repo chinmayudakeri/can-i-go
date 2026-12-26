@@ -11,6 +11,7 @@ import {
   findOneDayStatement,
   checkAttendanceSession,
   checkDate,
+  nameYearContext,
   MAX_SESSIONS,
   checkLocation,
   checkMoney,
@@ -255,7 +256,11 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   function verifyDate(field: "start" | "end" | "applicationDeadline", raw: ReturnType<typeof readDateField>, yearFrom: string[], latestBefore: string | null = null): string | null {
     const timeQuote = raw?.timeQuote ?? null;
     const verifiedTimeQuote = timeQuote && quoteAppearsIn(timeQuote, text) ? timeQuote : null;
-    const yearContext = [...yearFrom.flatMap(keptQuote), ...(field === "applicationDeadline" ? (buildOptions.deadlineYearQuotes ?? []) : [])];
+    const yearContext = [
+      ...yearFrom.flatMap(keptQuote),
+      ...nameYearContext(name),
+      ...(field === "applicationDeadline" ? (buildOptions.deadlineYearQuotes ?? []) : []),
+    ];
     const local = verify<string>(field, raw, (v, q) => {
       const topic = field === "applicationDeadline" ? checkDeadlineTopic(q) : null;
       return topic && !topic.ok ? topic : checkDate(v, q, yearContext, verifiedTimeQuote, latestBefore, zoneForDates);
@@ -320,8 +325,8 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   if (teamSize) keepEvidence("teamSize");
   if (beginnerFriendly !== null) keepEvidence("beginnerFriendly");
 
-  // Dates. Start must state its own year; the end may borrow it from the verified start quote;
-  // the deadline from the verified start or end quote.
+  // Dates. Start must state its own year or take it from the verified name ("HackX 2027"); the end may
+  // borrow it from the verified start quote or the name; the deadline from the start or end quote or the name.
   const startLocal = verifyDate("start", readDateField(out.start), []);
   let endLocal = verifyDate("end", readDateField(out.end), ["start"]);
   // A one-day event: a page line states the event is "on" the start date, so it also ends that day.
@@ -391,7 +396,7 @@ export function buildOpportunity(raw: unknown, text: string, sourceUrl: string, 
   const sessions = verifySessions(out.attendanceSessions, {
     text,
     zone: timezone,
-    yearContext: [...keptQuote("start"), ...keptQuote("end")],
+    yearContext: [...keptQuote("start"), ...keptQuote("end"), ...nameYearContext(name)],
     eventStart: localFull(startLocal!, "00:00:00"),
     eventEnd: localFull(endLocal!, "23:59:59"),
     fields,
