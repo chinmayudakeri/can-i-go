@@ -5,7 +5,8 @@ import type { OpportunityType } from "./types";
 const SORTS: SortKey[] = ["relevance", "deadline", "start", "cost"];
 const DEADLINES: DeadlineFilter[] = ["hide-passed", "only-passed", "all"];
 const ELIGIBILITY = ["any", "matches", "does-not-match", "needs-confirmation"] as const;
-export const DEFAULT_SORT: SortKey = "relevance";
+/** Chronological, so the list reads as "every event, by month". "Best fit" is one choice away. */
+export const DEFAULT_SORT: SortKey = "start";
 
 /** Read filters from the URL, ignoring anything invalid. */
 export function parseFeedParams(params: URLSearchParams): { filters: FeedFilters; sort: SortKey } {
