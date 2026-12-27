@@ -1,8 +1,9 @@
 import { describe, expect, it } from "vitest";
-import { describeTimezoneSource, formatPlace, locationUnknown, staleDays, trustOf } from "./format";
+import { describeDeadlineShort, describeTimezoneSource, formatEventDatesCompact, formatPlace, locationUnknown, staleDays, startTile, trustOf } from "./format";
+import { getDeadlineStatus } from "./deadline";
 import { explainRelevance } from "./relevance";
-import { summarizeCosts } from "./costs";
-import { makeOpportunity, makeProfile } from "./testFixtures";
+import { registrationFeeShort, summarizeCosts } from "./costs";
+import { NOW, makeOpportunity, makeProfile } from "./testFixtures";
 import { parseOpportunities } from "./validate";
 
 describe("formatPlace (cards)", () => {
@@ -78,5 +79,35 @@ describe("staleDays", () => {
   });
   it("never flags demo events", () => {
     expect(staleDays({ dataset: undefined, lastVerified: "2026-01-01" }, now)).toBeNull();
+  });
+});
+
+describe("row formatting", () => {
+  it("tile month and day come from the event's own timezone", () => {
+    // 2027-01-17 02:00 UTC is still the 16th in Toronto.
+    expect(startTile({ start: "2027-01-17T02:00:00Z", timezone: "America/Toronto" })).toEqual({ month: "JAN", day: "16" });
+    expect(startTile({ start: "2027-03-05T09:00:00-05:00", timezone: "America/Toronto" })).toEqual({ month: "MAR", day: "5" });
+  });
+
+  it("compact dates drop the year, except across a year boundary", () => {
+    const base = { timezone: "America/Toronto" };
+    expect(formatEventDatesCompact(makeOpportunity({ ...base, start: "2027-01-16T09:00:00-05:00", end: "2027-01-17T17:00:00-05:00" }))).toBe("Jan 16–17");
+    expect(formatEventDatesCompact(makeOpportunity({ ...base, start: "2027-01-16T09:00:00-05:00", end: "2027-01-16T17:00:00-05:00" }))).toBe("Jan 16");
+    expect(formatEventDatesCompact(makeOpportunity({ ...base, start: "2026-12-14T09:00:00-05:00", end: "2027-01-17T17:00:00-05:00" }))).toBe("Dec 14, 2026–Jan 17, 2027");
+  });
+
+  it("apply-by says Not published, Closed or days left", () => {
+    const at = (applicationDeadline: string | null) => describeDeadlineShort(getDeadlineStatus(makeOpportunity({ applicationDeadline }), NOW), NOW);
+    expect(at(null)).toEqual({ text: "Not published", tone: "muted" });
+    expect(at("2026-10-01T23:59:00-04:00")).toEqual({ text: "Closed", tone: "muted" });
+    expect(at("2026-10-27T23:59:00-04:00")).toEqual({ text: "10d left", tone: "ok" });
+    expect(at("2026-10-20T23:59:00-04:00").tone).toBe("warn");
+  });
+
+  it("fee is Free, an amount or Unknown (never a dash)", () => {
+    const fee = (registrationFee: { amount: number; currency: string } | null) => registrationFeeShort(summarizeCosts(makeOpportunity({ registrationFee })));
+    expect(fee({ amount: 0, currency: "CAD" })).toEqual({ text: "Free", kind: "free" });
+    expect(fee({ amount: 25, currency: "CAD" })).toEqual({ text: "$25", kind: "paid" });
+    expect(fee(null)).toEqual({ text: "Unknown", kind: "unknown" });
   });
 });

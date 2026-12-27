@@ -161,3 +161,37 @@ export function describeDeadline(d: DeadlineStatus, opp: Opportunity, now: Date)
     }
   }
 }
+
+const MONTHS_SHORT = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+/** Month ("JAN") and day ("16") of the event's start, in its own timezone, for the date tile on a row. */
+export function startTile(opp: Pick<Opportunity, "start" | "timezone">): { month: string; day: string } {
+  const [, m, d] = new Intl.DateTimeFormat("en-CA", { timeZone: opp.timezone, year: "numeric", month: "2-digit", day: "2-digit" })
+    .format(new Date(opp.start))
+    .split("-");
+  return { month: MONTHS_SHORT[Number(m) - 1], day: String(Number(d)) };
+}
+
+/** "Jan 16–17"; the year only when the dates cross a year ("Dec 14, 2026 – Jan 17, 2027"). Rows sit under a month and year heading. */
+export function formatEventDatesCompact(opp: Opportunity): string {
+  const year = (iso: string) => new Intl.DateTimeFormat("en-US", { timeZone: opp.timezone, year: "numeric" }).format(new Date(iso));
+  const crossesYear = year(opp.start) !== year(opp.end);
+  const fmt = new Intl.DateTimeFormat("en-US", { timeZone: opp.timezone, month: "short", day: "numeric", ...(crossesYear ? { year: "numeric" as const } : {}) });
+  return fmt.formatRange(new Date(opp.start), new Date(opp.end)).replace(/\s*–\s*/, "–");
+}
+
+/** The apply-by cell on a row: short, with the same tones as describeDeadline. */
+export function describeDeadlineShort(d: DeadlineStatus, now: Date): { text: string; tone: "ok" | "warn" | "bad" | "muted" } {
+  switch (d.kind) {
+    case "unknown":
+      return { text: "Not published", tone: "muted" };
+    case "passed":
+      return { text: "Closed", tone: "muted" };
+    case "uncertain":
+      return { text: "Closes today", tone: "warn" };
+    case "open": {
+      const days = daysUntil(d.deadline, now);
+      return { text: days === 0 ? "<1d left" : `${days}d left`, tone: days <= 7 ? "warn" : "ok" };
+    }
+  }
+}
