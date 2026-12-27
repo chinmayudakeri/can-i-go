@@ -89,3 +89,10 @@ export function formatMoney(m: Money): string {
     maximumFractionDigits: digits,
   }).format(m.amount);
 }
+
+/** The registration fee as one short word for a list row: "Free", "$40" or "Unknown" (never a dash, never free by default). */
+export function registrationFeeShort(costs: CostSummary): { text: string; kind: "free" | "paid" | "unknown" } {
+  const amount = costs.lines.find((l) => l.key === "registration")?.amount;
+  if (!amount) return { text: "Unknown", kind: "unknown" };
+  return amount.amount === 0 ? { text: "Free", kind: "free" } : { text: formatMoney(amount), kind: "paid" };
+}
