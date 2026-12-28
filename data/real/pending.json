@@ -1,1 +1,1216 @@
-[]
+[
+  {
+    "opportunity": {
+      "name": "Hack Canada 2027",
+      "organizer": "Hack Canada",
+      "type": "hackathon",
+      "description": "Hack Canada is a hackathon that brings together some of the most talented hackers from universities across Canada.",
+      "officialUrl": "https://hackcanada.org/",
+      "applyUrl": "https://app.hackcanada.org/apply",
+      "format": "in-person",
+      "location": {
+        "venue": "University of Toronto",
+        "city": "Toronto",
+        "region": "Ontario",
+        "country": null
+      },
+      "eligibility": {
+        "studentStatusRequired": true,
+        "universities": "any",
+        "programs": null,
+        "years": "any",
+        "experienceLevels": "any",
+        "otherRequirements": [
+          "Any student in high school or university."
+        ]
+      },
+      "teamSize": {
+        "min": 1,
+        "max": 4
+      },
+      "registrationFee": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "travelCostEstimate": null,
+      "lodgingSupport": null,
+      "foodSupport": "full",
+      "travelSupport": "partial",
+      "tags": [
+        "AI",
+        "Game dev",
+        "Hardware",
+        "Web"
+      ],
+      "beginnerFriendly": true,
+      "sourceUrl": "https://hackcanada.org/",
+      "sourceUrls": [
+        "https://hackcanada.org/"
+      ],
+      "lastVerified": "2026-12-28",
+      "evidence": {
+        "location": {
+          "quote": "University of Toronto in Toronto, Ontario.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "teamSize": {
+          "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "beginnerFriendly": {
+          "quote": "First-time hackers are very welcome — no experience needed.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "eligibility.studentStatusRequired": {
+          "quote": "Any student in high school or university.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "eligibility.universities": {
+          "quote": "Any student in high school or university.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "foodSupport": {
+          "quote": "Yes — every meal, plus snacks and drinks all weekend.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "travelSupport": {
+          "quote": "We offer partial travel reimbursement for hackers coming from outside the region.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "start": {
+          "quote": "January 8-10, 2027, in person.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "end": {
+          "quote": "January 8-10, 2027, in person.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "applicationDeadline": {
+          "quote": "Apply at app.hackcanada.org by December 7.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "registrationFee": {
+          "quote": "Hack Canada is free, including meals, swag and workshops for every attendee.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "eligibility.years": {
+          "quote": "Any student in high school or university.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "eligibility.experienceLevels": {
+          "quote": "First-time hackers are very welcome — no experience needed.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        },
+        "eligibility.otherRequirements": {
+          "quote": "Any student in high school or university.",
+          "sourceUrl": "https://hackcanada.org/",
+          "basis": "stated"
+        }
+      },
+      "id": "real-hack-canada-2027-01-08",
+      "timezone": "America/Toronto",
+      "start": "2027-01-08T00:00:00-05:00",
+      "end": "2027-01-10T23:59:59-05:00",
+      "applicationDeadline": "2026-12-07T23:59:59-05:00",
+      "exactCutoffUnknown": true
+    },
+    "itemKey": "page:https://hackcanada.org/",
+    "textHash": "3b3ecd242b5b584aff8b8c233019a272877dc44bc36b6e56ce612599f3dedc78",
+    "fetchedAt": "2026-12-28T23:08:51.821Z",
+    "fields": [
+      {
+        "field": "name",
+        "status": "kept",
+        "value": "Hack Canada 2027",
+        "quote": "Hack Canada 2027",
+        "basis": "stated"
+      },
+      {
+        "field": "organizer",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "description",
+        "status": "kept",
+        "value": "Hack Canada is a hackathon that brings together some of the most talented hackers from universities across Canada.",
+        "quote": "Hack Canada is a hackathon that brings together some of the most talented hackers from universities across Canada.",
+        "basis": "stated"
+      },
+      {
+        "field": "type",
+        "status": "kept",
+        "value": "hackathon",
+        "quote": "Hack Canada is a hackathon that brings together some of the most talented hackers from universities across Canada.",
+        "basis": "stated"
+      },
+      {
+        "field": "format",
+        "status": "kept",
+        "value": "in-person",
+        "quote": "January 8-10, 2027, in person.",
+        "basis": "stated"
+      },
+      {
+        "field": "applyUrl",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "tags",
+        "status": "kept",
+        "value": [
+          "AI",
+          "Game dev",
+          "Hardware",
+          "Web"
+        ],
+        "quote": "Web, hardware, games, ML — sponsor challenges are there if you want a prompt.",
+        "basis": "inferred"
+      },
+      {
+        "field": "beginnerFriendly",
+        "status": "kept",
+        "value": true,
+        "quote": "First-time hackers are very welcome — no experience needed.",
+        "basis": "stated"
+      },
+      {
+        "field": "teamSize",
+        "status": "kept",
+        "value": {
+          "min": 1,
+          "max": 4
+        },
+        "quote": "Come solo and find teammates at our team-building mixer, or bring a group of up to four.",
+        "basis": "stated"
+      },
+      {
+        "field": "location",
+        "status": "kept",
+        "value": {
+          "venue": "University of Toronto",
+          "city": "Toronto",
+          "region": "Ontario",
+          "country": null
+        },
+        "quote": "University of Toronto in Toronto, Ontario.",
+        "basis": "stated",
+        "reason": "Country not stated"
+      },
+      {
+        "field": "timezone",
+        "status": "kept",
+        "value": "America/Toronto",
+        "quote": "University of Toronto in Toronto, Ontario.",
+        "basis": "derived from stated location",
+        "reason": "Toronto, Ontario → America/Toronto (city table)"
+      },
+      {
+        "field": "start",
+        "status": "kept",
+        "value": "2027-01-08",
+        "quote": "January 8-10, 2027, in person.",
+        "basis": "stated"
+      },
+      {
+        "field": "end",
+        "status": "kept",
+        "value": "2027-01-10",
+        "quote": "January 8-10, 2027, in person.",
+        "basis": "stated"
+      },
+      {
+        "field": "applicationDeadline",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.studentStatusRequired",
+        "status": "kept",
+        "value": true,
+        "quote": "Any student in high school or university.",
+        "basis": "stated"
+      },
+      {
+        "field": "eligibility.universities",
+        "status": "kept",
+        "value": "any",
+        "quote": "Any student in high school or university.",
+        "basis": "stated"
+      },
+      {
+        "field": "eligibility.programs",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.years",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.experienceLevels",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.otherRequirements",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "registrationFee",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "travelCostEstimate",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "lodgingSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "foodSupport",
+        "status": "kept",
+        "value": "full",
+        "quote": "Yes — every meal, plus snacks and drinks all weekend.",
+        "basis": "stated"
+      },
+      {
+        "field": "travelSupport",
+        "status": "kept",
+        "value": "partial",
+        "quote": "We offer partial travel reimbursement for hackers coming from outside the region.",
+        "basis": "stated"
+      }
+    ],
+    "updateOf": "real-hack-canada-2027-01-08"
+  },
+  {
+    "opportunity": {
+      "name": "DeltaHacks 13",
+      "organizer": "McMaster",
+      "type": "hackathon",
+      "description": "DeltaHacks brings over 600 students from across North America to bring their ideas to life over 24 hours. Connect with like-minded hackers, attend workshops, and learn from mentors to make the most out of your 24 hours of building!",
+      "officialUrl": "https://www.deltahacks.com/",
+      "applyUrl": "https://portal.deltahacks.com/",
+      "format": "in-person",
+      "location": {
+        "venue": "McMaster University",
+        "city": "Hamilton",
+        "region": "Ontario",
+        "country": "Canada"
+      },
+      "eligibility": {
+        "studentStatusRequired": true,
+        "universities": "any",
+        "programs": "any",
+        "years": null,
+        "experienceLevels": null,
+        "otherRequirements": [
+          "over 13 during the date of the event"
+        ]
+      },
+      "teamSize": {
+        "min": 1,
+        "max": 4
+      },
+      "registrationFee": null,
+      "travelCostEstimate": null,
+      "lodgingSupport": null,
+      "foodSupport": "full",
+      "travelSupport": null,
+      "tags": [
+        "Hardware"
+      ],
+      "beginnerFriendly": true,
+      "sourceUrl": "https://www.deltahacks.com/",
+      "sourceUrls": [
+        "https://www.deltahacks.com/"
+      ],
+      "lastVerified": "2026-12-28",
+      "evidence": {
+        "beginnerFriendly": {
+          "quote": "We love first time hackers! We will be providing mentors during the hackathon and running workshops, so you're welcome no matter your skill or experience level.",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        },
+        "eligibility.studentStatusRequired": {
+          "quote": "All university and high school students over 13 during the date of the event are welcome at DeltaHacks!",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        },
+        "eligibility.universities": {
+          "quote": "you can team up with hackers from any school, country, or experience level.",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        },
+        "eligibility.otherRequirements": {
+          "quote": "All university and high school students over 13 during the date of the event are welcome at DeltaHacks!",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        },
+        "foodSupport": {
+          "quote": "We supply the food, venue, workshops, and mentors, allowing you to make the most out of your 24 hours of building.",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        },
+        "start": {
+          "quote": "Jan 9-10, 2027 • In Person",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        },
+        "end": {
+          "quote": "Jan 9-10, 2027 • In Person",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        },
+        "teamSize": {
+          "quote": "Hackers may form teams of up to 4 people.",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        },
+        "eligibility.programs": {
+          "quote": "Anyone who is willing to learn and have fun!",
+          "sourceUrl": "https://www.deltahacks.com/",
+          "basis": "stated"
+        }
+      },
+      "locationEstimate": {
+        "basis": "estimated by AI",
+        "note": "DeltaHacks is McMaster University's annual hackathon, located in Hamilton, Ontario."
+      },
+      "id": "real-deltahacks-13-2027-01-09",
+      "timezone": "America/Toronto",
+      "start": "2027-01-09T00:00:00-05:00",
+      "end": "2027-01-10T23:59:59-05:00",
+      "applicationDeadline": null,
+      "exactCutoffUnknown": false,
+      "timezoneConfirmation": {
+        "basis": "estimated by AI",
+        "note": "DeltaHacks is hosted annually by McMaster University, which is located in Hamilton, Ontario.",
+        "confirmedOn": "2026-12-13"
+      }
+    },
+    "itemKey": "page:https://www.deltahacks.com/",
+    "textHash": "26d5fec93691bb3f066704704f2ae5692f2d5356ea80e97c766d2e94124c74a0",
+    "fetchedAt": "2026-12-28T23:12:46.468Z",
+    "fields": [
+      {
+        "field": "name",
+        "status": "kept",
+        "value": "DeltaHacks 13",
+        "quote": "DeltaHacks 13",
+        "basis": "stated"
+      },
+      {
+        "field": "organizer",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "description",
+        "status": "kept",
+        "value": "DeltaHacks brings over 600 students from across North America to bring their ideas to life over 24 hours. Connect with like-minded hackers, attend workshops, and learn from mentors to make the most out of your 24 hours of building!",
+        "quote": "DeltaHacks brings over 600 students from across North America to bring their ideas to life over 24 hours. Connect with like-minded hackers, attend workshops, and learn from mentors to make the most out of your 24 hours of building!",
+        "basis": "stated"
+      },
+      {
+        "field": "type",
+        "status": "kept",
+        "value": "hackathon",
+        "quote": "McMaster's Annual Hackathon for Change",
+        "basis": "stated"
+      },
+      {
+        "field": "format",
+        "status": "kept",
+        "value": "in-person",
+        "quote": "DeltaHacks 13 will be taking place fully in person this year.",
+        "basis": "stated"
+      },
+      {
+        "field": "applyUrl",
+        "status": "kept",
+        "value": "https://portal.deltahacks.com/",
+        "quote": "Apply Now: https://portal.deltahacks.com/",
+        "basis": "stated"
+      },
+      {
+        "field": "tags",
+        "status": "kept",
+        "value": [
+          "Hardware"
+        ],
+        "quote": "Yes, we will have hardware available provided by MLH!",
+        "basis": "stated"
+      },
+      {
+        "field": "beginnerFriendly",
+        "status": "kept",
+        "value": true,
+        "quote": "We love first time hackers! We will be providing mentors during the hackathon and running workshops, so you're welcome no matter your skill or experience level.",
+        "basis": "stated"
+      },
+      {
+        "field": "teamSize",
+        "status": "discarded",
+        "value": {
+          "min": 1,
+          "max": 4
+        },
+        "quote": "Hackers may form teams of up to 4 people.",
+        "basis": "inferred",
+        "reason": "inferred, but this field must be stated by the source"
+      },
+      {
+        "field": "location",
+        "status": "kept",
+        "value": {
+          "venue": "McMaster University",
+          "city": "Hamilton",
+          "region": "Ontario",
+          "country": "Canada"
+        },
+        "quote": null,
+        "basis": "estimated by AI",
+        "reason": "DeltaHacks is McMaster University's annual hackathon, located in Hamilton, Ontario."
+      },
+      {
+        "field": "timezone",
+        "status": "kept",
+        "value": "America/Toronto",
+        "quote": null,
+        "basis": "estimated by AI",
+        "reason": "DeltaHacks is McMaster University's annual hackathon, located in Hamilton, Ontario."
+      },
+      {
+        "field": "start",
+        "status": "kept",
+        "value": "2027-01-09",
+        "quote": "Jan 9-10, 2027 • In Person",
+        "basis": "stated"
+      },
+      {
+        "field": "end",
+        "status": "kept",
+        "value": "2027-01-10",
+        "quote": "Jan 9-10, 2027 • In Person",
+        "basis": "stated"
+      },
+      {
+        "field": "applicationDeadline",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.studentStatusRequired",
+        "status": "kept",
+        "value": true,
+        "quote": "All university and high school students over 13 during the date of the event are welcome at DeltaHacks!",
+        "basis": "stated"
+      },
+      {
+        "field": "eligibility.universities",
+        "status": "kept",
+        "value": "any",
+        "quote": "you can team up with hackers from any school, country, or experience level.",
+        "basis": "stated"
+      },
+      {
+        "field": "eligibility.programs",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.years",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.experienceLevels",
+        "status": "discarded",
+        "value": "any",
+        "quote": "so you're welcome no matter your skill or experience level.",
+        "basis": "stated",
+        "reason": "quote does not explicitly say it is open to everyone"
+      },
+      {
+        "field": "eligibility.otherRequirements",
+        "status": "kept",
+        "value": [
+          "over 13 during the date of the event"
+        ],
+        "quote": "All university and high school students over 13 during the date of the event are welcome at DeltaHacks!",
+        "basis": "stated"
+      },
+      {
+        "field": "registrationFee",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "travelCostEstimate",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "lodgingSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "foodSupport",
+        "status": "kept",
+        "value": "full",
+        "quote": "We supply the food, venue, workshops, and mentors, allowing you to make the most out of your 24 hours of building.",
+        "basis": "stated"
+      },
+      {
+        "field": "travelSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      }
+    ],
+    "updateOf": "real-deltahacks-13-2027-01-09"
+  },
+  {
+    "opportunity": {
+      "name": "SpartaHack 12",
+      "organizer": "Michigan State University",
+      "type": "hackathon",
+      "description": "SpartaHack brings students together at Michigan State University to learn, experiment, and build ambitious projects in 24 hours.",
+      "officialUrl": "https://www.spartahack.com/",
+      "applyUrl": "https://www.spartahack.com/sign-in?next=%2Fevents%2Fspartahack-12%2Fapply",
+      "format": "in-person",
+      "location": {
+        "venue": null,
+        "city": "East Lansing",
+        "region": "Michigan",
+        "country": null
+      },
+      "eligibility": {
+        "studentStatusRequired": null,
+        "universities": null,
+        "programs": null,
+        "years": null,
+        "experienceLevels": null,
+        "otherRequirements": [
+          "Review the participant policy and complete the consent requirements in your application before attending."
+        ]
+      },
+      "teamSize": null,
+      "registrationFee": {
+        "amount": 0,
+        "currency": "CAD"
+      },
+      "travelCostEstimate": null,
+      "lodgingSupport": null,
+      "foodSupport": null,
+      "travelSupport": "partial",
+      "tags": [],
+      "beginnerFriendly": true,
+      "sourceUrl": "https://www.spartahack.com/",
+      "sourceUrls": [
+        "https://www.spartahack.com/"
+      ],
+      "lastVerified": "2026-12-28",
+      "evidence": {
+        "location": {
+          "quote": "East Lansing, Michigan",
+          "sourceUrl": "https://www.spartahack.com/",
+          "basis": "stated"
+        },
+        "beginnerFriendly": {
+          "quote": "SpartaHack welcomes first-time hackers, designers, builders, storytellers, and experienced developers.",
+          "sourceUrl": "https://www.spartahack.com/",
+          "basis": "inferred"
+        },
+        "start": {
+          "quote": "Feb 6–7, 2027 at MSU STEM Building.",
+          "sourceUrl": "https://www.spartahack.com/",
+          "basis": "stated"
+        },
+        "end": {
+          "quote": "Feb 6–7, 2027 at MSU STEM Building.",
+          "sourceUrl": "https://www.spartahack.com/",
+          "basis": "stated"
+        },
+        "applicationDeadline": {
+          "quote": "Submit your application by November 29, 2026, at 11:59 p.m. Eastern Time for:",
+          "sourceUrl": "https://www.spartahack.com/",
+          "basis": "stated"
+        },
+        "registrationFee": {
+          "quote": "SpartaHack is free for accepted participants.",
+          "sourceUrl": "https://www.spartahack.com/",
+          "basis": "stated"
+        },
+        "travelSupport": {
+          "quote": "Transportation support may be available under the travel support terms.",
+          "sourceUrl": "https://www.spartahack.com/",
+          "basis": "stated"
+        },
+        "eligibility.otherRequirements": {
+          "quote": "Review the participant policy and complete the consent requirements in your application before attending.",
+          "sourceUrl": "https://www.spartahack.com/",
+          "basis": "stated"
+        }
+      },
+      "id": "real-spartahack-12-2027-02-06",
+      "timezone": "America/Detroit",
+      "start": "2027-02-06T00:00:00-05:00",
+      "end": "2027-02-07T23:59:59-05:00",
+      "applicationDeadline": "2026-11-29T23:59:00-05:00",
+      "exactCutoffUnknown": false,
+      "timezoneConfirmation": {
+        "basis": "estimated by AI",
+        "note": "The event explicitly states it is held at the MSU STEM Building in East Lansing, Michigan.",
+        "confirmedOn": "2026-12-13"
+      }
+    },
+    "itemKey": "page:https://www.spartahack.com/",
+    "textHash": "6d97d9bc377536aa7dbd498c30b85a18a92fcf2ef131d45bf1c943fa2d8be668",
+    "fetchedAt": "2026-12-28T23:14:12.448Z",
+    "fields": [
+      {
+        "field": "name",
+        "status": "kept",
+        "value": "SpartaHack 12",
+        "quote": "SpartaHack 12 | Michigan State's Official Hackathon",
+        "basis": "stated"
+      },
+      {
+        "field": "organizer",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "description",
+        "status": "kept",
+        "value": "SpartaHack brings students together at Michigan State University to learn, experiment, and build ambitious projects in 24 hours.",
+        "quote": "SpartaHack brings students together at Michigan State University to learn, experiment, and build ambitious projects in 24 hours.",
+        "basis": "stated"
+      },
+      {
+        "field": "type",
+        "status": "kept",
+        "value": "hackathon",
+        "quote": "SpartaHack 12 | Michigan State's Official Hackathon",
+        "basis": "stated"
+      },
+      {
+        "field": "format",
+        "status": "kept",
+        "value": "in-person",
+        "quote": "Feb 6–7, 2027 at MSU STEM Building.",
+        "basis": "inferred"
+      },
+      {
+        "field": "applyUrl",
+        "status": "kept",
+        "value": "https://www.spartahack.com/sign-in?next=%2Fevents%2Fspartahack-12%2Fapply",
+        "quote": "Apply now: https://www.spartahack.com/sign-in?next=%2Fevents%2Fspartahack-12%2Fapply",
+        "basis": "stated"
+      },
+      {
+        "field": "tags",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "beginnerFriendly",
+        "status": "kept",
+        "value": true,
+        "quote": "SpartaHack welcomes first-time hackers, designers, builders, storytellers, and experienced developers.",
+        "basis": "inferred"
+      },
+      {
+        "field": "teamSize",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "location",
+        "status": "kept",
+        "value": {
+          "venue": null,
+          "city": "East Lansing",
+          "region": "Michigan",
+          "country": null
+        },
+        "quote": "East Lansing, Michigan",
+        "basis": "stated",
+        "reason": "Country not stated"
+      },
+      {
+        "field": "timezone",
+        "status": "kept",
+        "value": "America/Detroit",
+        "quote": null,
+        "basis": "estimated by AI",
+        "reason": "SpartaHack takes place at Michigan State University in East Lansing, Michigan, which operates in the America/Detroit timezone."
+      },
+      {
+        "field": "start",
+        "status": "kept",
+        "value": "2027-02-06",
+        "quote": "Feb 6–7, 2027 at MSU STEM Building.",
+        "basis": "stated"
+      },
+      {
+        "field": "end",
+        "status": "kept",
+        "value": "2027-02-07",
+        "quote": "Feb 6–7, 2027 at MSU STEM Building.",
+        "basis": "stated"
+      },
+      {
+        "field": "applicationDeadline",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.studentStatusRequired",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.universities",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.programs",
+        "status": "discarded",
+        "value": "any",
+        "quote": "- Students from every major and experience level are welcome.",
+        "basis": "stated",
+        "reason": "quote does not explicitly say it is open to everyone"
+      },
+      {
+        "field": "eligibility.years",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.experienceLevels",
+        "status": "discarded",
+        "value": "any",
+        "quote": "- Students from every major and experience level are welcome.",
+        "basis": "stated",
+        "reason": "quote does not explicitly say it is open to everyone"
+      },
+      {
+        "field": "eligibility.otherRequirements",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "registrationFee",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "travelCostEstimate",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "lodgingSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "foodSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "travelSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      }
+    ],
+    "updateOf": "real-spartahack-12-2027-02-06"
+  },
+  {
+    "opportunity": {
+      "name": "HackUNCP 2027",
+      "organizer": "AI@UNCP",
+      "type": "hackathon",
+      "description": "HackUNCP is UNC Pembroke's annual 24-hour hackathon, organized by students at AI@UNCP. Over one weekend, students from every major collaborate to learn new skills, build original projects, and present their work to judges.",
+      "officialUrl": "https://hackuncp.github.io/",
+      "applyUrl": null,
+      "format": "in-person",
+      "location": {
+        "venue": "UNC Pembroke",
+        "city": "Pembroke",
+        "region": "NC",
+        "country": null
+      },
+      "eligibility": {
+        "studentStatusRequired": true,
+        "universities": null,
+        "programs": null,
+        "years": null,
+        "experienceLevels": null,
+        "otherRequirements": [
+          "I am 18 years of age or older."
+        ]
+      },
+      "teamSize": {
+        "min": 1,
+        "max": 4
+      },
+      "registrationFee": null,
+      "travelCostEstimate": null,
+      "lodgingSupport": null,
+      "foodSupport": null,
+      "travelSupport": null,
+      "tags": [
+        "AI",
+        "Web"
+      ],
+      "beginnerFriendly": true,
+      "sourceUrl": "https://hackuncp.github.io/",
+      "sourceUrls": [
+        "https://hackuncp.github.io/",
+        "https://hackuncp.github.io/apply/"
+      ],
+      "lastVerified": "2026-12-15",
+      "evidence": {
+        "location": {
+          "quote": "in person at UNC Pembroke in Pembroke, NC, on March 20–21, 2027.",
+          "sourceUrl": "https://hackuncp.github.io/",
+          "basis": "stated"
+        },
+        "teamSize": {
+          "quote": "Teams can have one to four members.",
+          "sourceUrl": "https://hackuncp.github.io/",
+          "basis": "stated"
+        },
+        "beginnerFriendly": {
+          "quote": "Participants of every skill level are welcome",
+          "sourceUrl": "https://hackuncp.github.io/",
+          "basis": "stated"
+        },
+        "eligibility.studentStatusRequired": {
+          "quote": "HackUNCP is open to students enrolled at any college or university",
+          "sourceUrl": "https://hackuncp.github.io/",
+          "basis": "stated"
+        },
+        "start": {
+          "quote": "March 20–21, 2027",
+          "sourceUrl": "https://hackuncp.github.io/",
+          "basis": "stated",
+          "timeQuote": "Saturday 5 PM to Sunday 5 PM"
+        },
+        "end": {
+          "quote": "March 20–21, 2027",
+          "sourceUrl": "https://hackuncp.github.io/",
+          "basis": "stated",
+          "timeQuote": "Saturday 5 PM to Sunday 5 PM"
+        },
+        "eligibility.otherRequirements": {
+          "quote": "I am 18 years of age or older. *",
+          "sourceUrl": "https://hackuncp.github.io/apply/",
+          "basis": "stated"
+        }
+      },
+      "id": "real-hackuncp-2027-03-20",
+      "timezone": "America/New_York",
+      "start": "2027-03-20T17:00:00-04:00",
+      "end": "2027-03-21T17:00:00-04:00",
+      "applicationDeadline": null,
+      "exactCutoffUnknown": false
+    },
+    "itemKey": "page:https://hackuncp.github.io/apply/",
+    "textHash": "b713d6a0eb5123f7071d90009dd2ecc17fe14fecf2583c50ac69a81902b07083",
+    "fetchedAt": "2026-12-28T23:17:40.972Z",
+    "fields": [
+      {
+        "field": "name",
+        "status": "kept",
+        "value": "HackUNCP 2027",
+        "quote": "Apply to HackUNCP 2027, UNC Pembroke's 24-hour hackathon on March 20–21, 2027.",
+        "basis": "stated"
+      },
+      {
+        "field": "organizer",
+        "status": "kept",
+        "value": "AI@UNCP",
+        "quote": "HackUNCP 2027 is UNC Pembroke's 24-hour hackathon, organized by AI@UNCP. Free for every student, every major, every skill level.",
+        "basis": "stated"
+      },
+      {
+        "field": "description",
+        "status": "kept",
+        "value": "HackUNCP 2027 is UNC Pembroke's 24-hour hackathon, organized by AI@UNCP. Free for every student, every major, every skill level.",
+        "quote": "HackUNCP 2027 is UNC Pembroke's 24-hour hackathon, organized by AI@UNCP. Free for every student, every major, every skill level.",
+        "basis": "stated"
+      },
+      {
+        "field": "type",
+        "status": "kept",
+        "value": "hackathon",
+        "quote": "Apply to HackUNCP 2027, UNC Pembroke's 24-hour hackathon on March 20–21, 2027.",
+        "basis": "stated"
+      },
+      {
+        "field": "format",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "applyUrl",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "tags",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "beginnerFriendly",
+        "status": "kept",
+        "value": true,
+        "quote": "HackUNCP 2027 is UNC Pembroke's 24-hour hackathon, organized by AI@UNCP. Free for every student, every major, every skill level.",
+        "basis": "stated"
+      },
+      {
+        "field": "teamSize",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "location",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "timezone",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null,
+        "reason": "the location was not verified"
+      },
+      {
+        "field": "start",
+        "status": "kept",
+        "value": "2027-03-20",
+        "quote": "Apply to HackUNCP 2027, UNC Pembroke's 24-hour hackathon on March 20–21, 2027.",
+        "basis": "stated"
+      },
+      {
+        "field": "end",
+        "status": "kept",
+        "value": "2027-03-21",
+        "quote": "Apply to HackUNCP 2027, UNC Pembroke's 24-hour hackathon on March 20–21, 2027.",
+        "basis": "stated"
+      },
+      {
+        "field": "applicationDeadline",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.studentStatusRequired",
+        "status": "kept",
+        "value": true,
+        "quote": "I'm currently enrolled at a college or university. *",
+        "basis": "stated"
+      },
+      {
+        "field": "eligibility.universities",
+        "status": "discarded",
+        "value": "any",
+        "quote": "HackUNCP 2027 is UNC Pembroke's 24-hour hackathon, organized by AI@UNCP. Free for every student, every major, every skill level.",
+        "basis": "stated",
+        "reason": "quote does not explicitly say it is open to everyone"
+      },
+      {
+        "field": "eligibility.programs",
+        "status": "discarded",
+        "value": "any",
+        "quote": "HackUNCP 2027 is UNC Pembroke's 24-hour hackathon, organized by AI@UNCP. Free for every student, every major, every skill level.",
+        "basis": "stated",
+        "reason": "quote does not explicitly say it is open to everyone"
+      },
+      {
+        "field": "eligibility.years",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "eligibility.experienceLevels",
+        "status": "discarded",
+        "value": "any",
+        "quote": "HackUNCP 2027 is UNC Pembroke's 24-hour hackathon, organized by AI@UNCP. Free for every student, every major, every skill level.",
+        "basis": "stated",
+        "reason": "quote does not explicitly say it is open to everyone"
+      },
+      {
+        "field": "eligibility.otherRequirements",
+        "status": "kept",
+        "value": [
+          "I am 18 years of age or older."
+        ],
+        "quote": "I am 18 years of age or older. *",
+        "basis": "stated"
+      },
+      {
+        "field": "registrationFee",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "travelCostEstimate",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "lodgingSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "foodSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      },
+      {
+        "field": "travelSupport",
+        "status": "missing",
+        "value": null,
+        "quote": null,
+        "basis": null
+      }
+    ],
+    "updateOf": "real-hackuncp-2027-03-20",
+    "supplement": {
+      "listingId": "real-hackuncp-2027-03-20",
+      "sourceUrl": "https://hackuncp.github.io/apply/",
+      "fill": {},
+      "eligibility": {
+        "otherRequirements": [
+          "I am 18 years of age or older."
+        ]
+      },
+      "evidence": {
+        "eligibility.otherRequirements": {
+          "quote": "I am 18 years of age or older. *",
+          "sourceUrl": "https://hackuncp.github.io/apply/",
+          "basis": "stated"
+        }
+      },
+      "filled": [
+        "eligibility.otherRequirements"
+      ]
+    }
+  }
+]
